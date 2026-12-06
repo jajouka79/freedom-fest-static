@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ACCESS_STORAGE_KEY, AccessGate } from './components/AccessGate';
 import { CoordinatesModal } from './components/CoordinatesModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -10,27 +11,39 @@ import { NewsletterSection } from './components/NewsletterSection';
 import { PillarsSection } from './components/PillarsSection';
 import { ProtocolModal } from './components/ProtocolModal';
 import { RosterDossierModal } from './components/RosterDossierModal';
+import { SpeakersSection } from './components/SpeakersSection';
 import { TicketEnlistmentModal } from './components/TicketEnlistmentModal';
 import { TicketsSection } from './components/TicketsSection';
 import { TopNoticeBar } from './components/TopNoticeBar';
 import { ProtocolDocument, TICKET_TIERS, TicketTier } from './data/festivalData';
 
 export default function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem(ACCESS_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [allocationPct, setAllocationPct] = useState(84);
   const [ticketModalOpen, setTicketModalOpen] = useState(false);
   const [selectedTier, setSelectedTier] = useState<TicketTier>(TICKET_TIERS[1]);
   const [rosterOpen, setRosterOpen] = useState(false);
-  const [rosterInitialStage, setRosterInitialStage] = useState('ALL');
+  const [rosterInitialFilter, setRosterInitialFilter] = useState('ALL');
   const [coordsOpen, setCoordsOpen] = useState(false);
   const [protocolDocId, setProtocolDocId] = useState<ProtocolDocument['id'] | null>(null);
+
+  if (!unlocked) {
+    return <AccessGate onUnlock={() => setUnlocked(true)} />;
+  }
 
   const openTicketModal = (tier: TicketTier = TICKET_TIERS[1]) => {
     setSelectedTier(tier);
     setTicketModalOpen(true);
   };
 
-  const openRosterDossier = (stage = 'ALL') => {
-    setRosterInitialStage(stage);
+  const openRosterDossier = (filter = 'ALL') => {
+    setRosterInitialFilter(filter);
     setRosterOpen(true);
   };
 
@@ -44,6 +57,7 @@ export default function App() {
         <MarqueeRibbon />
         <PillarsSection />
         <LineupSection onOpenRosterDossier={openRosterDossier} />
+        <SpeakersSection onOpenSpeakerDossier={openRosterDossier} />
         <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
         <TicketsSection onSelectTier={openTicketModal} />
         <NewsletterSection />
@@ -60,7 +74,7 @@ export default function App() {
 
       <RosterDossierModal
         isOpen={rosterOpen}
-        initialStage={rosterInitialStage}
+        initialFilter={rosterInitialFilter}
         onClose={() => setRosterOpen(false)}
       />
 

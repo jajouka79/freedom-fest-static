@@ -60,7 +60,7 @@ export function Footer({ onOpenProtocol }: FooterProps) {
 
           <div>
             <h4 className="font-headline text-sm font-black tracking-[0.25em] uppercase mb-4 text-brand-crimsonBright">
-              // COMMAND &amp; STAGES
+              // COMMAND &amp; STAGE
             </h4>
             <ul className="space-y-2.5 font-headline font-bold text-xs uppercase tracking-wider">
               <li>

@@ -20,8 +20,8 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
             CHOOSE YOUR LEVEL OF MOBILISATION
           </h2>
           <p className="font-body text-sm sm:text-base text-slate-200 mt-3 font-medium">
-            All tickets include access to grounds, camping space, unrestricted entry to all keynote
-            arenas, and decentralized live broadcasts.
+            All tickets include access to grounds, camping space, unrestricted entry to the Main
+            Stage, and decentralized live broadcasts.
           </p>
         </div>
 

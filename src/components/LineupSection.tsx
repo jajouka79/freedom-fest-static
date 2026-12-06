@@ -13,7 +13,7 @@ function HeadlinerImage({ card }: { card: HeadlinerCard }) {
     return (
       <div className="w-full h-full bg-gradient-to-br from-brand-deepBlue via-brand-navy to-brand-red/60 flex flex-col items-center justify-center p-6 text-center">
         <span className="material-symbols-outlined text-5xl text-white/80 mb-3" aria-hidden="true">
-          {card.category === 'Speakers' ? 'campaign' : 'graphic_eq'}
+          {card.category === 'Keynote & Debate' ? 'campaign' : 'graphic_eq'}
         </span>
         <span className="font-headline text-lg font-black uppercase tracking-widest text-white">
           {card.title}
@@ -41,7 +41,6 @@ export function LineupSection({ onOpenRosterDossier }: LineupSectionProps) {
       data-purpose="lineup-showcase"
       id="lineup"
     >
-      <div id="speakers" className="absolute -top-24" aria-hidden="true" />
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
           <div>
@@ -70,7 +69,7 @@ export function LineupSection({ onOpenRosterDossier }: LineupSectionProps) {
             return (
               <article
                 key={card.id}
-                onClick={() => onOpenRosterDossier(card.stageTag)}
+                onClick={() => onOpenRosterDossier(card.category)}
                 className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden group cursor-pointer flex flex-col`}
               >
                 <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
@@ -136,11 +135,10 @@ export function LineupSection({ onOpenRosterDossier }: LineupSectionProps) {
               // SECRET GUEST COHORTS
             </span>
             <h4 className="font-headline text-2xl md:text-3xl font-black text-white uppercase mt-1">
-              PLUS OVER 35 ADDITIONAL BANDS, ESSAYISTS &amp; SATELLITE STAGES
+              PLUS OVER 35 ADDITIONAL BANDS, SPEAKERS &amp; ESSAYISTS ON THE MAIN STAGE
             </h4>
             <p className="font-body text-xs text-slate-300 mt-1">
-              Full performance times and underground stage maps dispatched via Signal / Encrypted
-              Dispatch.
+              Full running order and site map dispatched via Signal / Encrypted Dispatch.
             </p>
           </div>
           <button

@@ -19,7 +19,7 @@ export const PILLARS: Pillar[] = [
     title: 'SOVEREIGNTY OF SPEECH',
     description:
       'Unfiltered, unmoderated political and health dialogue challenging orthodoxies. No shadow-bans, no algorithmic censorship, and zero apologies.',
-    venueLabel: 'ARENA: HYDE PAVILION',
+    venueLabel: 'MAIN STAGE // KEYNOTE',
     statusLabel: 'UNRESTRICTED',
     statusColorClass: 'text-brand-crimsonBright',
     badgeStyle: 'red',
@@ -31,7 +31,7 @@ export const PILLARS: Pillar[] = [
     title: 'RADICAL SOUND & RIFFS',
     description:
       'Raw British rock, punk, and underground beats that refuse to bow to censorship. High-decibel rebellion engineered without corporate record label sanitization.',
-    venueLabel: 'STAGE: THE ANVIL',
+    venueLabel: 'MAIN STAGE // LIVE',
     statusLabel: '120dB LIVE',
     statusColorClass: 'text-white',
     badgeStyle: 'white',
@@ -43,7 +43,7 @@ export const PILLARS: Pillar[] = [
     title: 'COUNTER-CULTURE COMEDY',
     description:
       'Sharp, fearless British satire that cuts straight through institutional nonsense. Comedians who refuse safe spaces and unleash uncompromising wit.',
-    venueLabel: 'FORUM: THE CELLAR',
+    venueLabel: 'MAIN STAGE // LATE SET',
     statusLabel: 'NO SAFE ZONES',
     statusColorClass: 'text-brand-crimsonBright',
     badgeStyle: 'red',
@@ -77,7 +77,7 @@ export interface HeadlinerCard {
   timeLabel: string;
   statusLabel: string;
   statusHighlight: boolean;
-  category: 'Music' | 'Speakers' | 'Comedy';
+  category: 'Music' | 'Keynote & Debate' | 'Comedy';
   day: 'Friday' | 'Saturday' | 'Sunday';
 }
 
@@ -108,14 +108,14 @@ export const HEADLINERS: HeadlinerCard[] = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuATtxS7zM7SxGVRVT4AQa-jm9_Ms2cvimLzsnxEFWbXftkAcHwziGpX-ic_GZ-fJA9OjyypvAP5-dGJcvpa7loT1MUWSQGa6wKcg9jy2TLpXjDq0eP9_-F4MzJdVUq73wORd5Ej1pbmS0Z4ArCfnkRQh41EL0R2roQ_LRV27ZZb2dFpkT838xeFeYm6YX8SFhcbMrAHXT8LeMhPFxOGg-XCeLEuFh9aSwPRO1rxBmE',
     description:
       'Featuring frontline journalists and medical freedom advocates dissecting algorithmic propaganda.',
-    stageTag: 'THE FORUM',
+    stageTag: 'MAIN STAGE',
     roleTag: 'KEYNOTE DEBATER',
     tagOrder: 'white-first',
     shadowAccent: 'royal',
     timeLabel: 'SESSION: 15:00 BST',
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
-    category: 'Speakers',
+    category: 'Keynote & Debate',
     day: 'Saturday',
   },
   {
@@ -126,7 +126,7 @@ export const HEADLINERS: HeadlinerCard[] = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDFufKT2dLGQD7IC7G0jsZRcOG605J7u2e5rNOia6-TuoZctsEKmtH_fR6Tn2-ssfEzvxYzzFsOG-yCkDt2FOejUDKhFkwjQwqt1omNNIQEQdoTQrF_YJrDuAl9CR1XvK6MeuW7G3AOZssb-hez2MhBHncvPAyuuCGBbZoII6YSvMg2N41sJanC8QA3ApMRWjsJVSzXCFWnevIVisnzVGyEYTOKrkVNzcf71My_vyxmawL11U1POsNqGKhiYLoReT9ixQwC0wr2i0Y',
     description:
       'Bass-heavy analog sounds, synth riot anthems, and underground poetry engineered for the awakened mind.',
-    stageTag: 'ACOUSTIC CELLAR',
+    stageTag: 'MAIN STAGE',
     roleTag: 'MIDNIGHT VIGIL',
     tagOrder: 'red-first',
     shadowAccent: 'red',
@@ -138,18 +138,94 @@ export const HEADLINERS: HeadlinerCard[] = [
   },
 ];
 
+export interface BookedSpeaker {
+  id: string;
+  number: string;
+  name: string;
+  alias?: string;
+  stage: 'MAIN STAGE';
+  day: 'FRI 12 JUL' | 'SAT 13 JUL' | 'SUN 14 JUL';
+  time: string;
+  focus: string;
+  status: 'BOOKED';
+}
+
+export const BOOKED_SPEAKERS: BookedSpeaker[] = [
+  {
+    id: 'andrew-bridgen',
+    number: '01',
+    name: 'Andrew Bridgen',
+    stage: 'MAIN STAGE',
+    day: 'SAT 13 JUL',
+    time: '14:00 BST',
+    focus: 'Parliamentary sovereignty, medical freedom accountability, and institutional challenge.',
+    status: 'BOOKED',
+  },
+  {
+    id: 'john-olooney',
+    number: '02',
+    name: "John O'Looney",
+    stage: 'MAIN STAGE',
+    day: 'SAT 13 JUL',
+    time: '16:15 BST',
+    focus: 'Frontline testimony, public inquiry scrutiny, and community resilience.',
+    status: 'BOOKED',
+  },
+  {
+    id: 'catherine-blaicklock',
+    number: '03',
+    name: 'Catherine Blaicklock',
+    stage: 'MAIN STAGE',
+    day: 'SUN 14 JUL',
+    time: '13:30 BST',
+    focus: 'Constitutional liberty, British political independence, and free-speech defence.',
+    status: 'BOOKED',
+  },
+  {
+    id: 'graham-moore',
+    number: '04',
+    name: 'Graham Moore',
+    alias: 'A.K.A Daddy Dragon',
+    stage: 'MAIN STAGE',
+    day: 'FRI 12 JUL',
+    time: '18:30 BST',
+    focus: 'English constitution, common law rights, and grassroots civic mobilisation.',
+    status: 'BOOKED',
+  },
+];
+
 export interface RosterEntry {
   id: string;
   name: string;
-  stage: 'MAIN STAGE' | 'THE FORUM' | 'THE ANVIL' | 'THE CELLAR' | 'ACOUSTIC CELLAR';
+  stage: 'MAIN STAGE';
   day: 'FRI 12 JUL' | 'SAT 13 JUL' | 'SUN 14 JUL';
   time: string;
   discipline: 'Music' | 'Keynote & Debate' | 'Comedy' | 'Workshop';
   summary: string;
-  status: 'CONFIRMED' | 'DISCLOSED' | 'ENCRYPTED GUEST';
+  status: 'CONFIRMED' | 'BOOKED' | 'DISCLOSED' | 'ENCRYPTED GUEST';
 }
 
 export const FULL_ROSTER: RosterEntry[] = [
+  {
+    id: 's4',
+    name: 'GRAHAM MOORE (A.K.A DADDY DRAGON)',
+    stage: 'MAIN STAGE',
+    day: 'FRI 12 JUL',
+    time: '18:30 BST',
+    discipline: 'Keynote & Debate',
+    summary: 'English constitution, common law rights, and grassroots civic mobilisation.',
+    status: 'BOOKED',
+  },
+  {
+    id: 'r4',
+    name: 'ALBION RIOT BRIGADE',
+    stage: 'MAIN STAGE',
+    day: 'FRI 12 JUL',
+    time: '19:45 BST',
+    discipline: 'Music',
+    summary: 'Raw East Midlands street-punk quartet bringing relentless acoustic voltage.',
+    status: 'CONFIRMED',
+  },
   {
     id: 'r1',
     name: 'THE ANARCHIST ORCHESTRA',
@@ -161,39 +237,19 @@ export const FULL_ROSTER: RosterEntry[] = [
     status: 'CONFIRMED',
   },
   {
-    id: 'r2',
-    name: 'DISSIDENT VOICES PANEL',
-    stage: 'THE FORUM',
-    day: 'SAT 13 JUL',
-    time: '15:00 BST',
-    discipline: 'Keynote & Debate',
-    summary: 'Frontline journalists and medical freedom advocates dissecting censorship.',
-    status: 'CONFIRMED',
-  },
-  {
-    id: 'r3',
-    name: 'SOVEREIGN SOUND SYSTEM',
-    stage: 'ACOUSTIC CELLAR',
-    day: 'SAT 13 JUL',
-    time: '23:45 BST',
-    discipline: 'Music',
-    summary: 'Bass-heavy analog sounds, synth riot anthems, and midnight poetry.',
-    status: 'DISCLOSED',
-  },
-  {
-    id: 'r4',
-    name: 'ALBION RIOT BRIGADE',
-    stage: 'THE ANVIL',
+    id: 'r6',
+    name: 'MIDLANDS SATIRE SYNDICATE',
+    stage: 'MAIN STAGE',
     day: 'FRI 12 JUL',
-    time: '19:45 BST',
-    discipline: 'Music',
-    summary: 'Raw East Midlands street-punk quartet bringing relentless acoustic voltage.',
+    time: '22:45 BST',
+    discipline: 'Comedy',
+    summary: 'Late-night unscripted political roast with zero safe zones.',
     status: 'CONFIRMED',
   },
   {
     id: 'r5',
     name: 'COMMON LAW & DIGITAL CASH',
-    stage: 'THE FORUM',
+    stage: 'MAIN STAGE',
     day: 'SAT 13 JUL',
     time: '12:30 BST',
     discipline: 'Keynote & Debate',
@@ -201,34 +257,34 @@ export const FULL_ROSTER: RosterEntry[] = [
     status: 'CONFIRMED',
   },
   {
-    id: 'r6',
-    name: 'MIDLANDS SATIRE SYNDICATE',
-    stage: 'THE CELLAR',
-    day: 'FRI 12 JUL',
-    time: '22:15 BST',
-    discipline: 'Comedy',
-    summary: 'Late-night unscripted political roast with zero safe zones.',
-    status: 'CONFIRMED',
-  },
-  {
-    id: 'r7',
-    name: 'THE HERITAGE ACOUSTIC CHOIR',
+    id: 's1',
+    name: 'ANDREW BRIDGEN',
     stage: 'MAIN STAGE',
-    day: 'SUN 14 JUL',
-    time: '17:00 BST',
-    discipline: 'Music',
-    summary: 'Folk resistance ballads, brass accompaniment, and anthemic closing harmonies.',
+    day: 'SAT 13 JUL',
+    time: '14:00 BST',
+    discipline: 'Keynote & Debate',
+    summary: 'Parliamentary sovereignty, medical freedom accountability, and institutional challenge.',
+    status: 'BOOKED',
+  },
+  {
+    id: 'r2',
+    name: 'DISSIDENT VOICES PANEL',
+    stage: 'MAIN STAGE',
+    day: 'SAT 13 JUL',
+    time: '15:00 BST',
+    discipline: 'Keynote & Debate',
+    summary: 'Frontline journalists and medical freedom advocates dissecting censorship.',
     status: 'CONFIRMED',
   },
   {
-    id: 'r8',
-    name: 'OFF-GRID HOMESTEAD GUILD',
-    stage: 'THE FORUM',
-    day: 'SUN 14 JUL',
-    time: '11:00 BST',
-    discipline: 'Workshop',
-    summary: 'Independent British soil farming, borehole systems, and local food co-ops.',
-    status: 'CONFIRMED',
+    id: 's2',
+    name: "JOHN O'LOONEY",
+    stage: 'MAIN STAGE',
+    day: 'SAT 13 JUL',
+    time: '16:15 BST',
+    discipline: 'Keynote & Debate',
+    summary: 'Frontline testimony, public inquiry scrutiny, and community resilience.',
+    status: 'BOOKED',
   },
   {
     id: 'r9',
@@ -239,6 +295,46 @@ export const FULL_ROSTER: RosterEntry[] = [
     discipline: 'Music',
     summary: 'Identity disclosed via Signal Dispatch at T-48H prior to gates opening.',
     status: 'ENCRYPTED GUEST',
+  },
+  {
+    id: 'r3',
+    name: 'SOVEREIGN SOUND SYSTEM',
+    stage: 'MAIN STAGE',
+    day: 'SAT 13 JUL',
+    time: '23:45 BST',
+    discipline: 'Music',
+    summary: 'Bass-heavy analog sounds, synth riot anthems, and midnight poetry.',
+    status: 'DISCLOSED',
+  },
+  {
+    id: 'r8',
+    name: 'OFF-GRID HOMESTEAD GUILD',
+    stage: 'MAIN STAGE',
+    day: 'SUN 14 JUL',
+    time: '11:00 BST',
+    discipline: 'Workshop',
+    summary: 'Independent British soil farming, borehole systems, and local food co-ops.',
+    status: 'CONFIRMED',
+  },
+  {
+    id: 's3',
+    name: 'CATHERINE BLAICKLOCK',
+    stage: 'MAIN STAGE',
+    day: 'SUN 14 JUL',
+    time: '13:30 BST',
+    discipline: 'Keynote & Debate',
+    summary: 'Constitutional liberty, British political independence, and free-speech defence.',
+    status: 'BOOKED',
+  },
+  {
+    id: 'r7',
+    name: 'THE HERITAGE ACOUSTIC CHOIR',
+    stage: 'MAIN STAGE',
+    day: 'SUN 14 JUL',
+    time: '17:00 BST',
+    discipline: 'Music',
+    summary: 'Folk resistance ballads, brass accompaniment, and anthemic closing harmonies.',
+    status: 'CONFIRMED',
   },
 ];
 
@@ -306,7 +402,7 @@ export const TICKET_TIERS: TicketTier[] = [
     ctaLabel: 'ENLIST DAY REBEL',
     features: [
       { label: 'Single Day Access (Friday, Saturday or Sunday)', included: true },
-      { label: 'Access to Main Stage & Debate Pavilions', included: true },
+      { label: 'Full Main Stage & Grounds Access', included: true },
       { label: 'Sovereign Guild Artisanal Market Entry', included: true },
       { label: 'Camping & Overnight Stargazing Grounds', included: false },
     ],
@@ -320,7 +416,7 @@ export const TICKET_TIERS: TicketTier[] = [
     badgeText: 'MOST POPULAR CITIZEN CHOICE',
     ctaLabel: 'ENLIST NOW // TIER 02',
     features: [
-      { label: 'Full 3-Day Grounds & Stage Access', included: true },
+      { label: 'Full 3-Day Grounds & Main Stage Access', included: true },
       { label: 'Meadow Tent Pitching & Solar Showers Included', included: true },
       { label: 'Access to Closed-Door Policy Roundtables', included: true },
       { label: 'Official Commemorative Manifesto Hardcopy', included: true },
@@ -361,7 +457,7 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
       },
       {
         heading: '02. Uncensored Expression Guarantee',
-        body: 'Speakers, comedians, and musicians perform without corporate sponsorship mandates or editorial pre-screening. Debate arenas are strictly open-forum.',
+        body: 'Speakers, comedians, and musicians perform on the Main Stage without corporate sponsorship mandates or editorial pre-screening. Debate sessions are strictly open-forum.',
       },
       {
         heading: '03. Independent Legal Observer Presence',
@@ -384,7 +480,7 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
       },
       {
         heading: '03. Photography & Consent Zones',
-        body: 'Closed-door policy roundtables inside Hyde Pavilion operate under Chatham House Rules with strictly no unauthorized recording.',
+        body: 'Closed-door policy roundtables operate under Chatham House Rules with strictly no unauthorized recording.',
       },
     ],
   },
@@ -395,15 +491,15 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
     sections: [
       {
         heading: '01. Independent Press Accreditation',
-        body: 'Substack writers, independent documentary crews, and community podcasters receive priority accreditation at The Forum press deck.',
+        body: 'Substack writers, independent documentary crews, and community podcasters receive priority accreditation at the Main Stage press deck.',
       },
       {
         heading: '02. Decentralized Audio Feeds',
-        body: 'Clean XLR stage splits and uncompressed keynote stems are made available onsite to accredited citizen journalists.',
+        body: 'Clean XLR Main Stage splits and uncompressed keynote stems are made available onsite to accredited citizen journalists.',
       },
       {
         heading: '03. Brand Kit & St. George Cross Assets',
-        body: 'Official high-resolution Freedom Fest emblems and stage timetables are included in the downloadable Roster Dossier.',
+        body: 'Official high-resolution Freedom Fest emblems and Main Stage running orders are included in the downloadable Roster Dossier.',
       },
     ],
   },
@@ -418,7 +514,7 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
       },
       {
         heading: '02. Secret Guest Alerts',
-        body: 'Surprise midnight acoustic sets in The Cellar and late-night comedy slots are announced first on the encrypted broadcast feed.',
+        body: 'Surprise midnight acoustic sets and late-night comedy slots on the Main Stage are announced first on the encrypted broadcast feed.',
       },
     ],
   },

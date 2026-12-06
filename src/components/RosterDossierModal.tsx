@@ -5,18 +5,26 @@ import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface RosterDossierModalProps {
   isOpen: boolean;
-  initialStage: string;
+  initialFilter: string;
   onClose: () => void;
 }
 
-const STAGE_FILTERS = ['ALL', 'MAIN STAGE', 'THE FORUM', 'THE ANVIL', 'THE CELLAR', 'ACOUSTIC CELLAR'];
+const DOSSIER_FILTERS = [
+  'ALL',
+  'Keynote & Debate',
+  'Music',
+  'Comedy',
+  'FRI 12 JUL',
+  'SAT 13 JUL',
+  'SUN 14 JUL',
+];
 
-export function RosterDossierModal({ isOpen, initialStage, onClose }: RosterDossierModalProps) {
-  const [stageFilter, setStageFilter] = useState<string>(initialStage || 'ALL');
+export function RosterDossierModal({ isOpen, initialFilter, onClose }: RosterDossierModalProps) {
+  const [activeFilter, setActiveFilter] = useState<string>(initialFilter || 'ALL');
 
   useEffect(() => {
-    setStageFilter(initialStage || 'ALL');
-  }, [initialStage, isOpen]);
+    setActiveFilter(initialFilter || 'ALL');
+  }, [initialFilter, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -30,21 +38,23 @@ export function RosterDossierModal({ isOpen, initialStage, onClose }: RosterDoss
   if (!isOpen) return null;
 
   const filtered =
-    stageFilter === 'ALL'
+    activeFilter === 'ALL'
       ? FULL_ROSTER
-      : FULL_ROSTER.filter((item) => item.stage === stageFilter);
+      : FULL_ROSTER.filter(
+          (item) => item.discipline === activeFilter || item.day === activeFilter
+        );
 
   const handleDownloadDossier = () => {
     const lines = [
-      'FREEDOM FEST 2024 — OFFICIAL ROSTER DOSSIER (PHASE 01)',
-      'SECRET GROUNDS, LE12 6TF SECTOR — LEICESTERSHIRE',
-      '======================================================',
+      'FREEDOM FEST 2024 — OFFICIAL MAIN STAGE ROSTER DOSSIER (PHASE 01)',
+      'SECRET GROUNDS, LE12 6TF SECTOR — LEICESTERSHIRE (SINGLE STAGE)',
+      '=================================================================',
       '',
       ...FULL_ROSTER.map(
         (entry) =>
           `[${entry.day} // ${entry.time}] ${entry.name}\nStage: ${entry.stage} | Discipline: ${entry.discipline} | Status: ${entry.status}\n${entry.summary}\n`
       ),
-      'Plus 35+ satellite acts and surprise late-night guests disclosed via Signal Dispatch at T-48H.',
+      'Plus 35+ additional bands, speakers, and late-night guests disclosed via Signal Dispatch at T-48H.',
     ];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -76,13 +86,13 @@ export function RosterDossierModal({ isOpen, initialStage, onClose }: RosterDoss
           <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
             <div>
               <span className="text-brand-crimsonBright text-xs font-mono font-black tracking-widest uppercase block">
-                // PHASE 01 DISCLOSED TIMETABLE
+                // SINGLE MAIN STAGE · PHASE 01 TIMETABLE
               </span>
               <h3
                 id="roster-modal-title"
                 className="font-headline text-2xl sm:text-4xl font-black text-white uppercase mt-1"
               >
-                ROSTER DOSSIER &amp; SET TIMES
+                MAIN STAGE ROSTER DOSSIER
               </h3>
             </div>
             <button
@@ -96,20 +106,20 @@ export function RosterDossierModal({ isOpen, initialStage, onClose }: RosterDoss
           </div>
 
           <div className="flex flex-wrap gap-2 py-5 border-b-2 border-brand-borderMuted">
-            {STAGE_FILTERS.map((stage) => {
-              const active = stageFilter === stage;
+            {DOSSIER_FILTERS.map((filterOption) => {
+              const active = activeFilter === filterOption;
               return (
                 <button
-                  key={stage}
+                  key={filterOption}
                   type="button"
-                  onClick={() => setStageFilter(stage)}
+                  onClick={() => setActiveFilter(filterOption)}
                   className={`px-3 py-1.5 font-headline font-black text-xs uppercase tracking-wider border-2 transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-brand-red text-white border-white'
                       : 'bg-brand-deepBlue text-slate-300 border-brand-borderMuted hover:border-white'
                   }`}
                 >
-                  {stage}
+                  {filterOption}
                 </button>
               );
             })}
@@ -139,7 +149,7 @@ export function RosterDossierModal({ isOpen, initialStage, onClose }: RosterDoss
                 </div>
                 <span
                   className={`font-mono text-xs font-black uppercase whitespace-nowrap shrink-0 px-3 py-1 border ${
-                    entry.status === 'CONFIRMED'
+                    entry.status === 'CONFIRMED' || entry.status === 'BOOKED'
                       ? 'border-emerald-400/50 text-emerald-400 bg-brand-deepBlue'
                       : entry.status === 'ENCRYPTED GUEST'
                         ? 'border-brand-crimsonBright text-brand-crimsonBright bg-brand-deepBlue'
@@ -154,7 +164,7 @@ export function RosterDossierModal({ isOpen, initialStage, onClose }: RosterDoss
 
           <div className="mt-6 pt-5 border-t-2 border-brand-borderMuted flex flex-col sm:flex-row items-center justify-between gap-4">
             <span className="font-mono text-xs text-slate-300">
-              SHOWING {filtered.length} OF {FULL_ROSTER.length} DISCLOSED COHORTS (35+ TOTAL)
+              SHOWING {filtered.length} OF {FULL_ROSTER.length} MAIN STAGE SLOTS (35+ TOTAL)
             </span>
             <button
               type="button"
