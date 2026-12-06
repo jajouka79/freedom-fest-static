@@ -1,0 +1,362 @@
+import { FormEvent, useEffect, useState } from 'react';
+import { CheckCircle2, Download, X } from 'lucide-react';
+import { TICKET_TIERS, TicketTier } from '../data/festivalData';
+import { StGeorgeCrossSvg } from './BritishFlags';
+
+interface TicketEnlistmentModalProps {
+  isOpen: boolean;
+  initialTier: TicketTier;
+  onClose: () => void;
+  onPassIssued: () => void;
+}
+
+type PaymentRail = 'card' | 'lightning' | 'gate-cash';
+type DaySelection = 'Friday 12 July' | 'Saturday 13 July' | 'Sunday 14 July';
+
+export function TicketEnlistmentModal({
+  isOpen,
+  initialTier,
+  onClose,
+  onPassIssued,
+}: TicketEnlistmentModalProps) {
+  const [selectedTierId, setSelectedTierId] = useState<TicketTier['id']>(initialTier.id);
+  const [quantity, setQuantity] = useState(1);
+  const [selectedDay, setSelectedDay] = useState<DaySelection>('Saturday 13 July');
+  const [paymentRail, setPaymentRail] = useState<PaymentRail>('card');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [issuedPassCode, setIssuedPassCode] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedTierId(initialTier.id);
+    setIssuedPassCode(null);
+    setError(null);
+  }, [initialTier, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const activeTier = TICKET_TIERS.find((t) => t.id === selectedTierId) ?? TICKET_TIERS[1];
+  const totalGbp = activeTier.price * quantity;
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!fullName.trim()) {
+      setError('ENTER CITIZEN OR ALIAS NAME FOR GATE MANIFEST.');
+      return;
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('ENTER A VALID EMAIL FOR T-48H WHAT3WORDS DISPATCH.');
+      return;
+    }
+    setError(null);
+    const randomNum = Math.floor(100000 + Math.random() * 900000);
+    setIssuedPassCode(`FF24-LE12-${randomNum}`);
+    onPassIssued();
+  };
+
+  const handleDownloadPass = () => {
+    if (!issuedPassCode) return;
+    const content = [
+      'FREEDOM FEST 2024 — CITIZEN ENTRY PASS',
+      '======================================',
+      `PASS CODE: ${issuedPassCode}`,
+      `TIER: ${activeTier.name} (${activeTier.tierLabel})`,
+      `QUANTITY: ${quantity}`,
+      activeTier.id === 'day-rebel' ? `DAY ACCESS: ${selectedDay}` : 'ACCESS: FULL 3-DAY (JULY 12-14, 2024)',
+      `HOLDER: ${fullName.trim().toUpperCase()}`,
+      `DISPATCH EMAIL: ${email.trim()}`,
+      `SETTLEMENT RAIL: ${paymentRail.toUpperCase()}`,
+      `TOTAL: £${totalGbp} INC. VAT`,
+      'SECTOR: WYMESWOLD LANE, LE12 6TF — LEICESTERSHIRE',
+      'NOTE: Exact gate what3words pin issued T-48H prior to assembly.',
+    ].join('\n');
+
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${issuedPassCode.toLowerCase()}-entry-pass.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-deepBlue/85 backdrop-blur-sm p-4 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ticket-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="bg-brand-navy border-4 border-white shadow-[12px_12px_0px_0px_#C8102E] w-full max-w-2xl relative my-8">
+        <div className="h-2.5 w-full bg-white overflow-hidden">
+          <StGeorgeCrossSvg thin />
+        </div>
+
+        <div className="p-6 sm:p-8">
+          <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
+            <div>
+              <span className="text-brand-crimsonBright text-xs font-mono font-black tracking-widest uppercase block">
+                // MOBILISATION PASS ENLISTMENT
+              </span>
+              <h3
+                id="ticket-modal-title"
+                className="font-headline text-2xl sm:text-3xl font-black text-white uppercase mt-1"
+              >
+                {issuedPassCode ? 'CITIZEN ENTRY PASS ISSUED' : 'CONFIGURE ENTRY PASS'}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close ticket modal"
+              className="p-2 bg-brand-deepBlue border-2 border-brand-borderMuted hover:border-white text-white transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {issuedPassCode ? (
+            <div className="pt-6 space-y-6">
+              <div className="bg-brand-deepBlue border-2 border-emerald-400 p-6">
+                <div className="flex items-center gap-3 text-emerald-400 font-headline font-black text-lg uppercase">
+                  <CheckCircle2 className="w-6 h-6 shrink-0" />
+                  <span>ENLISTMENT CONFIRMED // SECTOR LE12</span>
+                </div>
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs tabular-nums">
+                  <div className="border border-brand-borderMuted p-3 bg-brand-navy">
+                    <span className="text-slate-400 block">PASS SERIAL</span>
+                    <span className="text-white font-black text-base">{issuedPassCode}</span>
+                  </div>
+                  <div className="border border-brand-borderMuted p-3 bg-brand-navy">
+                    <span className="text-slate-400 block">ALLOCATION</span>
+                    <span className="text-brand-crimsonBright font-black text-base">
+                      {quantity} × {activeTier.name}
+                    </span>
+                  </div>
+                  <div className="border border-brand-borderMuted p-3 bg-brand-navy">
+                    <span className="text-slate-400 block">HOLDER</span>
+                    <span className="text-white font-bold uppercase">{fullName}</span>
+                  </div>
+                  <div className="border border-brand-borderMuted p-3 bg-brand-navy">
+                    <span className="text-slate-400 block">SETTLEMENT</span>
+                    <span className="text-white font-bold uppercase">
+                      £{totalGbp} ({paymentRail.toUpperCase()})
+                    </span>
+                  </div>
+                </div>
+                <p className="font-body text-xs text-slate-300 mt-4 leading-relaxed">
+                  Your rendezvous pass has been queued for{' '}
+                  <strong className="text-white">{email}</strong>. Exact what3words entrance gate
+                  coordinates will be dispatched 48 hours before gates open on July 12, 2024.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={handleDownloadPass}
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-sm tracking-widest py-4 px-6 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>DOWNLOAD PASS RECEIPT</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="bg-brand-deepBlue hover:bg-white hover:text-brand-navy text-white font-headline font-black text-sm tracking-widest py-4 px-6 uppercase border-2 border-brand-borderMuted cursor-pointer transition-colors"
+                >
+                  DONE
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="pt-6 space-y-5" noValidate>
+              <div>
+                <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
+                  SELECT PASS TIER
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {TICKET_TIERS.map((tier) => {
+                    const selected = tier.id === selectedTierId;
+                    return (
+                      <button
+                        key={tier.id}
+                        type="button"
+                        onClick={() => setSelectedTierId(tier.id)}
+                        className={`p-3 text-left border-2 transition-colors cursor-pointer ${
+                          selected
+                            ? 'bg-brand-red border-white text-white shadow-[4px_4px_0px_#000B26]'
+                            : 'bg-brand-deepBlue border-brand-borderMuted text-slate-300 hover:border-white'
+                        }`}
+                      >
+                        <div className="font-headline font-black text-xs uppercase">{tier.name}</div>
+                        <div className="font-headline font-black text-xl mt-1 tabular-nums">
+                          £{tier.price}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
+                    QUANTITY
+                  </label>
+                  <div className="flex items-center border-2 border-brand-borderMuted bg-brand-deepBlue">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      className="px-4 py-3 font-headline font-black text-lg text-white hover:bg-brand-red transition-colors cursor-pointer"
+                      aria-label="Decrease quantity"
+                    >
+                      −
+                    </button>
+                    <span className="flex-1 text-center font-headline font-black text-lg text-white tabular-nums">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.min(6, q + 1))}
+                      className="px-4 py-3 font-headline font-black text-lg text-white hover:bg-brand-red transition-colors cursor-pointer"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {activeTier.id === 'day-rebel' ? (
+                  <div>
+                    <label
+                      htmlFor="day-select"
+                      className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
+                    >
+                      SELECT DAY
+                    </label>
+                    <select
+                      id="day-select"
+                      value={selectedDay}
+                      onChange={(e) => setSelectedDay(e.target.value as DaySelection)}
+                      className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted text-white font-headline font-bold text-sm px-4 py-3.5 focus:outline-none focus:border-white"
+                    >
+                      <option value="Friday 12 July">Friday 12 July</option>
+                      <option value="Saturday 13 July">Saturday 13 July</option>
+                      <option value="Sunday 14 July">Sunday 14 July</option>
+                    </select>
+                  </div>
+                ) : (
+                  <div>
+                    <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
+                      ASSEMBLY WINDOW
+                    </label>
+                    <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-4 py-3.5 font-mono text-xs text-slate-200 font-bold">
+                      JULY 12 — 14, 2024 (FULL 3 DAYS)
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
+                  PAYMENT RAIL
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'card', label: 'DEBIT / CREDIT' },
+                    { id: 'lightning', label: 'BTC LIGHTNING' },
+                    { id: 'gate-cash', label: 'CASH VOUCHER' },
+                  ].map((rail) => (
+                    <button
+                      key={rail.id}
+                      type="button"
+                      onClick={() => setPaymentRail(rail.id as PaymentRail)}
+                      className={`py-2.5 px-2 font-headline font-black text-xs uppercase border-2 transition-colors cursor-pointer ${
+                        paymentRail === rail.id
+                          ? 'bg-white text-brand-navy border-white'
+                          : 'bg-brand-deepBlue text-slate-300 border-brand-borderMuted hover:border-white'
+                      }`}
+                    >
+                      {rail.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="attendee-name"
+                    className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
+                  >
+                    CITIZEN / ALIAS NAME
+                  </label>
+                  <input
+                    id="attendee-name"
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="E.G. ARTHUR PENDRAGON"
+                    className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted focus:border-white px-4 py-3 text-white font-headline text-sm font-bold placeholder:text-slate-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="attendee-email"
+                    className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
+                  >
+                    DISPATCH EMAIL
+                  </label>
+                  <input
+                    id="attendee-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="CITIZEN@DOMAIN.CO.UK"
+                    className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted focus:border-white px-4 py-3 text-white font-headline text-sm font-bold placeholder:text-slate-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <div className="bg-brand-red/20 border-2 border-brand-crimsonBright px-4 py-2.5 font-mono text-xs text-white font-bold">
+                  {error}
+                </div>
+              )}
+
+              <div className="pt-4 border-t-2 border-brand-borderMuted flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="tabular-nums">
+                  <span className="font-mono text-xs text-slate-400 block">TOTAL MOBILISATION</span>
+                  <span className="font-headline text-3xl font-black text-white">£{totalGbp}</span>
+                  <span className="font-mono text-xs text-slate-400 ml-1">INC. VAT</span>
+                </div>
+                <button
+                  type="submit"
+                  className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-sm tracking-widest px-8 py-4 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
+                >
+                  ISSUE ENTRY PASS
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

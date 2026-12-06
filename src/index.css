@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-navy: #011A53;
+  --color-brand-deepBlue: #000B26;
+  --color-brand-royal: #012169;
+  --color-brand-royalBright: #0b2875;
+  --color-brand-royalVibrant: #082d8c;
+  --color-brand-royalMid: #0a2569;
+  --color-brand-royalDeep: #09277d;
+  --color-brand-red: #C8102E;
+  --color-brand-crimson: #d80027;
+  --color-brand-crimsonBright: #ff2a4b;
+  --color-brand-borderMuted: #1a3b8b;
+
+  --font-headline: "Space Grotesk", "Bebas Neue", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.hazard-stripe-pattern {
+  background: repeating-linear-gradient(
+    -45deg,
+    #C8102E,
+    #C8102E 10px,
+    #ffffff 10px,
+    #ffffff 20px
+  );
+}
+
+.hazard-stripe-dark {
+  background: repeating-linear-gradient(
+    -45deg,
+    #C8102E,
+    #C8102E 10px,
+    #011A53 10px,
+    #011A53 20px
+  );
+}
+
+.grid-overlay {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+.diagonal-bg {
+  background:
+    linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.04) 52%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.04) 52%, transparent 52%);
+  background-size: 80px 80px;
+}
+
+.union-jack-hero-bg {
+  background-color: #0b2875;
+  background-image:
+    linear-gradient(to bottom, rgba(11, 40, 117, 0.75), rgba(8, 45, 140, 0.92)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23082d8c'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+.text-outline-red {
+  -webkit-text-stroke: 2px #C8102E;
+  color: transparent;
+}
+
+.text-outline-white {
+  -webkit-text-stroke: 2px #ffffff;
+  color: transparent;
+}
+
+.sovereignty-badge {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-ping,
+  .animate-pulse {
+    animation: none;
+  }
+}

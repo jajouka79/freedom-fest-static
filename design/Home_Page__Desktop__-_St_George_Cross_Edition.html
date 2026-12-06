@@ -1,0 +1,837 @@
+<!DOCTYPE html><html class="scroll-smooth dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FREEDOM FEST 2024 — Radical Sovereignty. Unfiltered Truth.</title>
+<!-- Google Fonts: Space Grotesk, Inter & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Space+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Forms & Container Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#011A53',
+              deepBlue: '#000B26',
+              royal: '#012169',
+              royalBright: '#0b2875',
+              royalVibrant: '#082d8c',
+              royalMid: '#0a2569',
+              royalDeep: '#09277d',
+              red: '#C8102E',
+              crimson: '#d80027',
+              crimsonBright: '#ff2a4b',
+              borderMuted: '#1a3b8b'
+            }
+          },
+          fontFamily: {
+            headline: ['Space Grotesk', 'Bebas Neue', 'sans-serif'],
+            mono: ['Space Grotesk', 'monospace'],
+            body: ['Inter', 'sans-serif'],
+            label: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+            lg: "0px",
+            xl: "0px",
+            full: "9999px"
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Hazard & Texture Styles -->
+<style data-purpose="hazard-stripes">
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      display: inline-block;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .hazard-stripe-pattern {
+      background: repeating-linear-gradient(
+        -45deg,
+        #C8102E,
+        #C8102E 10px,
+        #ffffff 10px,
+        #ffffff 20px
+      );
+    }
+    .hazard-stripe-dark {
+      background: repeating-linear-gradient(
+        -45deg,
+        #C8102E,
+        #C8102E 10px,
+        #011A53 10px,
+        #011A53 20px
+      );
+    }
+    .grid-overlay {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    }
+    .diagonal-bg {
+      background: 
+        linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0.04) 52%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0.04) 52%, transparent 52%);
+      background-size: 80px 80px;
+    }
+    .union-jack-hero-bg {
+      background-color: #0b2875;
+      background-image: 
+        linear-gradient(to bottom, rgba(11, 40, 117, 0.75), rgba(8, 45, 140, 0.92)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23082d8c'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+    .text-outline-red {
+      -webkit-text-stroke: 2px #C8102E;
+      color: transparent;
+    }
+    .text-outline-white {
+      -webkit-text-stroke: 2px #ffffff;
+      color: transparent;
+    }
+    .sovereignty-badge {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      animation: marquee 24s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-brand-royalBright text-white font-body antialiased overflow-x-hidden selection:bg-brand-red selection:text-white">
+<!-- BEGIN: Official Notice Top Bar -->
+<div class="bg-brand-deepBlue border-b-2 border-brand-red text-xs tracking-widest uppercase font-mono py-2.5 px-6 flex justify-between items-center z-50 relative" data-purpose="top-alert-banner">
+<div class="container mx-auto flex justify-between items-center">
+<div class="flex items-center space-x-3">
+<span class="inline-block w-2.5 h-2.5 bg-brand-crimsonBright animate-ping"></span>
+<span class="font-black text-brand-crimsonBright tracking-wider">// OFFICIAL DIRECTIVE:</span>
+<span class="text-white font-bold hidden sm:inline">SECRET LEICESTERSHIRE GROUNDS — COORDINATES ISSUED T-48H</span>
+<span class="text-white font-bold sm:hidden">LEICESTERSHIRE GROUNDS (T-48H)</span>
+</div>
+<div class="hidden md:flex items-center space-x-6 text-xs text-slate-300 font-bold">
+<span class="flex items-center gap-1.5"><span class="text-emerald-400">●</span> CIPHER SECURED</span>
+<span>// CITIZEN ALLOCATION: 84% MOBILISED</span>
+<span class="text-brand-crimsonBright font-mono font-black">[GB] MADE IN GREAT BRITAIN</span>
+</div>
+</div>
+</div>
+<!-- END: Official Notice Top Bar -->
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-40 backdrop-blur-md border-b-4 border-brand-red bg-brand-deepBlue/80" data-purpose="main-navigation"><div class="container mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4"><nav class="hidden lg:flex items-center space-x-8 font-headline font-black text-sm tracking-widest order-2 md:order-1"><a class="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright" href="#lineup">LINEUP</a><a class="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright" href="#speakers">SPEAKERS</a><a class="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright" href="#pillars">MANIFESTO</a></nav><div class="flex justify-center items-center order-1 md:order-2 py-1"><a class="inline-flex items-center gap-4 group cursor-pointer py-1" href="#"><img alt="Freedom Fest - The Great British Uprising" class="w-auto object-contain h-48 md:h-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7"></a></div><div class="flex items-center space-x-6 order-3"><nav class="hidden lg:flex items-center space-x-8 font-headline font-black text-sm tracking-widest"><a class="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright" href="#location">LOCATION</a></nav><a class="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-sm font-black tracking-widest px-6 py-2.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-all transform hover:-translate-y-0.5" href="#tickets">ENLIST TICKETS</a></div></div></header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: Hero Section -->
+<section class="relative min-h-[90vh] union-jack-hero-bg flex items-center justify-center overflow-hidden py-16 lg:py-24 border-b-4 border-brand-red" data-purpose="hero-banner">
+<!-- Grid Overlay -->
+<div class="absolute inset-0 grid-overlay opacity-30 pointer-events-none"></div>
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-red/30 blur-[130px] rounded-full pointer-events-none"></div>
+<div class="absolute top-1/2 right-0 w-[500px] h-[500px] bg-brand-royalVibrant/50 blur-[160px] rounded-full pointer-events-none"></div>
+<div class="container mx-auto px-6 relative z-10">
+<!-- Top Badge / Sovereign Tag -->
+<div class="flex items-center space-x-3 mb-6">
+<div class="inline-flex items-center bg-brand-red text-white text-xs md:text-sm font-headline font-black tracking-widest uppercase px-4 py-1.5 border-2 border-white shadow-[4px_4px_0px_#000]">
+          THE GREAT BRITISH UPRISING // LEICESTERSHIRE
+        </div>
+<div class="sovereignty-badge bg-brand-red w-9 h-9 flex items-center justify-center border-2 border-white shadow-[2px_2px_0px_#000]">
+<span class="material-symbols-outlined text-white text-sm" data-icon="workspace_premium">workspace_premium</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Giant Headline & Manifesto Intro -->
+<div class="lg:col-span-7 flex flex-col space-y-6">
+<h1 class="font-headline tracking-tighter text-6xl sm:text-7xl xl:text-8xl 2xl:text-9xl font-black uppercase leading-[0.88] text-white">
+            RADICAL<br>
+<span class="text-brand-crimsonBright drop-shadow-[4px_4px_0px_#ffffff] inline-block">SOVEREIGNTY.</span><br>
+            UNFILTERED <span class="text-white drop-shadow-[4px_4px_0px_#C8102E]">TRUTH.</span>
+</h1>
+<p class="font-body text-base sm:text-lg text-slate-100 max-w-2xl leading-relaxed border-l-4 border-brand-red pl-5 py-1 font-medium bg-brand-navy/60 backdrop-blur-sm p-4 border border-brand-borderMuted">
+            Freedom Fest is more than a gathering: it's a <strong class="text-white underline decoration-brand-red decoration-4 font-black">Great British uprising</strong> of the mind. We bridge the gap between heavy riffs and hard-hitting policy, celebrating the individual sovereignty that defines our nation's radical history. In the heart of Leicestershire, we dismantle the mainstream narrative and replace it with uncensored creativity and unfiltered discourse. This is Cool Britannia, redefined for the age of activism.
+          </p>
+<!-- Dual Call to Actions -->
+<div class="pt-2 flex flex-wrap items-center gap-5">
+<a class="inline-block bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-xl font-black tracking-widest px-10 py-5 uppercase border-4 border-white shadow-[8px_8px_0px_#000B26] hover:shadow-[2px_2px_0px_#000B26] transition-all transform hover:-translate-x-0.5 hover:-translate-y-0.5" href="#tickets">
+              ENLIST NOW
+            </a>
+<a class="inline-flex items-center space-x-2 font-headline font-black text-sm uppercase tracking-widest text-white px-8 py-5 border-4 border-white bg-brand-navy hover:bg-white hover:text-brand-royal transition shadow-[6px_6px_0px_#000B26]" href="#pillars">
+<span>EXPLORE MANIFESTO</span>
+<span class="text-brand-crimsonBright font-bold">→</span>
+</a>
+</div>
+<!-- Emblem / Badges -->
+<div class="flex items-center space-x-4 pt-2 text-xs font-mono text-slate-200">
+<div class="flex items-center gap-2 bg-brand-deepBlue/80 px-3 py-1.5 border border-brand-borderMuted">
+<div class="w-16 h-8 bg-white overflow-hidden p-[1px] border-2 border-white/40 shadow-sm inline-block"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></svg></div>
+<span class="font-black tracking-widest text-white">MADE IN GREAT BRITAIN</span>
+</div>
+<span>•</span>
+<span class="tracking-wider">LIMITED TO 5,000 PATRIOTS</span>
+<span>•</span>
+<span class="text-emerald-400 font-bold">100% INDEPENDENT</span>
+</div>
+</div>
+<!-- Right Column: Tactical Rebellion Countdown Clock -->
+<div class="lg:col-span-5">
+<div class="relative bg-brand-navy border-4 border-white shadow-[12px_12px_0px_0px_#C8102E] p-8 md:p-10" data-purpose="rebellion-countdown-module">
+<!-- Diagonal Hazard Accent -->
+<div class="absolute top-0 right-0 w-32 h-6 bg-white border-l-2 border-b-2 border-white overflow-hidden flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><rect fill="#ffffff" height="30" width="60"></rect><rect fill="#C8102E" height="30" width="10" x="25"></rect><rect fill="#C8102E" height="10" width="60" y="10"></rect></svg></div>
+<div class="flex items-center justify-between pb-6 border-b-2 border-brand-borderMuted">
+<div>
+<span class="text-brand-crimsonBright text-xs font-headline font-black tracking-[0.25em] block">// TIME REMAINING</span>
+<h3 class="font-headline text-3xl font-black tracking-wider text-white">REBELLION COUNTDOWN</h3>
+</div>
+<div class="w-12 h-12 bg-brand-deepBlue border-2 border-brand-borderMuted flex items-center justify-center text-brand-crimsonBright">
+<span class="material-symbols-outlined text-2xl" data-icon="castle">castle</span>
+</div>
+</div>
+<!-- Prominent Countdown Displays -->
+<div class="grid grid-cols-4 gap-2 my-8 text-center">
+<div class="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
+<div class="font-headline text-4xl xl:text-5xl text-white font-black tracking-tight" id="timer-days">142</div>
+<div class="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">DAYS</div>
+</div>
+<div class="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
+<div class="font-headline text-4xl xl:text-5xl text-brand-crimsonBright font-black tracking-tight" id="timer-hours">09</div>
+<div class="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">HRS</div>
+</div>
+<div class="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
+<div class="font-headline text-4xl xl:text-5xl text-white font-black tracking-tight" id="timer-mins">22</div>
+<div class="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">MINS</div>
+</div>
+<div class="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
+<div class="font-headline text-4xl xl:text-5xl text-brand-crimsonBright font-black tracking-tight" id="timer-secs">52</div>
+<div class="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">SECS</div>
+</div>
+</div>
+<div class="space-y-3 font-mono text-xs text-slate-200">
+<div class="flex justify-between py-1.5 border-b border-brand-borderMuted">
+<span class="text-slate-400">OPERATION PHASE:</span>
+<span class="font-bold text-white tracking-widest">PHASE 02 REBELLION</span>
+</div>
+<div class="flex justify-between py-1.5 border-b border-brand-borderMuted">
+<span class="text-slate-400">DATES OF ASSEMBLY:</span>
+<span class="font-bold text-white">JULY 12 — 14, 2024</span>
+</div>
+<div class="flex justify-between py-1.5 border-b border-brand-borderMuted">
+<span class="text-slate-400">SECTOR LOCATION:</span>
+<span class="font-bold text-brand-crimsonBright">LEICESTERSHIRE [CLASSIFIED]</span>
+</div>
+<div class="flex justify-between py-1.5">
+<span class="text-slate-400">SECURITY STATUS:</span>
+<span class="font-bold text-emerald-400 flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SECURE PERIMETER
+                </span>
+</div>
+</div>
+<div class="mt-8 pt-4">
+<a class="w-full text-center block bg-brand-red hover:bg-brand-crimsonBright text-white py-4 font-headline font-black tracking-widest text-base uppercase transition-all duration-150 border-2 border-white shadow-[4px_4px_0px_#000B26]" href="#tickets">
+                SECURE CITIZEN ENTRY PASS
+              </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Hero Section -->
+<!-- BEGIN: Breaking News Ticker / Red Ribbon -->
+<div class="relative overflow-hidden bg-brand-red border-y-4 border-white py-3.5 font-headline font-black text-lg md:text-xl tracking-wider text-white shadow-xl z-30" data-purpose="hazard-ticker-strip">
+<div class="whitespace-nowrap flex space-x-8 animate-marquee uppercase">
+<span class="inline-flex items-center space-x-6">
+<span>CLAIM THE NARRATIVE</span>
+<span class="text-white text-base">■</span>
+<span>JULY 12-14, 2024</span>
+<span class="text-white text-base">■</span>
+<span>SECRET GROUNDS, LEICESTERSHIRE</span>
+<span class="text-white text-base">■</span>
+<span>NO COMPROMISE. NO PERMISSION.</span>
+<span class="text-white text-base">■</span>
+<span>COOL BRITANNIA REDEFINED</span>
+<span class="text-white text-base">■</span>
+<span>CLAIM THE NARRATIVE</span>
+<span class="text-white text-base">■</span>
+<span>JULY 12-14, 2024</span>
+<span class="text-white text-base">■</span>
+<span>SECRET GROUNDS, LEICESTERSHIRE</span>
+<span class="text-white text-base">■</span>
+<span>NO COMPROMISE. NO PERMISSION.</span>
+</span>
+<span class="inline-flex items-center space-x-6">
+<span>CLAIM THE NARRATIVE</span>
+<span class="text-white text-base">■</span>
+<span>JULY 12-14, 2024</span>
+<span class="text-white text-base">■</span>
+<span>SECRET GROUNDS, LEICESTERSHIRE</span>
+<span class="text-white text-base">■</span>
+<span>NO COMPROMISE. NO PERMISSION.</span>
+<span class="text-white text-base">■</span>
+<span>COOL BRITANNIA REDEFINED</span>
+<span class="text-white text-base">■</span>
+<span>CLAIM THE NARRATIVE</span>
+<span class="text-white text-base">■</span>
+<span>JULY 12-14, 2024</span>
+<span class="text-white text-base">■</span>
+<span>SECRET GROUNDS, LEICESTERSHIRE</span>
+<span class="text-white text-base">■</span>
+<span>NO COMPROMISE. NO PERMISSION.</span>
+</span>
+</div>
+</div>
+<!-- END: Breaking News Ticker / Red Ribbon -->
+<!-- BEGIN: The 4 Pillars / Manifesto Section -->
+<section class="py-24 bg-gradient-to-b from-brand-royalDeep via-brand-royalBright to-brand-royalMid diagonal-bg relative" data-purpose="four-pillars-manifesto" id="pillars">
+<div class="container mx-auto px-6 relative z-10">
+<!-- Section Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b-2 border-brand-borderMuted">
+<div class="max-w-3xl">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-brand-red text-white text-xs font-headline font-black px-4 py-1 uppercase tracking-widest border border-white">
+              THE 4 PILLARS
+            </div>
+<div class="w-16 h-4 bg-white border border-white overflow-hidden shadow-sm flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><rect fill="#ffffff" height="30" width="60"></rect><rect fill="#C8102E" height="30" width="10" x="25"></rect><rect fill="#C8102E" height="10" width="60" y="10"></rect></svg></div>
+<span class="text-brand-crimsonBright text-xs font-mono font-bold tracking-widest">// THE COOL BRITANNIA MANIFESTO</span>
+</div>
+<h2 class="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
+            A CATALYST FOR <span class="bg-brand-red px-3 py-0.5 text-white italic underline decoration-4 decoration-white">TRUTH</span> AND <span class="text-outline-white">MUSIC.</span>
+</h2>
+</div>
+<p class="font-body text-slate-200 text-base sm:text-lg max-w-md leading-relaxed font-medium">
+          In Leicestershire we cast off media hysteria. 4 core battlefronts forged to guarantee speech, sounds, humor, and sovereign survival.
+        </p>
+</div>
+<!-- 4 Pillars Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Pillar 01 -->
+<div class="bg-brand-navy border-4 border-brand-borderMuted p-8 relative group hover:border-brand-red transition-all duration-300 shadow-xl flex flex-col justify-between">
+<div class="absolute top-0 right-0 w-16 h-10 bg-white border-l-2 border-b-2 border-brand-borderMuted overflow-hidden opacity-90"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><rect fill="#ffffff" height="30" width="60"></rect><rect fill="#C8102E" height="30" width="10" x="25"></rect><rect fill="#C8102E" height="10" width="60" y="10"></rect></svg></div>
+<div>
+<div class="w-14 h-14 bg-brand-red text-white font-headline text-3xl font-black flex items-center justify-center mb-6 border-2 border-white shadow-[3px_3px_0px_#000]">
+              01
+            </div>
+<h3 class="font-headline text-2xl font-black tracking-wide uppercase text-white group-hover:text-brand-crimsonBright transition-colors mb-3">
+              SOVEREIGNTY OF SPEECH
+            </h3>
+<p class="font-body text-sm text-slate-200 leading-relaxed">
+              Unfiltered, unmoderated political and health dialogue challenging orthodoxies. No shadow-bans, no algorithmic censorship, and zero apologies.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between font-mono text-xs text-slate-300">
+<span>ARENA: HYDE PAVILION</span>
+<span class="text-brand-crimsonBright font-bold">UNRESTRICTED</span>
+</div>
+</div>
+<!-- Pillar 02 -->
+<div class="bg-brand-navy border-4 border-brand-borderMuted p-8 relative group hover:border-white transition-all duration-300 shadow-xl flex flex-col justify-between">
+<div class="w-16 h-4 bg-white border border-white overflow-hidden shadow-sm flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><rect fill="#ffffff" height="30" width="60"></rect><rect fill="#C8102E" height="30" width="10" x="25"></rect><rect fill="#C8102E" height="10" width="60" y="10"></rect></svg></div>
+<div>
+<div class="w-14 h-14 bg-white text-brand-navy font-headline text-3xl font-black flex items-center justify-center mb-6 border-2 border-brand-red shadow-[3px_3px_0px_#C8102E]">
+              02
+            </div>
+<h3 class="font-headline text-2xl font-black tracking-wide uppercase text-white group-hover:text-white transition-colors mb-3">
+              RADICAL SOUND &amp; RIFFS
+            </h3>
+<p class="font-body text-sm text-slate-200 leading-relaxed">
+              Raw British rock, punk, and underground beats that refuse to bow to censorship. High-decibel rebellion engineered without corporate record label sanitization.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between font-mono text-xs text-slate-300">
+<span>STAGE: THE ANVIL</span>
+<span class="text-white font-bold">120dB LIVE</span>
+</div>
+</div>
+<!-- Pillar 03 -->
+<div class="bg-brand-navy border-4 border-brand-borderMuted p-8 relative group hover:border-brand-red transition-all duration-300 shadow-xl flex flex-col justify-between">
+<div class="absolute top-0 right-0 w-16 h-10 bg-white border-l-2 border-b-2 border-brand-borderMuted overflow-hidden opacity-90"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><rect fill="#ffffff" height="30" width="60"></rect><rect fill="#C8102E" height="30" width="10" x="25"></rect><rect fill="#C8102E" height="10" width="60" y="10"></rect></svg></div>
+<div>
+<div class="w-14 h-14 bg-brand-red text-white font-headline text-3xl font-black flex items-center justify-center mb-6 border-2 border-white shadow-[3px_3px_0px_#000]">
+              03
+            </div>
+<h3 class="font-headline text-2xl font-black tracking-wide uppercase text-white group-hover:text-brand-crimsonBright transition-colors mb-3">
+              COUNTER-CULTURE COMEDY
+            </h3>
+<p class="font-body text-sm text-slate-200 leading-relaxed">
+              Sharp, fearless British satire that cuts straight through institutional nonsense. Comedians who refuse safe spaces and unleash uncompromising wit.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between font-mono text-xs text-slate-300">
+<span>FORUM: THE CELLAR</span>
+<span class="text-brand-crimsonBright font-bold">NO SAFE ZONES</span>
+</div>
+</div>
+<!-- Pillar 04 -->
+<div class="bg-brand-navy border-4 border-brand-borderMuted p-8 relative group hover:border-brand-red transition-all duration-300 shadow-xl flex flex-col justify-between">
+<div class="w-16 h-4 bg-white border border-white overflow-hidden shadow-sm flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><rect fill="#ffffff" height="30" width="60"></rect><rect fill="#C8102E" height="30" width="10" x="25"></rect><rect fill="#C8102E" height="10" width="60" y="10"></rect></svg></div>
+<div>
+<div class="w-14 h-14 bg-brand-deepBlue text-white font-headline text-3xl font-black flex items-center justify-center mb-6 border-2 border-white shadow-[3px_3px_0px_#fff]">
+              04
+            </div>
+<h3 class="font-headline text-2xl font-black tracking-wide uppercase text-white group-hover:text-brand-crimsonBright transition-colors mb-3">
+              BRITISH INDEPENDENCE
+            </h3>
+<p class="font-body text-sm text-slate-200 leading-relaxed">
+              Celebrating the resilience, grit, and autonomous spirit of the British Isles. Supporting independent UK farms, uncensored presses, and sovereign communities.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between font-mono text-xs text-slate-300">
+<span>MARKET: SOVEREIGN GUILD</span>
+<span class="text-emerald-400 font-bold">AUTONOMOUS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: The 4 Pillars / Manifesto Section -->
+<!-- BEGIN: Lineup & Headliners / Speakers Teaser Section -->
+<section class="py-24 bg-gradient-to-b from-brand-royalMid via-brand-royalVibrant to-brand-royalDeep border-t-4 border-white relative" data-purpose="lineup-showcase" id="lineup">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<div>
+<div class="flex items-center space-x-2 text-brand-crimsonBright text-xs font-headline font-black tracking-widest uppercase mb-3">
+<span class="w-3 h-3 bg-brand-red inline-block"></span>
+<span>UNFILTERED VOICES &amp; SOUNDS</span>
+</div>
+<h2 class="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
+            HEADLINERS &amp; COMBATANTS
+          </h2>
+</div>
+<div class="bg-brand-deepBlue border-2 border-brand-borderMuted px-5 py-3 font-mono text-xs flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-crimsonBright animate-ping"></span>
+<span class="text-slate-300">REVEAL STATUS: </span>
+<span class="text-brand-crimsonBright font-black">PHASE 01 DISCLOSED</span>
+</div>
+</div>
+<!-- Grid of Artist & Speaker Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-brand-navy border-4 border-white shadow-[10px_10px_0px_0px_#C8102E] relative overflow-hidden group">
+<div class="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 6"><rect fill="#ffffff" height="6" width="60"></rect><rect fill="#C8102E" height="6" width="6" x="27"></rect><rect fill="#C8102E" height="2" width="60" y="2"></rect></svg></div>
+<div class="relative h-80 overflow-hidden bg-slate-900">
+<img alt="The Sovereign Horde Band" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5b0Im8Q2Juz3e_H-tXUMTZ4WMLTERzvi6fLGMkyaXsFa75aaQho-qSoXgtOh4OBMaXg_DcxENfcOy39i-tWNTEnTfmp5TzM8jXqWaEZ-_-Rx-ZPd4iUZkc6TPgL1UmAyMZT3T3png5qDfL5vBsSZ1lonYTU1gtALMmZBwwbFhRGNl2mzEH5cDhhIjhLy6OR0DOD9E3peiLPZgXNrqXUq08lxym1bbYHCKE1MaGRw">
+<div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-4 flex gap-2">
+<span class="bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1">MAIN STAGE</span>
+<span class="bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2 py-1">FRIDAY HEADLINER</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-3xl font-black text-white uppercase tracking-tight">THE ANARCHIST ORCHESTRA</h3>
+<p class="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+              Industrial anti-establishment rock and explosive guitar defiance rejecting the nanny-state narrative.
+            </p>
+<div class="mt-6 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
+<span class="text-slate-400">SET: 21:30 BST</span>
+<span class="text-brand-crimsonBright font-black uppercase">CONFIRMED</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-brand-navy border-4 border-white shadow-[10px_10px_0px_0px_#012169] relative overflow-hidden group">
+<div class="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 6"><rect fill="#ffffff" height="6" width="60"></rect><rect fill="#C8102E" height="6" width="6" x="27"></rect><rect fill="#C8102E" height="2" width="60" y="2"></rect></svg></div>
+<div class="relative h-80 overflow-hidden bg-slate-900">
+<img alt="Dissident Voices Keynote" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATtxS7zM7SxGVRVT4AQa-jm9_Ms2cvimLzsnxEFWbXftkAcHwziGpX-ic_GZ-fJA9OjyypvAP5-dGJcvpa7loT1MUWSQGa6wKcg9jy2TLpXjDq0eP9_-F4MzJdVUq73wORd5Ej1pbmS0Z4ArCfnkRQh41EL0R2roQ_LRV27ZZb2dFpkT838xeFeYm6YX8SFhcbMrAHXT8LeMhPFxOGg-XCeLEuFh9aSwPRO1rxBmE">
+<div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-4 flex gap-2">
+<span class="bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1">THE FORUM</span>
+<span class="bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2 py-1">KEYNOTE DEBATER</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-3xl font-black text-white uppercase tracking-tight">DISSIDENT VOICES PANEL</h3>
+<p class="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+              Featuring frontline journalists and medical freedom advocates dissecting algorithmic propaganda.
+            </p>
+<div class="mt-6 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
+<span class="text-slate-400">SESSION: 15:00 BST</span>
+<span class="text-brand-crimsonBright font-black uppercase">CONFIRMED</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-brand-navy border-4 border-white shadow-[10px_10px_0px_0px_#C8102E] relative overflow-hidden group">
+<div class="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center"><svg class="w-full h-full object-cover" viewBox="0 0 60 6"><rect fill="#ffffff" height="6" width="60"></rect><rect fill="#C8102E" height="6" width="6" x="27"></rect><rect fill="#C8102E" height="2" width="60" y="2"></rect></svg></div>
+<div class="relative h-80 overflow-hidden bg-slate-900">
+<img alt="Sovereign Sound System Performance" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFufKT2dLGQD7IC7G0jsZRcOG605J7u2e5rNOia6-TuoZctsEKmtH_fR6Tn2-ssfEzvxYzzFsOG-yCkDt2FOejUDKhFkwjQwqt1omNNIQEQdoTQrF_YJrDuAl9CR1XvK6MeuW7G3AOZssb-hez2MhBHncvPAyuuCGBbZoII6YSvMg2N41sJanC8QA3ApMRWjsJVSzXCFWnevIVisnzVGyEYTOKrkVNzcf71My_vyxmawL11U1POsNqGKhiYLoReT9ixQwC0wr2i0Y">
+<div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-4 flex gap-2">
+<span class="bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1">ACOUSTIC CELLAR</span>
+<span class="bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2 py-1">MIDNIGHT VIGIL</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline text-3xl font-black text-white uppercase tracking-tight">SOVEREIGN SOUND SYSTEM</h3>
+<p class="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+              Bass-heavy analog sounds, synth riot anthems, and underground poetry engineered for the awakened mind.
+            </p>
+<div class="mt-6 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
+<span class="text-slate-400">SET: 23:45 BST</span>
+<span class="text-white font-black uppercase">TBA / REVEALING SOON</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lineup Callout Banner -->
+<div class="mt-14 bg-brand-deepBlue border-2 border-brand-borderMuted p-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+<div>
+<span class="text-brand-crimsonBright font-headline font-black text-xs tracking-widest uppercase">// SECRET GUEST COHORTS</span>
+<h4 class="font-headline text-2xl md:text-3xl font-black text-white uppercase mt-1">PLUS OVER 35 ADDITIONAL BANDS, ESSAYISTS &amp; SATELLITE STAGES</h4>
+<p class="font-body text-xs text-slate-300 mt-1">Full performance times and underground stage maps dispatched via Signal / Encrypted Dispatch.</p>
+</div>
+<a class="bg-white text-brand-royal hover:bg-brand-red hover:text-white font-headline font-black text-sm tracking-widest px-8 py-4 uppercase transition-all shadow-[4px_4px_0px_#C8102E] whitespace-nowrap" href="#">
+          DOWNLOAD ROSTER DOSSIER [.PDF]
+        </a>
+</div>
+</div>
+</section>
+<!-- END: Lineup & Headliners / Speakers Teaser Section -->
+<!-- BEGIN: Festival Logistics & Secret Grounds (Location) -->
+<section class="py-24 bg-brand-royalBright border-t-4 border-brand-red relative" data-purpose="location-grounds" id="location">
+<div class="container mx-auto px-6">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<div class="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white mb-3">
+          TACTICAL LOCATION &amp; GROUNDS
+        </div>
+<h2 class="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white">
+          SECRET GROUNDS, LE1 — LEICESTERSHIRE
+        </h2>
+<p class="font-body text-slate-200 mt-3 text-sm md:text-base">
+          Nestled within private historic farmland in central England. 90 minutes from London St Pancras with full off-grid infrastructure.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left: Logistics Cards -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="bg-brand-navy border-2 border-brand-borderMuted p-6">
+<div class="w-10 h-10 bg-brand-red flex items-center justify-center text-white mb-4 border border-white">
+<span class="material-symbols-outlined text-xl" data-icon="lock_clock">lock_clock</span>
+</div>
+<h4 class="font-headline text-xl font-bold uppercase text-white mb-2">COORDINATE RELEASE</h4>
+<p class="font-body text-xs text-slate-300 leading-relaxed">
+              Physical what3words coordinates, entrance gates, and QR rendezvous passes dispatched to ticket holders 48 hours prior.
+            </p>
+</div>
+<div class="bg-brand-navy border-2 border-brand-borderMuted p-6">
+<div class="w-10 h-10 bg-white flex items-center justify-center text-brand-navy mb-4 border border-brand-red">
+<span class="material-symbols-outlined text-xl" data-icon="camping">camping</span>
+</div>
+<h4 class="font-headline text-xl font-bold uppercase text-white mb-2">FREE PATRIOT CAMPING</h4>
+<p class="font-body text-xs text-slate-300 leading-relaxed">
+              Every weekend ticket includes pitch access in the orchard meadows, solar hot showers, and pure borehole natural water.
+            </p>
+</div>
+<div class="bg-brand-navy border-2 border-brand-borderMuted p-6">
+<div class="w-10 h-10 bg-brand-red flex items-center justify-center text-white mb-4 border border-white">
+<span class="material-symbols-outlined text-xl" data-icon="shield">shield</span>
+</div>
+<h4 class="font-headline text-xl font-bold uppercase text-white mb-2">COMMON LAW DEFENCE</h4>
+<p class="font-body text-xs text-slate-300 leading-relaxed">
+              Legally guaranteed private assembly on private land. Onsite legal observer barristers uphold historic British liberty rights.
+            </p>
+</div>
+<div class="bg-brand-navy border-2 border-brand-borderMuted p-6">
+<div class="w-10 h-10 bg-white flex items-center justify-center text-brand-navy mb-4 border border-brand-red">
+<span class="material-symbols-outlined text-xl" data-icon="currency_pound">currency_pound</span>
+</div>
+<h4 class="font-headline text-xl font-bold uppercase text-white mb-2">SOVEREIGN TRADE</h4>
+<p class="font-body text-xs text-slate-300 leading-relaxed">
+              Complete support for physical cash, silver Britannia coins, and peer-to-peer lightning Bitcoin across all food and book stalls.
+            </p>
+</div>
+</div>
+<!-- Right: Interactive Location Card -->
+<div class="lg:col-span-5">
+<div class="bg-brand-navy border-4 border-white shadow-[12px_12px_0px_0px_#C8102E] p-8 text-center relative overflow-hidden">
+<div class="w-20 h-20 bg-brand-red rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-lg">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="location_on">location_on</span>
+</div>
+<h3 class="font-headline text-4xl font-black text-white uppercase tracking-tight">LA FIELD GROUNDS</h3>
+<div class="w-16 h-1 bg-brand-red mx-auto my-3"></div>
+<p class="font-headline font-bold text-lg text-slate-200 uppercase tracking-widest">
+              WYMESWOLD LANE, LEICESTERSHIRE <br><span class="text-brand-crimsonBright">LE12 6TF SECTOR</span>
+</p>
+<p class="font-mono text-xs text-slate-400 mt-4 leading-relaxed">
+              90 MINS DIRECT RAIL FROM LONDON ST PANCRAS TO LOUGHBOROUGH // REGULAR PRIVATE FREEDOM SHUTTLES OPERATING NON-STOP.
+            </p>
+<div class="mt-8 space-y-3">
+<a class="w-full inline-block bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black py-4 uppercase tracking-widest text-sm border-2 border-white transition shadow-md" href="#">
+                REGISTER FOR CO-ORDINATES
+              </a>
+<span class="block font-label text-[10px] font-black uppercase tracking-[0.25em] text-slate-300">
+                OFFICIAL ENCRYPTED ROUTE DISCLOSURE
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Festival Logistics & Secret Grounds (Location) -->
+<!-- BEGIN: Ticket Enlistment Section (3 Tiers) -->
+<section class="py-24 bg-gradient-to-b from-brand-royalDeep via-brand-royalMid to-brand-deepBlue border-t-4 border-white relative" data-purpose="ticketing-matrix" id="tickets">
+<div class="container mx-auto px-6 relative z-10">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<div class="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white mb-3">
+          MOBILISATION PASSES
+        </div>
+<h2 class="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
+          CHOOSE YOUR LEVEL OF MOBILISATION
+        </h2>
+<p class="font-body text-sm sm:text-base text-slate-200 mt-3 font-medium">
+          All tickets include access to grounds, camping space, unrestricted entry to all keynote arenas, and decentralized live broadcasts.
+        </p>
+</div>
+<!-- 3 Tier Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+<!-- Tier 1: Day Rebel -->
+<div class="bg-brand-navy border-4 border-brand-borderMuted p-8 flex flex-col justify-between hover:border-white transition shadow-xl">
+<div>
+<div class="font-headline text-xs text-brand-crimsonBright font-black tracking-widest uppercase">TIER 01 // SINGLE ASSAULT</div>
+<h3 class="font-headline text-3xl font-black text-white mt-1 uppercase">DAY REBEL PASS</h3>
+<div class="my-6">
+<span class="font-headline text-6xl text-white font-black">£79</span>
+<span class="font-mono text-xs text-slate-400"> / INC. VAT</span>
+</div>
+<ul class="font-body text-xs text-slate-200 space-y-3 mb-8">
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Single Day Access (Friday, Saturday or Sunday)</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Access to Main Stage &amp; Debate Pavilions</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Sovereign Guild Artisanal Market Entry</span>
+</li>
+<li class="flex items-center space-x-2 text-slate-500">
+<span>✕</span>
+<span>Camping &amp; Overnight Stargazing Grounds</span>
+</li>
+</ul>
+</div>
+<a class="w-full text-center py-4 bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-2 border-brand-borderMuted font-headline font-black text-sm uppercase tracking-widest transition" href="#">
+            ENLIST DAY REBEL
+          </a>
+</div>
+<!-- Tier 2: Weekend Dissident (Featured) -->
+<div class="bg-brand-navy border-4 border-brand-red p-8 flex flex-col justify-between relative shadow-[0_0_40px_rgba(200,16,46,0.4)] transform lg:-translate-y-3">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-red text-white text-xs font-headline font-black tracking-widest uppercase px-4 py-1 border-2 border-white shadow-md">
+            MOST POPULAR CITIZEN CHOICE
+          </div>
+<div>
+<div class="font-headline text-xs text-brand-crimsonBright font-black tracking-widest uppercase">TIER 02 // FULL MOBILISATION</div>
+<h3 class="font-headline text-3xl font-black text-white mt-1 uppercase">WEEKEND DISSIDENT</h3>
+<div class="my-6">
+<span class="font-headline text-6xl text-brand-crimsonBright font-black">£189</span>
+<span class="font-mono text-xs text-slate-300"> / INC. VAT</span>
+</div>
+<ul class="font-body text-xs text-slate-100 space-y-3 mb-8">
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Full 3-Day Grounds &amp; Stage Access</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Meadow Tent Pitching &amp; Solar Showers Included</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Access to Closed-Door Policy Roundtables</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Official Commemorative Manifesto Hardcopy</span>
+</li>
+</ul>
+</div>
+<a class="w-full text-center py-4 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-base uppercase tracking-widest transition shadow-lg border-2 border-white" href="#">
+            ENLIST NOW // TIER 02
+          </a>
+</div>
+<!-- Tier 3: VIP Sovereign Pass -->
+<div class="bg-brand-navy border-4 border-brand-borderMuted p-8 flex flex-col justify-between hover:border-white transition shadow-xl">
+<div>
+<div class="font-headline text-xs text-slate-300 font-black tracking-widest uppercase">TIER 03 // PATRON SOCIETY</div>
+<h3 class="font-headline text-3xl font-black text-white mt-1 uppercase">VIP SOVEREIGN PASS</h3>
+<div class="my-6">
+<span class="font-headline text-6xl text-white font-black">£395</span>
+<span class="font-mono text-xs text-slate-400"> / INC. VAT</span>
+</div>
+<ul class="font-body text-xs text-slate-200 space-y-3 mb-8">
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>All Weekend Grounds &amp; VIP Green Room Lounge</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Private Dinner with Keynote Speakers &amp; Artists</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Pre-Pitched Luxury Bell Tent Accommodation</span>
+</li>
+<li class="flex items-center space-x-2">
+<span class="text-brand-crimsonBright font-bold">✓</span>
+<span>Lifetime Archives of all Audio &amp; Video Recordings</span>
+</li>
+</ul>
+</div>
+<a class="w-full text-center py-4 bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-2 border-brand-borderMuted font-headline font-black text-sm uppercase tracking-widest transition" href="#">
+            ENLIST PATRON TIER
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Ticket Enlistment Section -->
+<!-- BEGIN: High-Contrast Newsletter / Enlist Banner -->
+<section class="py-20 bg-brand-red text-white border-y-4 border-white relative overflow-hidden" data-purpose="newsletter-enlistment">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M0 0 L100 100 M100 0 L0 100 M50 0 L50 100 M0 50 L100 50" stroke="white" stroke-width="10"></path>
+</svg>
+</div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+<div>
+<div class="inline-block bg-brand-deepBlue px-3 py-1 text-white font-headline font-black text-xs uppercase tracking-widest mb-3 border border-white">
+            CONFIDENTIAL DISPATCH
+          </div>
+<h3 class="font-headline text-4xl sm:text-5xl font-black uppercase tracking-tight text-white leading-none">
+            ENLIST IN THE RESISTANCE
+          </h3>
+<p class="font-body text-sm text-white/90 mt-2 max-w-md font-medium">
+            Receive encrypted coordinates, unedited podcasts, and bypass establishment algorithmic filters straight to your inbox.
+          </p>
+</div>
+<form class="w-full md:w-auto flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); alert('You have enlisted into the Freedom Fest Dispatch.');">
+<input class="bg-brand-deepBlue border-4 border-white px-5 py-4 text-white font-headline text-sm focus:outline-none placeholder:text-slate-400 w-full sm:w-80 uppercase font-bold" placeholder="ENTER YOUR EMAIL..." required="" type="email">
+<button class="bg-white hover:bg-brand-deepBlue hover:text-white text-brand-red font-headline font-black text-sm tracking-widest px-8 py-4 uppercase border-4 border-white whitespace-nowrap transition-colors shadow-[4px_4px_0px_#000B26]" type="submit">
+            SUBSCRIBE TO CHAOS
+          </button>
+</form>
+</div>
+</div>
+</section>
+<!-- END: High-Contrast Newsletter / Enlist Banner -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="bg-brand-deepBlue text-slate-300 font-body text-xs py-16 border-brand-red border-t-4" data-purpose="page-footer">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b-2 border-brand-borderMuted">
+<!-- Col 1: Brand Info -->
+<div class="space-y-4">
+<div class="flex items-center space-x-3"><a class="inline-flex items-center gap-3.5 group cursor-pointer mb-2" href="#"><img alt="Freedom Fest - The Great British Uprising" class="w-auto object-contain h-56 md:h-64" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7"></a></div>
+<p class="text-slate-400 text-xs leading-relaxed font-medium">
+          UK's premier destination for radical thought, uncompromising sound, and the celebration of human potential. A Great British Uprising since 2018.
+        </p>
+<div class="flex items-center gap-3 pt-2"><div class="w-16 h-8 bg-white overflow-hidden p-[1px] border-2 border-white shadow-[2px_2px_0px_#000] inline-block"><svg class="w-full h-full object-cover" viewBox="0 0 60 30"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></svg></div><span class="font-headline font-black text-white text-xs tracking-widest">[GB] BRITISH SOVEREIGNTY</span></div>
+</div>
+<!-- Col 2: Navigation -->
+<div>
+<h4 class="font-headline text-white text-sm font-black tracking-[0.25em] uppercase mb-4 text-brand-crimsonBright">// COMMAND &amp; STAGES</h4>
+<ul class="space-y-2.5 font-headline font-bold text-xs uppercase tracking-wider">
+<li><a class="hover:text-white transition" href="#lineup">Lineup 2024</a></li>
+<li><a class="hover:text-white transition" href="#speakers">Speakers &amp; Debaters</a></li>
+<li><a class="hover:text-white transition" href="#pillars">The 4 Pillars Declaration</a></li>
+<li><a class="hover:text-white transition" href="#tickets">Mobilisation Passes</a></li>
+<li><a class="hover:text-white transition" href="#location">Secret Grounds Logistics</a></li>
+</ul>
+</div>
+<!-- Col 3: Manifesto Links -->
+<div>
+<h4 class="font-headline text-white text-sm font-black tracking-[0.25em] uppercase mb-4 text-brand-crimsonBright">// MANIFESTO DOSSIERS</h4>
+<ul class="space-y-2.5 font-headline font-bold text-xs uppercase tracking-wider">
+<li><a class="hover:text-white transition" href="#pillars">Sovereignty of Speech</a></li>
+<li><a class="hover:text-white transition" href="#pillars">Decentralized Sound</a></li>
+<li><a class="hover:text-white transition" href="#pillars">Counter-Culture Comedy</a></li>
+<li><a class="hover:text-white transition" href="#pillars">British Food &amp; Farm Liberty</a></li>
+<li><a class="hover:text-white transition" href="#">Signal Channel Broadcast</a></li>
+</ul>
+</div>
+<!-- Col 4: Social / Verification -->
+<div>
+<h4 class="font-headline text-white text-sm font-black tracking-[0.25em] uppercase mb-4 text-brand-crimsonBright">// RESISTANCE NETWORK</h4>
+<p class="text-xs text-slate-400 mb-4 leading-relaxed">
+          Operated independently by Freedom Fest UK. Event strictly complies with historic British common law rights of peaceful assembly.
+        </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-brand-crimsonBright text-2xl hover:scale-125 transition-transform cursor-pointer" data-icon="share">share</span>
+<span class="material-symbols-outlined text-brand-crimsonBright text-2xl hover:scale-125 transition-transform cursor-pointer" data-icon="campaign">campaign</span>
+<span class="material-symbols-outlined text-brand-crimsonBright text-2xl hover:scale-125 transition-transform cursor-pointer" data-icon="forum">forum</span>
+</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-400 font-mono bg-brand-navy p-4 border border-brand-borderMuted">
+<div>
+        © 2024 FREEDOM FEST LEICESTERSHIRE. UNCOMPROMISING VOICE.
+      </div>
+<div class="flex space-x-6 mt-4 md:mt-0 font-bold uppercase">
+<a class="hover:text-white" href="#">COMMON LAW CHARTER</a>
+<span>•</span>
+<a class="hover:text-white" href="#">PRIVACY PROTOCOL</a>
+<span>•</span>
+<a class="hover:text-white" href="#">MEDIA DOSSIER</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: Interactive Countdown Script -->
+<script data-purpose="countdown-and-ticker">
+  let days = 142;
+  let hours = 9;
+  let minutes = 44;
+  let seconds = 18;
+
+  function updateTimer() {
+    seconds--;
+    if (seconds < 0) {
+      seconds = 59;
+      minutes--;
+      if (minutes < 0) {
+        minutes = 59;
+        hours--;
+        if (hours < 0) {
+          hours = 23;
+          days--;
+        }
+      }
+    }
+
+    const daysEl = document.getElementById('timer-days');
+    const hoursEl = document.getElementById('timer-hours');
+    const minsEl = document.getElementById('timer-mins');
+    const secsEl = document.getElementById('timer-secs');
+
+    if (daysEl && hoursEl && minsEl && secsEl) {
+      daysEl.textContent = String(days).padStart(3, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minsEl.textContent = String(minutes).padStart(2, '0');
+      secsEl.textContent = String(seconds).padStart(2, '0');
+    }
+  }
+
+  setInterval(updateTimer, 1000);
+</script>
+<!-- END: Interactive Countdown Script -->
+
+
+</body></html>

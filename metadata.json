@@ -1,0 +1,6 @@
+{
+  "name": "Freedom Fest 2024 — St. George Cross Edition",
+  "description": "Radical Sovereignty. Unfiltered Truth. The Great British Uprising in Leicestershire featuring live music, unfiltered debate, tactical logistics, and citizen mobilization passes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
