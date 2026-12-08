@@ -8,31 +8,31 @@ export function PillarsSection() {
       data-purpose="four-pillars-manifesto"
       id="pillars"
     >
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b-2 border-brand-borderMuted">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <div className="bg-brand-red text-white text-xs font-headline font-black px-4 py-1 uppercase tracking-widest border border-white">
-                THE 4 PILLARS
+                OUR FOUR VALUES
               </div>
               <div className="w-16 h-4 bg-white border border-white overflow-hidden shadow-sm flex items-center justify-center">
                 <StGeorgeCrossSvg />
               </div>
               <span className="text-brand-crimsonBright text-xs font-mono font-bold tracking-widest">
-                // THE COOL BRITANNIA MANIFESTO
+                // WHAT BRINGS US TOGETHER
               </span>
             </div>
             <h2 className="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
-              A CATALYST FOR{' '}
+              A FESTIVAL FOR{' '}
               <span className="bg-brand-red px-3 py-0.5 text-white italic underline decoration-4 decoration-white">
-                TRUTH
+                MUSIC
               </span>{' '}
-              AND <span className="text-outline-white">MUSIC.</span>
+              AND <span className="text-outline-white">LIBERTY.</span>
             </h2>
           </div>
           <p className="font-body text-slate-200 text-base sm:text-lg max-w-md leading-relaxed font-medium">
-            In Leicestershire we cast off media hysteria. 4 core battlefronts forged to guarantee
-            speech, sounds, humor, and sovereign survival.
+            In the heart of Leicestershire, we gather for three days of live sound, thoughtful
+            dialogue, shared laughter, and independent British enterprise.
           </p>
         </div>
 

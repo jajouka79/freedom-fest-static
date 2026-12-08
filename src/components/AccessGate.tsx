@@ -77,7 +77,7 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
             ENTER ACCESS CODE
           </h1>
           <p className="font-body text-xs text-slate-300 text-center mt-2 leading-relaxed">
-            This site is currently restricted. Enter your access code to view Freedom Fest 2024.
+            This site is currently restricted. Enter your access code to view Freedom Fest 2027.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>

@@ -43,7 +43,7 @@ export function FestivalLogo({ className = 'w-auto object-contain h-24 md:h-36' 
 
   if (imgFailed) {
     return (
-      <div className="inline-flex items-center gap-3 px-4 py-2 bg-brand-navy border-2 border-white shadow-[4px_4px_0px_#C8102E]">
+      <div className="w-full lg:w-auto inline-flex items-center justify-center gap-3 px-4 py-3 bg-brand-navy border-2 border-white shadow-[4px_4px_0px_#C8102E]">
         <div className="w-8 h-5 border border-white overflow-hidden shrink-0">
           <StGeorgeCrossSvg />
         </div>
@@ -52,7 +52,7 @@ export function FestivalLogo({ className = 'w-auto object-contain h-24 md:h-36' 
             FREEDOM FEST
           </span>
           <span className="font-mono text-[10px] font-bold tracking-[0.22em] text-brand-crimsonBright uppercase">
-            GREAT BRITISH UPRISING
+            MUSIC, COMMUNITY &amp; LIBERTY
           </span>
         </div>
       </div>
@@ -62,7 +62,7 @@ export function FestivalLogo({ className = 'w-auto object-contain h-24 md:h-36' 
   return (
     <img
       src={LOGO_IMAGE_URL}
-      alt="Freedom Fest - The Great British Uprising"
+      alt="Freedom Fest - Music, Community & British Liberty"
       className={className}
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}

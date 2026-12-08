@@ -1,3 +1,12 @@
+import andrewBridgenImg from '../assets/images/speaker_andrew_bridgen.jpg';
+import johnOlooneyImg from '../assets/images/speaker_john_olooney.jpg';
+import catherineBlaicklockImg from '../assets/images/speaker_catherine_blaicklock.jpg';
+import grahamMooreImg from '../assets/images/speaker_graham_moore.jpg';
+import kamyarFayazImg from '../assets/images/speaker_kamyar_fayaz.jpg';
+import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.png';
+import mutineersImg from '../assets/images/artist_the_mutineers.png';
+import darkEdgeImg from '../assets/images/artist_dark_edge.png';
+
 export const LOGO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7';
 
@@ -16,11 +25,11 @@ export interface Pillar {
 export const PILLARS: Pillar[] = [
   {
     number: '01',
-    title: 'SOVEREIGNTY OF SPEECH',
+    title: 'OPEN CONVERSATION',
     description:
-      'Unfiltered, unmoderated political and health dialogue challenging orthodoxies. No shadow-bans, no algorithmic censorship, and zero apologies.',
-    venueLabel: 'MAIN STAGE // KEYNOTE',
-    statusLabel: 'UNRESTRICTED',
+      'Honest, respectful dialogue on personal liberty, public policy, and everyday freedoms—giving thoughtful speakers and curious minds room to connect.',
+    venueLabel: 'OPEN FORUM // TALKS',
+    statusLabel: 'OPEN FORUM',
     statusColorClass: 'text-brand-crimsonBright',
     badgeStyle: 'red',
     flagPlacement: 'corner',
@@ -28,11 +37,11 @@ export const PILLARS: Pillar[] = [
   },
   {
     number: '02',
-    title: 'RADICAL SOUND & RIFFS',
+    title: 'LIVE MUSIC & SOUND',
     description:
-      'Raw British rock, punk, and underground beats that refuse to bow to censorship. High-decibel rebellion engineered without corporate record label sanitization.',
-    venueLabel: 'MAIN STAGE // LIVE',
-    statusLabel: '120dB LIVE',
+      'Original British rock, folk, acoustic sets, and uplifting live bands in our open-air arena—championing independent artists and great sound.',
+    venueLabel: 'LIVE ARENA // MUSIC',
+    statusLabel: 'ALL 3 DAYS',
     statusColorClass: 'text-white',
     badgeStyle: 'white',
     flagPlacement: 'top',
@@ -40,11 +49,11 @@ export const PILLARS: Pillar[] = [
   },
   {
     number: '03',
-    title: 'COUNTER-CULTURE COMEDY',
+    title: 'BRITISH WIT & COMEDY',
     description:
-      'Sharp, fearless British satire that cuts straight through institutional nonsense. Comedians who refuse safe spaces and unleash uncompromising wit.',
-    venueLabel: 'MAIN STAGE // LATE SET',
-    statusLabel: 'NO SAFE ZONES',
+      'Warm, fearless British satire and observational comedy that brings the crowd together through shared laughter and timeless good humour.',
+    venueLabel: 'EVENING // COMEDY',
+    statusLabel: 'GOOD HUMOUR',
     statusColorClass: 'text-brand-crimsonBright',
     badgeStyle: 'red',
     flagPlacement: 'corner',
@@ -52,11 +61,11 @@ export const PILLARS: Pillar[] = [
   },
   {
     number: '04',
-    title: 'BRITISH INDEPENDENCE',
+    title: 'INDEPENDENT COMMUNITY',
     description:
-      'Celebrating the resilience, grit, and autonomous spirit of the British Isles. Supporting independent UK farms, uncensored presses, and sovereign communities.',
-    venueLabel: 'MARKET: SOVEREIGN GUILD',
-    statusLabel: 'AUTONOMOUS',
+      'Celebrating the spirit, hospitality, and resilience of local communities—supporting independent British farms, artisan food makers, and small presses.',
+    venueLabel: 'VILLAGE: SOVEREIGN GUILD',
+    statusLabel: 'LOCAL MAKERS',
     statusColorClass: 'text-emerald-400',
     badgeStyle: 'deep',
     flagPlacement: 'top',
@@ -64,88 +73,188 @@ export const PILLARS: Pillar[] = [
   },
 ];
 
-export interface HeadlinerCard {
+export interface ArtistDetailProfile {
   id: string;
+  kind: 'Artist' | 'Speaker';
   title: string;
-  imageAlt: string;
-  imageUrl: string;
-  description: string;
-  stageTag: string;
+  alias?: string;
   roleTag: string;
+  category: 'Music' | 'Keynote & Debate' | 'Comedy';
+  imageUrl: string;
+  imageAlt: string;
+  imagePositionClass?: string;
+  shortDescription: string;
+  extendedBio: string[];
+  origin: string;
+  sessionTitle: string;
+  topics: string[];
+  highlights: string[];
+  scheduleLabel: string;
+  statusLabel: string;
+}
+
+export interface HeadlinerCard extends ArtistDetailProfile {
   tagOrder: 'red-first' | 'white-first';
   shadowAccent: 'red' | 'royal';
   timeLabel: string;
-  statusLabel: string;
   statusHighlight: boolean;
-  category: 'Music' | 'Keynote & Debate' | 'Comedy';
-  day: 'Friday' | 'Saturday' | 'Sunday';
 }
 
 export const HEADLINERS: HeadlinerCard[] = [
   {
     id: 'anarchist-orchestra',
+    kind: 'Artist',
     title: 'THE ANARCHIST ORCHESTRA',
-    imageAlt: 'The Sovereign Horde Band',
+    imageAlt: 'Live rock band performing on stage',
     imageUrl:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuB5b0Im8Q2Juz3e_H-tXUMTZ4WMLTERzvi6fLGMkyaXsFa75aaQho-qSoXgtOh4OBMaXg_DcxENfcOy39i-tWNTEnTfmp5TzM8jXqWaEZ-_-Rx-ZPd4iUZkc6TPgL1UmAyMZT3T3png5qDfL5vBsSZ1lonYTU1gtALMmZBwwbFhRGNl2mzEH5cDhhIjhLy6OR0DOD9E3peiLPZgXNrqXUq08lxym1bbYHCKE1MaGRw',
-    description:
-      'Industrial anti-establishment rock and explosive guitar defiance rejecting the nanny-state narrative.',
-    stageTag: 'MAIN STAGE',
-    roleTag: 'FRIDAY HEADLINER',
+    shortDescription:
+      'High-energy British rock and anthemic guitar sets bringing the festival crowd together.',
+    extendedBio: [
+      'Formed by independent session musicians and touring rock players from across the East Midlands, The Anarchist Orchestra blends classic British guitar riffs, brass arrangements, and rousing chorus hooks built for open-air summer crowds.',
+      'Their Freedom Fest headline performance features original material alongside crowd-favourite acoustic-to-electric medleys celebrating freedom, friendship, and live grassroots music without backing tracks.',
+    ],
+    origin: 'Midlands & Northern England, UK',
+    sessionTitle: 'Live Headline Rock & Brass Set',
+    topics: ['British Rock', 'Live Brass & Guitars', 'Original Anthems'],
+    highlights: [
+      'Full six-piece live band performance with horn section and dual guitars',
+      'Premiere of brand-new tracks recorded specifically for Freedom Fest 2027',
+      'Informal backstage meet-up and merch signing in the Community Village after the set',
+    ],
+    roleTag: 'HEADLINE ACT',
     tagOrder: 'red-first',
     shadowAccent: 'red',
-    timeLabel: 'SET: 21:30 BST',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
-    day: 'Friday',
   },
   {
     id: 'dissident-voices',
-    title: 'DISSIDENT VOICES PANEL',
-    imageAlt: 'Dissident Voices Keynote',
+    kind: 'Artist',
+    title: 'FREEDOM VOICES PANEL',
+    imageAlt: 'Keynote panel discussion',
     imageUrl:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuATtxS7zM7SxGVRVT4AQa-jm9_Ms2cvimLzsnxEFWbXftkAcHwziGpX-ic_GZ-fJA9OjyypvAP5-dGJcvpa7loT1MUWSQGa6wKcg9jy2TLpXjDq0eP9_-F4MzJdVUq73wORd5Ej1pbmS0Z4ArCfnkRQh41EL0R2roQ_LRV27ZZb2dFpkT838xeFeYm6YX8SFhcbMrAHXT8LeMhPFxOGg-XCeLEuFh9aSwPRO1rxBmE',
-    description:
-      'Featuring frontline journalists and medical freedom advocates dissecting algorithmic propaganda.',
-    stageTag: 'MAIN STAGE',
-    roleTag: 'KEYNOTE DEBATER',
+    shortDescription:
+      'Journalists, authors, and community advocates exploring free expression, media literacy, and civil liberties.',
+    extendedBio: [
+      'The Freedom Voices Panel brings together independent writers, investigative broadcasters, and legal thinkers for an unscripted afternoon of honest dialogue and audience questions.',
+      'Rather than scripted soundbites, panellists examine how independent journalism, neighbourhood mutual aid, and constitutional safeguards keep free societies vibrant.',
+    ],
+    origin: 'National Contributors · UK',
+    sessionTitle: 'Free Expression & Independent Media Forum',
+    topics: ['Free Speech', 'Independent Media', 'Civil Liberties'],
+    highlights: [
+      'Open-mic Q&A segment directly from festival attendees',
+      'Practical takeaways on launching local community newsletters and podcasts',
+      'Book signing and conversation table immediately following the session',
+    ],
+    roleTag: 'KEYNOTE PANEL',
     tagOrder: 'white-first',
     shadowAccent: 'royal',
-    timeLabel: 'SESSION: 15:00 BST',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Keynote & Debate',
-    day: 'Saturday',
   },
   {
     id: 'sovereign-sound-system',
+    kind: 'Artist',
     title: 'SOVEREIGN SOUND SYSTEM',
-    imageAlt: 'Sovereign Sound System Performance',
+    imageAlt: 'Sovereign Sound System live performance',
     imageUrl:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDFufKT2dLGQD7IC7G0jsZRcOG605J7u2e5rNOia6-TuoZctsEKmtH_fR6Tn2-ssfEzvxYzzFsOG-yCkDt2FOejUDKhFkwjQwqt1omNNIQEQdoTQrF_YJrDuAl9CR1XvK6MeuW7G3AOZssb-hez2MhBHncvPAyuuCGBbZoII6YSvMg2N41sJanC8QA3ApMRWjsJVSzXCFWnevIVisnzVGyEYTOKrkVNzcf71My_vyxmawL11U1POsNqGKhiYLoReT9ixQwC0wr2i0Y',
-    description:
-      'Bass-heavy analog sounds, synth riot anthems, and underground poetry engineered for the awakened mind.',
-    stageTag: 'MAIN STAGE',
-    roleTag: 'MIDNIGHT VIGIL',
+    shortDescription:
+      'Warm analog bass, uplifting electronic rhythms, and evening spoken word under the Leicestershire stars.',
+    extendedBio: [
+      'Inspired by classic British outdoor sound-system culture, Sovereign Sound System pairs hand-built speaker stacks with live dub percussion, melodic synths, and uplifting vocalists.',
+      'Designed as an atmospheric evening gathering, their set transitions smoothly from relaxed sunset grooves into an energetic dancefloor celebration across the meadow.',
+    ],
+    origin: 'Bristol & Leicestershire, UK',
+    sessionTitle: 'Evening Analog Bass & Live Vocal Collective',
+    topics: ['Dub & Electronic', 'Live Percussion', 'Spoken Word'],
+    highlights: [
+      'Custom-tuned warm analog sound rig built for open countryside acoustics',
+      'Guest vocalists and live saxophonist joining throughout the evening',
+      'All-ages friendly early evening warm-up flowing into late-night classics',
+    ],
+    roleTag: 'EVENING SET',
     tagOrder: 'red-first',
     shadowAccent: 'red',
-    timeLabel: 'SET: 23:45 BST',
-    statusLabel: 'TBA / REVEALING SOON',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'MORE DETAILS SOON',
     statusHighlight: false,
     category: 'Music',
-    day: 'Saturday',
+  },
+  {
+    id: 'the-mutineers',
+    kind: 'Artist',
+    title: 'THE MUTINEERS',
+    alias: 'REBEL ROCK PSYCHONAUTS',
+    imageAlt: 'The Mutineers - Rebel Rock Psychonauts emblem',
+    imageUrl: mutineersImg,
+    shortDescription:
+      'Rebel rock psychonauts delivering raw, outlaw anthems, driving basslines, and psychedelic riffs.',
+    extendedBio: [
+      'The Mutineers bring a tempest of rebel rock, high-seas maritime folklore, and psychedelic soundscapes to Freedom Fest 2027.',
+      'Known as the "Rebel Rock Psychonauts", their blistering live sets combine razor-sharp guitar licks, driving rhythms, and unapologetic anthems celebrating defiance and independence.',
+    ],
+    origin: 'Great Britain',
+    sessionTitle: 'Rebel Rock Psychonauts Live Performance',
+    topics: ['Rebel Rock', 'Psychedelic Riffs', 'Outlaw Anthems'],
+    highlights: [
+      'High-energy live rock performance featuring original anthems',
+      'Atmospheric stagecraft and signature psychonaut soundscapes',
+      'Exclusive festival merch and vinyl signing in the Sovereign Guild',
+    ],
+    roleTag: 'LIVE BAND',
+    tagOrder: 'red-first',
+    shadowAccent: 'red',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'CONFIRMED',
+    statusHighlight: true,
+    category: 'Music',
+  },
+  {
+    id: 'dark-edge',
+    kind: 'Artist',
+    title: 'DARK EDGE',
+    alias: 'THE LOST BATTALION',
+    imageAlt: 'Dark Edge - The Lost Battalion album art and band portrait',
+    imageUrl: darkEdgeImg,
+    shortDescription:
+      'Heavy-hitting patriotic rock, soaring twin guitars, and anthemic power from The Lost Battalion.',
+    extendedBio: [
+      'Dark Edge steps onto the Freedom Fest stage with "The Lost Battalion", a hard-driving, anthemic rock experience forged in the spirit of British grit and steadfast loyalty.',
+      'With thunderous percussion, soaring lead guitars, and commanding vocal deliveries, their live appearance is dedicated to honour, history, and unshakeable brotherhood.',
+    ],
+    origin: 'Great Britain',
+    sessionTitle: 'The Lost Battalion: Heavy Anthemic Rock Showcase',
+    topics: ['Anthemic Rock', 'Heavy Riffs', 'Heroic Ballads'],
+    highlights: [
+      'Full live performance of tracks from The Lost Battalion',
+      'Epic twin-guitar solos and anthemic chorus arrangements',
+      'Post-set meet-and-greet with the band in the festival grounds',
+    ],
+    roleTag: 'LIVE BAND',
+    tagOrder: 'white-first',
+    shadowAccent: 'royal',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'CONFIRMED',
+    statusHighlight: true,
+    category: 'Music',
   },
 ];
 
-export interface BookedSpeaker {
-  id: string;
+export interface BookedSpeaker extends ArtistDetailProfile {
   number: string;
-  name: string;
-  alias?: string;
-  stage: 'MAIN STAGE';
-  day: 'FRI 12 JUL' | 'SAT 13 JUL' | 'SUN 14 JUL';
-  time: string;
   focus: string;
   status: 'BOOKED';
 }
@@ -153,43 +262,177 @@ export interface BookedSpeaker {
 export const BOOKED_SPEAKERS: BookedSpeaker[] = [
   {
     id: 'andrew-bridgen',
+    kind: 'Speaker',
     number: '01',
-    name: 'Andrew Bridgen',
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '14:00 BST',
-    focus: 'Parliamentary sovereignty, medical freedom accountability, and institutional challenge.',
+    title: 'Andrew Bridgen',
+    roleTag: 'SPEAKER 01',
+    category: 'Keynote & Debate',
+    imageUrl: andrewBridgenImg,
+    imageAlt: 'Portrait of Andrew Bridgen',
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Parliamentary accountability, informed consent, and defending democratic principles.',
+    focus: 'Parliamentary accountability, informed consent, and defending democratic principles.',
+    extendedBio: [
+      'Serving as Member of Parliament for North West Leicestershire from 2010 to 2024, Andrew Bridgen built a reputation for speaking openly on constituent representation, institutional scrutiny, and medical ethics.',
+      'At Freedom Fest 2027, right in his home county of Leicestershire, he shares reflections from inside Westminster, lessons on civic courage, and why local community engagement remains the cornerstone of British democracy.',
+    ],
+    origin: 'North West Leicestershire, UK',
+    sessionTitle: 'Westminster, Accountability & The Future of Free Debate',
+    topics: ['Democratic Accountability', 'Informed Consent', 'Constituent Representation'],
+    highlights: [
+      'Keynote address followed by open audience questions',
+      'First-hand insights into parliamentary procedure and public scrutiny',
+      'Local Leicestershire welcome and community Q&A session',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
     status: 'BOOKED',
   },
   {
     id: 'john-olooney',
+    kind: 'Speaker',
     number: '02',
-    name: "John O'Looney",
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '16:15 BST',
-    focus: 'Frontline testimony, public inquiry scrutiny, and community resilience.',
+    title: "John O'Looney",
+    roleTag: 'SPEAKER 02',
+    category: 'Keynote & Debate',
+    imageUrl: johnOlooneyImg,
+    imageAlt: "Portrait of John O'Looney",
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Personal testimony, public transparency, and building resilient local communities.',
+    focus: 'Personal testimony, public transparency, and building resilient local communities.',
+    extendedBio: [
+      "An independent British funeral director based in Milton Keynes, John O'Looney has become a widely recognised grassroots speaker known for candidly sharing his real-world observations and advocating for open public inquiry.",
+      'His talk focuses on integrity in everyday work, standing firm on personal conscience, and practical steps neighbours can take to support families and small businesses locally.',
+    ],
+    origin: 'Milton Keynes, UK',
+    sessionTitle: 'Honest Witness & Resilient Neighbourhoods',
+    topics: ['Public Transparency', 'Conscience & Integrity', 'Local Mutual Aid'],
+    highlights: [
+      'Plain-spoken talk focused on family, community trust, and accountability',
+      'Practical discussion on supporting independent local tradespeople',
+      'Time set aside afterwards to meet guests in the community area',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
     status: 'BOOKED',
   },
   {
     id: 'catherine-blaicklock',
+    kind: 'Speaker',
     number: '03',
-    name: 'Catherine Blaicklock',
-    stage: 'MAIN STAGE',
-    day: 'SUN 14 JUL',
-    time: '13:30 BST',
-    focus: 'Constitutional liberty, British political independence, and free-speech defence.',
+    title: 'Catherine Blaicklock',
+    roleTag: 'SPEAKER 03',
+    category: 'Keynote & Debate',
+    imageUrl: catherineBlaicklockImg,
+    imageAlt: 'Portrait of Catherine Blaicklock',
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Constitutional heritage, British independence, and protecting freedom of speech.',
+    focus: 'Constitutional heritage, British independence, and protecting freedom of speech.',
+    extendedBio: [
+      'Catherine Blaicklock is a British political campaigner, writer, and former party founder known for championing national sovereignty, free speech protections, and straightforward civic participation.',
+      'In this session, she traces the enduring value of Britain’s common-law heritage, why open public debate must be protected across generations, and how ordinary citizens can shape public life.',
+    ],
+    origin: 'Norfolk & East Midlands, UK',
+    sessionTitle: 'British Liberty, Free Speech & Constitutional Heritage',
+    topics: ['Constitutional Heritage', 'Freedom of Speech', 'Civic Participation'],
+    highlights: [
+      'Accessible look at Magna Carta principles and modern free expression',
+      'Encouragement for grassroots writers, organisers, and new community voices',
+      'Interactive Q&A with festival guests',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
     status: 'BOOKED',
   },
   {
     id: 'graham-moore',
+    kind: 'Speaker',
     number: '04',
-    name: 'Graham Moore',
+    title: 'Graham Moore',
     alias: 'A.K.A Daddy Dragon',
-    stage: 'MAIN STAGE',
-    day: 'FRI 12 JUL',
-    time: '18:30 BST',
-    focus: 'English constitution, common law rights, and grassroots civic mobilisation.',
+    roleTag: 'SPEAKER 04',
+    category: 'Keynote & Debate',
+    imageUrl: grahamMooreImg,
+    imageAlt: 'Portrait of Graham Moore (Daddy Dragon)',
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'English constitutional history, common law liberties, and grassroots civic participation.',
+    focus: 'English constitutional history, common law liberties, and grassroots civic participation.',
+    extendedBio: [
+      'Known to audiences across the UK as Daddy Dragon, Graham Moore is a lifelong constitutional activist, speaker, and storyteller dedicated to making English legal history lively and practical.',
+      'Combining sharp humour with deep knowledge of jury trials, peaceful assembly, and local self-governance, his talk equips listeners with confidence in their historic rights and responsibilities.',
+    ],
+    origin: 'England, UK',
+    sessionTitle: 'Common Law, Peaceful Assembly & The Power of the People',
+    topics: ['English Common Law', 'Trial by Jury', 'Grassroots Activism'],
+    highlights: [
+      'Energetic talk blending history, storytelling, and British wit',
+      'Clear breakdown of everyday peaceful assembly principles',
+      'Informal community fireside chat in the guild area',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
+    status: 'BOOKED',
+  },
+  {
+    id: 'kamyar-fayaz',
+    kind: 'Speaker',
+    number: '05',
+    title: 'Kamyar Fayaz',
+    roleTag: 'SPEAKER 05',
+    category: 'Keynote & Debate',
+    imageUrl: kamyarFayazImg,
+    imageAlt: 'Portrait of Kamyar Fayaz',
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Cultural resilience, sovereign heritage, and freedom across borders.',
+    focus: 'Cultural resilience, sovereign heritage, and freedom across borders.',
+    extendedBio: [
+      'Kamyar Fayaz is a passionate advocate for liberty, sovereignty, and cultural resilience. Bringing a unique perspective on individual rights and national identity, he speaks on standing firm against overreach and championing freedom.',
+      'At Freedom Fest 2027, Kamyar shares insights on grassroots unity, standing up for self-determination, and the enduring power of sovereign communities.',
+    ],
+    origin: 'United Kingdom',
+    sessionTitle: 'Sovereignty, Heritage & The Global Fight for Liberty',
+    topics: ['Sovereignty', 'Cultural Resilience', 'Individual Liberty'],
+    highlights: [
+      'Inspiring talk on sovereign rights and cultural heritage',
+      'Discussion on grassroots unity and international liberty networks',
+      'Q&A and meet-up with festival guests',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
+    status: 'BOOKED',
+  },
+  {
+    id: 'richard-donaldson',
+    kind: 'Speaker',
+    number: '06',
+    title: 'Richard Donaldson',
+    roleTag: 'SPEAKER 06',
+    category: 'Keynote & Debate',
+    imageUrl: richardDonaldsonImg,
+    imageAlt: 'Portrait of Richard Donaldson',
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Community alliance, grassroots activism, and frontline resilience.',
+    focus: 'Community alliance, grassroots activism, and frontline resilience.',
+    extendedBio: [
+      'Richard Donaldson serves on the HQ team for the Frontline Alliance, bringing years of dedicated grassroots advocacy, public engagement, and veteran-led community organizing.',
+      'At Freedom Fest 2027, Richard discusses the vital importance of local solidarity, standing shoulder-to-shoulder with independent communities, and building resilient civic structures across the UK.',
+    ],
+    origin: 'United Kingdom',
+    sessionTitle: 'Frontline Alliance: Grassroots Solidarity & Community Resilience',
+    topics: ['Grassroots Activism', 'Community Solidarity', 'Civic Resilience'],
+    highlights: [
+      'Key insights on organizing and uniting local British communities',
+      'Discussion on veteran leadership and frontline alliance initiatives',
+      'Open Q&A and community conversation session',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
     status: 'BOOKED',
   },
 ];
@@ -197,143 +440,147 @@ export const BOOKED_SPEAKERS: BookedSpeaker[] = [
 export interface RosterEntry {
   id: string;
   name: string;
-  stage: 'MAIN STAGE';
-  day: 'FRI 12 JUL' | 'SAT 13 JUL' | 'SUN 14 JUL';
-  time: string;
+  scheduleLabel: string;
   discipline: 'Music' | 'Keynote & Debate' | 'Comedy' | 'Workshop';
   summary: string;
-  status: 'CONFIRMED' | 'BOOKED' | 'DISCLOSED' | 'ENCRYPTED GUEST';
+  status: 'CONFIRMED' | 'BOOKED' | 'SCHEDULED' | 'SPECIAL GUEST';
 }
 
 export const FULL_ROSTER: RosterEntry[] = [
   {
+    id: 'r-mutineers',
+    name: 'THE MUTINEERS (REBEL ROCK PSYCHONAUTS)',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Music',
+    summary: 'Rebel rock psychonauts delivering raw, outlaw anthems, driving basslines, and psychedelic riffs.',
+    status: 'CONFIRMED',
+  },
+  {
+    id: 'r-dark-edge',
+    name: 'DARK EDGE (THE LOST BATTALION)',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Music',
+    summary: 'Heavy-hitting patriotic rock, soaring twin guitars, and anthemic power from The Lost Battalion.',
+    status: 'CONFIRMED',
+  },
+  {
+    id: 's6',
+    name: 'RICHARD DONALDSON',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Keynote & Debate',
+    summary: 'Community alliance, grassroots activism, and frontline resilience.',
+    status: 'BOOKED',
+  },
+  {
+    id: 's5',
+    name: 'KAMYAR FAYAZ',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Keynote & Debate',
+    summary: 'Cultural resilience, sovereign heritage, and freedom across borders.',
+    status: 'BOOKED',
+  },
+  {
     id: 's4',
     name: 'GRAHAM MOORE (A.K.A DADDY DRAGON)',
-    stage: 'MAIN STAGE',
-    day: 'FRI 12 JUL',
-    time: '18:30 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Keynote & Debate',
-    summary: 'English constitution, common law rights, and grassroots civic mobilisation.',
+    summary: 'English constitutional history, common law liberties, and grassroots civic participation.',
     status: 'BOOKED',
   },
   {
     id: 'r4',
-    name: 'ALBION RIOT BRIGADE',
-    stage: 'MAIN STAGE',
-    day: 'FRI 12 JUL',
-    time: '19:45 BST',
+    name: 'ALBION ACOUSTIC & FOLK COLLECTIVE',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Music',
-    summary: 'Raw East Midlands street-punk quartet bringing relentless acoustic voltage.',
+    summary: 'East Midlands indie-folk and roots musicians performing live at Freedom Fest.',
     status: 'CONFIRMED',
   },
   {
     id: 'r1',
     name: 'THE ANARCHIST ORCHESTRA',
-    stage: 'MAIN STAGE',
-    day: 'FRI 12 JUL',
-    time: '21:30 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Music',
-    summary: 'Industrial anti-establishment rock and explosive guitar defiance.',
+    summary: 'High-energy British rock and anthemic guitar sets bringing the festival crowd together.',
     status: 'CONFIRMED',
   },
   {
     id: 'r6',
-    name: 'MIDLANDS SATIRE SYNDICATE',
-    stage: 'MAIN STAGE',
-    day: 'FRI 12 JUL',
-    time: '22:45 BST',
+    name: 'MIDLANDS COMEDY COLLECTIVE',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Comedy',
-    summary: 'Late-night unscripted political roast with zero safe zones.',
+    summary: 'Evening stand-up and sharp observational satire celebrating British humour.',
     status: 'CONFIRMED',
   },
   {
     id: 'r5',
-    name: 'COMMON LAW & DIGITAL CASH',
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '12:30 BST',
+    name: 'COMMON LAW & COMMUNITY ECONOMICS',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Keynote & Debate',
-    summary: 'Barristers and cryptography builders on parallel monetary sovereignty.',
+    summary: 'Legal voices and local enterprise founders on practical financial independence.',
     status: 'CONFIRMED',
   },
   {
     id: 's1',
     name: 'ANDREW BRIDGEN',
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '14:00 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Keynote & Debate',
-    summary: 'Parliamentary sovereignty, medical freedom accountability, and institutional challenge.',
+    summary: 'Parliamentary accountability, informed consent, and defending democratic principles.',
     status: 'BOOKED',
   },
   {
     id: 'r2',
-    name: 'DISSIDENT VOICES PANEL',
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '15:00 BST',
+    name: 'FREEDOM VOICES PANEL',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Keynote & Debate',
-    summary: 'Frontline journalists and medical freedom advocates dissecting censorship.',
+    summary: 'Journalists, authors, and community advocates exploring free expression and civil liberties.',
     status: 'CONFIRMED',
   },
   {
     id: 's2',
     name: "JOHN O'LOONEY",
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '16:15 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Keynote & Debate',
-    summary: 'Frontline testimony, public inquiry scrutiny, and community resilience.',
+    summary: 'Personal testimony, public transparency, and building resilient local communities.',
     status: 'BOOKED',
   },
   {
     id: 'r9',
-    name: 'CLASSIFIED HEADLINER [UNIT 09]',
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '22:00 BST',
+    name: 'HEADLINE BAND [TBA]',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Music',
-    summary: 'Identity disclosed via Signal Dispatch at T-48H prior to gates opening.',
-    status: 'ENCRYPTED GUEST',
+    summary: 'Special evening live band announced ahead of opening day.',
+    status: 'SPECIAL GUEST',
   },
   {
     id: 'r3',
     name: 'SOVEREIGN SOUND SYSTEM',
-    stage: 'MAIN STAGE',
-    day: 'SAT 13 JUL',
-    time: '23:45 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Music',
-    summary: 'Bass-heavy analog sounds, synth riot anthems, and midnight poetry.',
-    status: 'DISCLOSED',
+    summary: 'Warm analog bass, uplifting electronic rhythms, and evening spoken word.',
+    status: 'SCHEDULED',
   },
   {
     id: 'r8',
-    name: 'OFF-GRID HOMESTEAD GUILD',
-    stage: 'MAIN STAGE',
-    day: 'SUN 14 JUL',
-    time: '11:00 BST',
+    name: 'BRITISH FARM & HOMESTEAD GUILD',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Workshop',
-    summary: 'Independent British soil farming, borehole systems, and local food co-ops.',
+    summary: 'Independent British farming, sustainable growing, and local food co-ops.',
     status: 'CONFIRMED',
   },
   {
     id: 's3',
     name: 'CATHERINE BLAICKLOCK',
-    stage: 'MAIN STAGE',
-    day: 'SUN 14 JUL',
-    time: '13:30 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Keynote & Debate',
-    summary: 'Constitutional liberty, British political independence, and free-speech defence.',
+    summary: 'Constitutional heritage, British independence, and protecting freedom of speech.',
     status: 'BOOKED',
   },
   {
     id: 'r7',
     name: 'THE HERITAGE ACOUSTIC CHOIR',
-    stage: 'MAIN STAGE',
-    day: 'SUN 14 JUL',
-    time: '17:00 BST',
+    scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Music',
-    summary: 'Folk resistance ballads, brass accompaniment, and anthemic closing harmonies.',
+    summary: 'Folk ballads, brass accompaniment, and uplifting closing harmonies.',
     status: 'CONFIRMED',
   },
 ];
@@ -350,33 +597,33 @@ export const LOGISTICS_CARDS: LogisticsCardItem[] = [
   {
     id: 'coord',
     icon: 'lock_clock',
-    title: 'COORDINATE RELEASE',
+    title: 'ARRIVAL DETAILS',
     description:
-      'Physical what3words coordinates, entrance gates, and QR rendezvous passes dispatched to ticket holders 48 hours prior.',
+      'Exact gate directions, what3words pin, and digital entry passes are sent to ticket holders 48 hours before gates open.',
     accent: 'red',
   },
   {
     id: 'camping',
     icon: 'camping',
-    title: 'FREE PATRIOT CAMPING',
+    title: 'MEADOW CAMPING INCLUDED',
     description:
-      'Every weekend ticket includes pitch access in the orchard meadows, solar hot showers, and pure borehole natural water.',
+      'Every weekend pass includes tent pitch space in the orchard meadows, solar-heated showers, and fresh borehole water.',
     accent: 'white',
   },
   {
     id: 'defence',
     icon: 'shield',
-    title: 'COMMON LAW DEFENCE',
+    title: 'PEACEFUL ASSEMBLY',
     description:
-      'Legally guaranteed private assembly on private land. Onsite legal observer barristers uphold historic British liberty rights.',
+      'Hosted privately on dedicated farmland with friendly stewards and legal observers ensuring a safe, welcoming festival.',
     accent: 'red',
   },
   {
     id: 'trade',
     icon: 'currency_pound',
-    title: 'SOVEREIGN TRADE',
+    title: 'FLEXIBLE LOCAL TRADE',
     description:
-      'Complete support for physical cash, silver Britannia coins, and peer-to-peer lightning Bitcoin across all food and book stalls.',
+      'Artisan food stalls, craft drinks, and independent bookshop tents welcoming cards, physical cash, silver, and Bitcoin.',
     accent: 'white',
   },
 ];
@@ -395,45 +642,45 @@ export interface TicketTier {
 export const TICKET_TIERS: TicketTier[] = [
   {
     id: 'day-rebel',
-    tierLabel: 'TIER 01 // SINGLE ASSAULT',
-    name: 'DAY REBEL PASS',
+    tierLabel: 'PASS 01 // SINGLE DAY',
+    name: 'DAY PASS',
     price: 79,
     featured: false,
-    ctaLabel: 'ENLIST DAY REBEL',
+    ctaLabel: 'SELECT DAY PASS',
     features: [
-      { label: 'Single Day Access (Friday, Saturday or Sunday)', included: true },
-      { label: 'Full Main Stage & Grounds Access', included: true },
-      { label: 'Sovereign Guild Artisanal Market Entry', included: true },
-      { label: 'Camping & Overnight Stargazing Grounds', included: false },
+      { label: 'Single Day Access (Any Day, July 27 – Aug 2)', included: true },
+      { label: 'Full Live Music & Talks Access', included: true },
+      { label: 'Artisan Market & Community Village Entry', included: true },
+      { label: 'Overnight Meadow Camping (Weekend Passes Only)', included: false },
     ],
   },
   {
     id: 'weekend-dissident',
-    tierLabel: 'TIER 02 // FULL MOBILISATION',
-    name: 'WEEKEND DISSIDENT',
+    tierLabel: 'PASS 02 // FULL 3 DAYS',
+    name: 'WEEKEND PASS',
     price: 189,
     featured: true,
-    badgeText: 'MOST POPULAR CITIZEN CHOICE',
-    ctaLabel: 'ENLIST NOW // TIER 02',
+    badgeText: 'MOST POPULAR CHOICE',
+    ctaLabel: 'BOOK WEEKEND PASS',
     features: [
-      { label: 'Full 3-Day Grounds & Main Stage Access', included: true },
+      { label: 'Full 3-Day Grounds & Festival Access', included: true },
       { label: 'Meadow Tent Pitching & Solar Showers Included', included: true },
-      { label: 'Access to Closed-Door Policy Roundtables', included: true },
-      { label: 'Official Commemorative Manifesto Hardcopy', included: true },
+      { label: 'Access to Community Workshops & Q&A Sessions', included: true },
+      { label: 'Printed Commemorative Programme & Handbook', included: true },
     ],
   },
   {
     id: 'vip-sovereign',
-    tierLabel: 'TIER 03 // PATRON SOCIETY',
-    name: 'VIP SOVEREIGN PASS',
+    tierLabel: 'PASS 03 // PATRON EXPERIENCE',
+    name: 'VIP PATRON PASS',
     price: 395,
     featured: false,
-    ctaLabel: 'ENLIST PATRON TIER',
+    ctaLabel: 'BOOK PATRON PASS',
     features: [
-      { label: 'All Weekend Grounds & VIP Green Room Lounge', included: true },
-      { label: 'Private Dinner with Keynote Speakers & Artists', included: true },
+      { label: 'All 3 Days Grounds & Patron Hospitality Lounge', included: true },
+      { label: 'Evening Dinner with Speakers & Musicians', included: true },
       { label: 'Pre-Pitched Luxury Bell Tent Accommodation', included: true },
-      { label: 'Lifetime Archives of all Audio & Video Recordings', included: true },
+      { label: 'Full Digital Archive of Festival Talks & Sets', included: true },
     ],
   },
 ];
@@ -448,73 +695,73 @@ export interface ProtocolDocument {
 export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument> = {
   charter: {
     id: 'charter',
-    kicker: 'COMMON LAW ASSEMBLY // LEICESTERSHIRE',
-    title: 'COMMON LAW CHARTER',
+    kicker: 'COMMUNITY PRINCIPLES // LEICESTERSHIRE',
+    title: 'COMMUNITY CHARTER',
     sections: [
       {
-        heading: '01. Private Land & Peaceful Assembly',
-        body: 'Freedom Fest 2024 operates exclusively on private historic agricultural grounds in Leicestershire by express invitation and entry pass contract. All attendees agree to uphold peaceful, respectful discourse and zero property damage.',
+        heading: '01. Private Farmland & Welcoming Spirit',
+        body: 'Freedom Fest 2027 is hosted privately on scenic agricultural grounds in Leicestershire from July 27 to August 2, 2027. All guests share a commitment to peaceful assembly, mutual respect, and caring for the countryside.',
       },
       {
-        heading: '02. Uncensored Expression Guarantee',
-        body: 'Speakers, comedians, and musicians perform on the Main Stage without corporate sponsorship mandates or editorial pre-screening. Debate sessions are strictly open-forum.',
+        heading: '02. Free Expression & Open Dialogue',
+        body: 'Musicians, speakers, and comedians perform free from corporate sponsorship mandates, fostering open discussion and creative freedom.',
       },
       {
-        heading: '03. Independent Legal Observer Presence',
-        body: 'Qualified common-law observers remain stationed at perimeter gates throughout the 72-hour assembly window to protect attendee rights.',
+        heading: '03. Supportive Stewards & Legal Observers',
+        body: 'Friendly stewards and qualified legal observers are present throughout the festival to help every guest enjoy a smooth, safe, and memorable gathering.',
       },
     ],
   },
   privacy: {
     id: 'privacy',
-    kicker: 'DATA MINIMISATION // ZERO TRACKING',
-    title: 'PRIVACY PROTOCOL',
+    kicker: 'DATA MINIMISATION // GUEST RESPECT',
+    title: 'PRIVACY NOTICE',
     sections: [
       {
-        heading: '01. Ephemeral Gate Verification',
-        body: 'Enlistment records are purged within 14 days following festival conclusion. We do not sell, broker, or share attendee lists with third-party analytics firms.',
+        heading: '01. Minimal Guest Information',
+        body: 'Booking details are used solely to issue entry passes and send arrival directions. We never sell or share attendee lists with third-party advertisers.',
       },
       {
-        heading: '02. Cash & Peer-to-Peer Settlement',
-        body: 'All onsite markets, bars, and independent book stalls accept physical GBP notes, silver bullion, and Bitcoin Lightning alongside standard payment rails.',
+        heading: '02. Flexible Payment Options',
+        body: 'Onsite food vendors, craft makers, and independent bookstalls welcome standard cards, physical GBP cash, silver bullion, and Bitcoin Lightning.',
       },
       {
-        heading: '03. Photography & Consent Zones',
-        body: 'Closed-door policy roundtables operate under Chatham House Rules with strictly no unauthorized recording.',
+        heading: '03. Respectful Recording Policy',
+        body: 'Community workshops and Q&A roundtables encourage candid conversation under Chatham House spirit where requested by moderators.',
       },
     ],
   },
   media: {
     id: 'media',
-    kicker: 'PRESS & INDEPENDENT BROADCASTERS',
-    title: 'MEDIA DOSSIER',
+    kicker: 'PRESS & INDEPENDENT CREATORS',
+    title: 'PRESS & MEDIA',
     sections: [
       {
         heading: '01. Independent Press Accreditation',
-        body: 'Substack writers, independent documentary crews, and community podcasters receive priority accreditation at the Main Stage press deck.',
+        body: 'Journalists, writers, documentary filmmakers, and community podcasters receive accreditation at the festival hospitality desk.',
       },
       {
-        heading: '02. Decentralized Audio Feeds',
-        body: 'Clean XLR Main Stage splits and uncompressed keynote stems are made available onsite to accredited citizen journalists.',
+        heading: '02. Clean Audio Feeds',
+        body: 'Line-level live audio feeds and keynote recordings are shared onsite with accredited independent creators.',
       },
       {
-        heading: '03. Brand Kit & St. George Cross Assets',
-        body: 'Official high-resolution Freedom Fest emblems and Main Stage running orders are included in the downloadable Roster Dossier.',
+        heading: '03. Festival Programme & Assets',
+        body: 'Official high-resolution Freedom Fest emblems and the full running order are included in the downloadable programme.',
       },
     ],
   },
   signal: {
     id: 'signal',
-    kicker: 'ENCRYPTED FIELD DISPATCHES',
-    title: 'SIGNAL CHANNEL BROADCAST',
+    kicker: 'PRE-EVENT UPDATES & ARRIVAL',
+    title: 'EVENT UPDATES & SHUTTLES',
     sections: [
       {
-        heading: '01. T-48H Coordinate Release',
-        body: 'Exact what3words gate pin, shuttle pickup cadence from Loughborough Station, and weather advisories are transmitted 48 hours prior to opening.',
+        heading: '01. 48-Hour Arrival Dispatch',
+        body: 'Exact gate what3words pin, Loughborough Station shuttle times, and weekend weather tips are sent 48 hours prior to opening.',
       },
       {
-        heading: '02. Secret Guest Alerts',
-        body: 'Surprise midnight acoustic sets and late-night comedy slots on the Main Stage are announced first on the encrypted broadcast feed.',
+        heading: '02. Late-Night Set Announcements',
+        body: 'Surprise acoustic sessions and schedule updates across the festival are shared first with registered guests.',
       },
     ],
   },

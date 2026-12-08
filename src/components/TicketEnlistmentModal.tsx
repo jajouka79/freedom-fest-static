@@ -11,7 +11,14 @@ interface TicketEnlistmentModalProps {
 }
 
 type PaymentRail = 'card' | 'lightning' | 'gate-cash';
-type DaySelection = 'Friday 12 July' | 'Saturday 13 July' | 'Sunday 14 July';
+type DaySelection =
+  | 'Tuesday 27 July 2027'
+  | 'Wednesday 28 July 2027'
+  | 'Thursday 29 July 2027'
+  | 'Friday 30 July 2027'
+  | 'Saturday 31 July 2027'
+  | 'Sunday 1 August 2027'
+  | 'Monday 2 August 2027';
 
 export function TicketEnlistmentModal({
   isOpen,
@@ -21,7 +28,7 @@ export function TicketEnlistmentModal({
 }: TicketEnlistmentModalProps) {
   const [selectedTierId, setSelectedTierId] = useState<TicketTier['id']>(initialTier.id);
   const [quantity, setQuantity] = useState(1);
-  const [selectedDay, setSelectedDay] = useState<DaySelection>('Saturday 13 July');
+  const [selectedDay, setSelectedDay] = useState<DaySelection>('Saturday 31 July 2027');
   const [paymentRail, setPaymentRail] = useState<PaymentRail>('card');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -51,11 +58,11 @@ export function TicketEnlistmentModal({
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!fullName.trim()) {
-      setError('ENTER CITIZEN OR ALIAS NAME FOR GATE MANIFEST.');
+      setError('Please enter your name for the guest list.');
       return;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('ENTER A VALID EMAIL FOR T-48H WHAT3WORDS DISPATCH.');
+      setError('Please enter a valid email address for your pass and arrival details.');
       return;
     }
     setError(null);
@@ -67,25 +74,27 @@ export function TicketEnlistmentModal({
   const handleDownloadPass = () => {
     if (!issuedPassCode) return;
     const content = [
-      'FREEDOM FEST 2024 — CITIZEN ENTRY PASS',
-      '======================================',
-      `PASS CODE: ${issuedPassCode}`,
-      `TIER: ${activeTier.name} (${activeTier.tierLabel})`,
+      'FREEDOM FEST 2027 — FESTIVAL PASS RECEIPT',
+      '=========================================',
+      `PASS REFERENCE: ${issuedPassCode}`,
+      `PASS TYPE: ${activeTier.name} (${activeTier.tierLabel})`,
       `QUANTITY: ${quantity}`,
-      activeTier.id === 'day-rebel' ? `DAY ACCESS: ${selectedDay}` : 'ACCESS: FULL 3-DAY (JULY 12-14, 2024)',
-      `HOLDER: ${fullName.trim().toUpperCase()}`,
-      `DISPATCH EMAIL: ${email.trim()}`,
-      `SETTLEMENT RAIL: ${paymentRail.toUpperCase()}`,
+      activeTier.id === 'day-rebel'
+        ? `DAY ACCESS: ${selectedDay}`
+        : 'ACCESS: FULL 3 DAYS (JULY 27 – AUG 2, 2027)',
+      `GUEST NAME: ${fullName.trim().toUpperCase()}`,
+      `EMAIL: ${email.trim()}`,
+      `PAYMENT METHOD: ${paymentRail.toUpperCase()}`,
       `TOTAL: £${totalGbp} INC. VAT`,
-      'SECTOR: WYMESWOLD LANE, LE12 6TF — LEICESTERSHIRE',
-      'NOTE: Exact gate what3words pin issued T-48H prior to assembly.',
+      'VENUE: WYMESWOLD LANE, LE12 6TF — LEICESTERSHIRE',
+      'NOTE: Gate arrival directions and what3words pin sent 48H before opening.',
     ].join('\n');
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${issuedPassCode.toLowerCase()}-entry-pass.txt`;
+    a.download = `${issuedPassCode.toLowerCase()}-festival-pass.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -111,13 +120,13 @@ export function TicketEnlistmentModal({
           <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
             <div>
               <span className="text-brand-crimsonBright text-xs font-mono font-black tracking-widest uppercase block">
-                // MOBILISATION PASS ENLISTMENT
+                // FREEDOM FEST 2027 · LEICESTERSHIRE
               </span>
               <h3
                 id="ticket-modal-title"
                 className="font-headline text-2xl sm:text-3xl font-black text-white uppercase mt-1"
               >
-                {issuedPassCode ? 'CITIZEN ENTRY PASS ISSUED' : 'CONFIGURE ENTRY PASS'}
+                {issuedPassCode ? 'FESTIVAL PASS RESERVED' : 'RESERVE YOUR FESTIVAL PASS'}
               </h3>
             </div>
             <button
@@ -135,34 +144,34 @@ export function TicketEnlistmentModal({
               <div className="bg-brand-deepBlue border-2 border-emerald-400 p-6">
                 <div className="flex items-center gap-3 text-emerald-400 font-headline font-black text-lg uppercase">
                   <CheckCircle2 className="w-6 h-6 shrink-0" />
-                  <span>ENLISTMENT CONFIRMED // SECTOR LE12</span>
+                  <span>RESERVATION CONFIRMED · SEE YOU IN LEICESTERSHIRE</span>
                 </div>
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs tabular-nums">
                   <div className="border border-brand-borderMuted p-3 bg-brand-navy">
-                    <span className="text-slate-400 block">PASS SERIAL</span>
+                    <span className="text-slate-400 block">PASS REFERENCE</span>
                     <span className="text-white font-black text-base">{issuedPassCode}</span>
                   </div>
                   <div className="border border-brand-borderMuted p-3 bg-brand-navy">
-                    <span className="text-slate-400 block">ALLOCATION</span>
+                    <span className="text-slate-400 block">PASS TYPE</span>
                     <span className="text-brand-crimsonBright font-black text-base">
                       {quantity} × {activeTier.name}
                     </span>
                   </div>
                   <div className="border border-brand-borderMuted p-3 bg-brand-navy">
-                    <span className="text-slate-400 block">HOLDER</span>
+                    <span className="text-slate-400 block">GUEST NAME</span>
                     <span className="text-white font-bold uppercase">{fullName}</span>
                   </div>
                   <div className="border border-brand-borderMuted p-3 bg-brand-navy">
-                    <span className="text-slate-400 block">SETTLEMENT</span>
+                    <span className="text-slate-400 block">PAYMENT METHOD</span>
                     <span className="text-white font-bold uppercase">
                       £{totalGbp} ({paymentRail.toUpperCase()})
                     </span>
                   </div>
                 </div>
                 <p className="font-body text-xs text-slate-300 mt-4 leading-relaxed">
-                  Your rendezvous pass has been queued for{' '}
-                  <strong className="text-white">{email}</strong>. Exact what3words entrance gate
-                  coordinates will be dispatched 48 hours before gates open on July 12, 2024.
+                  Your confirmation has been prepared for{' '}
+                  <strong className="text-white">{email}</strong>. Gate directions and what3words
+                  arrival details will be sent 48 hours before gates open on July 27, 2027.
                 </p>
               </div>
 
@@ -170,7 +179,7 @@ export function TicketEnlistmentModal({
                 <button
                   type="button"
                   onClick={handleDownloadPass}
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-sm tracking-widest py-4 px-6 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-sm tracking-widest py-4 px-8 sm:px-12 lg:px-16 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>DOWNLOAD PASS RECEIPT</span>
@@ -178,7 +187,7 @@ export function TicketEnlistmentModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="bg-brand-deepBlue hover:bg-white hover:text-brand-navy text-white font-headline font-black text-sm tracking-widest py-4 px-6 uppercase border-2 border-brand-borderMuted cursor-pointer transition-colors"
+                  className="bg-brand-deepBlue hover:bg-white hover:text-brand-navy text-white font-headline font-black text-sm tracking-widest py-4 px-8 sm:px-12 lg:px-16 uppercase border-2 border-brand-borderMuted cursor-pointer transition-colors"
                 >
                   DONE
                 </button>
@@ -188,7 +197,7 @@ export function TicketEnlistmentModal({
             <form onSubmit={handleSubmit} className="pt-6 space-y-5" noValidate>
               <div>
                 <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
-                  SELECT PASS TIER
+                  SELECT PASS TYPE
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {TICKET_TIERS.map((tier) => {
@@ -256,18 +265,22 @@ export function TicketEnlistmentModal({
                       onChange={(e) => setSelectedDay(e.target.value as DaySelection)}
                       className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted text-white font-headline font-bold text-sm px-4 py-3.5 focus:outline-none focus:border-white"
                     >
-                      <option value="Friday 12 July">Friday 12 July</option>
-                      <option value="Saturday 13 July">Saturday 13 July</option>
-                      <option value="Sunday 14 July">Sunday 14 July</option>
+                      <option value="Tuesday 27 July 2027">Tuesday 27 July 2027</option>
+                      <option value="Wednesday 28 July 2027">Wednesday 28 July 2027</option>
+                      <option value="Thursday 29 July 2027">Thursday 29 July 2027</option>
+                      <option value="Friday 30 July 2027">Friday 30 July 2027</option>
+                      <option value="Saturday 31 July 2027">Saturday 31 July 2027</option>
+                      <option value="Sunday 1 August 2027">Sunday 1 August 2027</option>
+                      <option value="Monday 2 August 2027">Monday 2 August 2027</option>
                     </select>
                   </div>
                 ) : (
                   <div>
                     <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
-                      ASSEMBLY WINDOW
+                      FESTIVAL DATES
                     </label>
                     <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-4 py-3.5 font-mono text-xs text-slate-200 font-bold">
-                      JULY 12 — 14, 2024 (FULL 3 DAYS)
+                      JULY 27 — AUG 2, 2027 (FULL 3 DAYS)
                     </div>
                   </div>
                 )}
@@ -275,13 +288,13 @@ export function TicketEnlistmentModal({
 
               <div>
                 <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
-                  PAYMENT RAIL
+                  PAYMENT METHOD
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { id: 'card', label: 'DEBIT / CREDIT' },
                     { id: 'lightning', label: 'BTC LIGHTNING' },
-                    { id: 'gate-cash', label: 'CASH VOUCHER' },
+                    { id: 'gate-cash', label: 'PAY ON ARRIVAL' },
                   ].map((rail) => (
                     <button
                       key={rail.id}
@@ -305,14 +318,14 @@ export function TicketEnlistmentModal({
                     htmlFor="attendee-name"
                     className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
                   >
-                    CITIZEN / ALIAS NAME
+                    GUEST NAME
                   </label>
                   <input
                     id="attendee-name"
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="E.G. ARTHUR PENDRAGON"
+                    placeholder="YOUR FULL NAME"
                     className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted focus:border-white px-4 py-3 text-white font-headline text-sm font-bold placeholder:text-slate-500 focus:outline-none"
                   />
                 </div>
@@ -321,14 +334,14 @@ export function TicketEnlistmentModal({
                     htmlFor="attendee-email"
                     className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
                   >
-                    DISPATCH EMAIL
+                    EMAIL ADDRESS
                   </label>
                   <input
                     id="attendee-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="CITIZEN@DOMAIN.CO.UK"
+                    placeholder="YOU@EXAMPLE.CO.UK"
                     className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted focus:border-white px-4 py-3 text-white font-headline text-sm font-bold placeholder:text-slate-500 focus:outline-none"
                   />
                 </div>
@@ -342,7 +355,7 @@ export function TicketEnlistmentModal({
 
               <div className="pt-4 border-t-2 border-brand-borderMuted flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="tabular-nums">
-                  <span className="font-mono text-xs text-slate-400 block">TOTAL MOBILISATION</span>
+                  <span className="font-mono text-xs text-slate-400 block">TOTAL</span>
                   <span className="font-headline text-3xl font-black text-white">£{totalGbp}</span>
                   <span className="font-mono text-xs text-slate-400 ml-1">INC. VAT</span>
                 </div>
@@ -350,7 +363,7 @@ export function TicketEnlistmentModal({
                   type="submit"
                   className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-sm tracking-widest px-8 py-4 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
                 >
-                  ISSUE ENTRY PASS
+                  CONFIRM RESERVATION
                 </button>
               </div>
             </form>

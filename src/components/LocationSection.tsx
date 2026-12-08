@@ -11,17 +11,17 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
       data-purpose="location-grounds"
       id="location"
     >
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white mb-3">
-            TACTICAL LOCATION &amp; GROUNDS
+            VENUE &amp; HOSPITALITY
           </div>
           <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white">
-            SECRET GROUNDS, LE1 — LEICESTERSHIRE
+            LEICESTERSHIRE GROUNDS, LE12
           </h2>
           <p className="font-body text-slate-200 mt-3 text-sm md:text-base">
-            Nestled within private historic farmland in central England. 90 minutes from London St
-            Pancras with full off-grid infrastructure.
+            Set across private historic farmland in central England—just 90 minutes from London St
+            Pancras, with full camping and community amenities.
           </p>
         </div>
 
@@ -63,11 +63,11 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
               <div className="w-16 h-1 bg-brand-red mx-auto my-3" />
               <p className="font-headline font-bold text-lg text-slate-200 uppercase tracking-widest">
                 WYMESWOLD LANE, LEICESTERSHIRE <br />
-                <span className="text-brand-crimsonBright">LE12 6TF SECTOR</span>
+                <span className="text-brand-crimsonBright">LE12 6TF</span>
               </p>
               <p className="font-mono text-xs text-slate-400 mt-4 leading-relaxed">
-                90 MINS DIRECT RAIL FROM LONDON ST PANCRAS TO LOUGHBOROUGH // REGULAR PRIVATE
-                FREEDOM SHUTTLES OPERATING NON-STOP.
+                90 MINS DIRECT RAIL FROM LONDON ST PANCRAS TO LOUGHBOROUGH // REGULAR FESTIVAL
+                SHUTTLES OPERATING ALL WEEKEND.
               </p>
               <div className="mt-8 space-y-3">
                 <button
@@ -75,10 +75,10 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
                   onClick={onRegisterCoordinates}
                   className="w-full inline-block bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black py-4 uppercase tracking-widest text-sm border-2 border-white transition shadow-md cursor-pointer"
                 >
-                  REGISTER FOR CO-ORDINATES
+                  REGISTER FOR ARRIVAL DETAILS
                 </button>
                 <span className="block font-label text-[10px] font-black uppercase tracking-[0.25em] text-slate-300">
-                  OFFICIAL ENCRYPTED ROUTE DISCLOSURE
+                  48-HOUR PRE-EVENT LOCATION DISPATCH
                 </span>
               </div>
             </div>

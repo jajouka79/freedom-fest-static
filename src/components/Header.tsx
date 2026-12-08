@@ -11,11 +11,11 @@ export function Header({ onEnlistClick }: HeaderProps) {
 
   return (
     <header
-      className="md:sticky top-0 z-40 backdrop-blur-md border-b-4 border-brand-red bg-brand-deepBlue/85"
+      className="lg:sticky top-0 z-40 backdrop-blur-md border-b-4 border-brand-red bg-brand-deepBlue/85"
       data-purpose="main-navigation"
     >
-      <div className="container mx-auto px-6 py-3 flex items-center justify-between gap-4">
-        <nav className="hidden lg:flex items-center space-x-8 font-headline font-black text-sm tracking-widest">
+      <div className="container mx-auto px-4 sm:px-8 sm:px-12 lg:px-16 py-3 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-4">
+        <nav className="hidden lg:flex items-center space-x-8 font-headline font-black text-sm tracking-widest order-2 lg:order-1">
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
             href="#lineup"
@@ -32,17 +32,17 @@ export function Header({ onEnlistClick }: HeaderProps) {
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
             href="#pillars"
           >
-            MANIFESTO
+            VALUES
           </a>
         </nav>
 
-        <div className="flex justify-center items-center py-0.5">
-          <a className="inline-flex items-center gap-4 group cursor-pointer py-0.5" href="#top">
-            <FestivalLogo className="w-auto object-contain h-20 sm:h-28 lg:h-36" />
+        <div className="w-full lg:w-auto flex justify-center items-center py-0.5 order-1 lg:order-2">
+          <a className="w-full lg:w-auto flex justify-center items-center py-0.5" href="#top">
+            <FestivalLogo className="w-full h-auto max-h-44 sm:max-h-52 lg:w-auto lg:h-36 object-contain" />
           </a>
         </div>
 
-        <div className="flex items-center space-x-4 sm:space-x-6">
+        <div className="w-full lg:w-auto flex items-center justify-between lg:justify-end gap-4 sm:gap-6 order-3">
           <nav className="hidden lg:flex items-center space-x-8 font-headline font-black text-sm tracking-widest">
             <a
               className="text-white hover:text-brand-crimsonBright transition-colors duration-150 uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
@@ -55,15 +55,15 @@ export function Header({ onEnlistClick }: HeaderProps) {
           <button
             type="button"
             onClick={onEnlistClick}
-            className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-xs sm:text-sm font-black tracking-widest px-4 sm:px-6 py-2.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-all transform hover:-translate-y-0.5 whitespace-nowrap cursor-pointer"
+            className="flex-1 lg:flex-none bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-xs sm:text-sm font-black tracking-widest px-4 sm:px-8 sm:px-12 lg:px-16 py-2.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-all transform hover:-translate-y-0.5 whitespace-nowrap cursor-pointer text-center"
           >
-            ENLIST TICKETS
+            GET TICKETS
           </button>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2 border-2 border-brand-borderMuted bg-brand-navy text-white hover:border-white transition-colors cursor-pointer"
+            className="lg:hidden p-2 border-2 border-brand-borderMuted bg-brand-navy text-white hover:border-white transition-colors cursor-pointer shrink-0"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -73,7 +73,7 @@ export function Header({ onEnlistClick }: HeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t-2 border-brand-borderMuted bg-brand-deepBlue px-6 py-4">
+        <div className="lg:hidden border-t-2 border-brand-borderMuted bg-brand-deepBlue px-8 sm:px-12 lg:px-16 py-4">
           <nav className="flex flex-col space-y-3 font-headline font-black text-sm tracking-widest uppercase">
             <a
               href="#lineup"
@@ -94,7 +94,7 @@ export function Header({ onEnlistClick }: HeaderProps) {
               onClick={() => setMobileMenuOpen(false)}
               className="text-white hover:text-brand-crimsonBright py-2 border-b border-brand-borderMuted/60"
             >
-              MANIFESTO
+              VALUES
             </a>
             <a
               href="#location"

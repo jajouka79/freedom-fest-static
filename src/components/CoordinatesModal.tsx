@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2, MapPin, X } from 'lucide-react';
+import { EMAIL_MAX_LENGTH, EMAIL_MIN_LENGTH, EMAIL_REGEX, saveNewsletterEmail } from '../firebase';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface CoordinatesModalProps {
@@ -12,6 +13,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
   const [signalHandle, setSignalHandle] = useState('');
   const [arrivalMode, setArrivalMode] = useState('Rail Shuttle (Loughborough)');
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [registered, setRegistered] = useState(false);
 
   useEffect(() => {
@@ -25,14 +27,28 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('ENTER A VALID EMAIL FOR ENCRYPTED ROUTE DISCLOSURE.');
+    const trimmed = email.trim().toLowerCase();
+    if (
+      trimmed.length < EMAIL_MIN_LENGTH ||
+      trimmed.length > EMAIL_MAX_LENGTH ||
+      !EMAIL_REGEX.test(trimmed)
+    ) {
+      setError('Please enter a valid email address for arrival details.');
       return;
     }
     setError(null);
-    setRegistered(true);
+    setIsSubmitting(true);
+    try {
+      await saveNewsletterEmail(trimmed, 'arrival-updates');
+      setEmail(trimmed);
+      setRegistered(true);
+    } catch {
+      setError('Unable to save your email right now. Please try again shortly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -53,19 +69,19 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
           <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
             <div>
               <span className="text-brand-crimsonBright text-xs font-mono font-black tracking-widest uppercase block">
-                // SECTOR LE12 6TF DISPATCH
+                // LEICESTERSHIRE GROUNDS · LE12 6TF
               </span>
               <h3
                 id="coords-modal-title"
                 className="font-headline text-2xl font-black text-white uppercase mt-1"
               >
-                COORDINATE REGISTRATION
+                ARRIVAL DETAILS REGISTRATION
               </h3>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close coordinate registration"
+              aria-label="Close arrival registration"
               className="p-2 bg-brand-deepBlue border-2 border-brand-borderMuted hover:border-white text-white cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -77,16 +93,17 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
               <div className="bg-brand-deepBlue border-2 border-emerald-400 p-5">
                 <div className="flex items-center gap-2.5 text-emerald-400 font-headline font-black text-base uppercase">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span>ROUTE DISPATCH QUEUED</span>
+                  <span>ARRIVAL UPDATES REGISTERED</span>
                 </div>
                 <p className="font-body text-xs text-slate-200 mt-2 leading-relaxed">
-                  Exact what3words gate coordinates and QR rendezvous passes for{' '}
+                  Exact gate directions, what3words pin, and shuttle schedule for{' '}
                   <strong className="text-white">LA Field Grounds (Wymeswold Lane)</strong> will be
-                  transmitted to <strong className="text-white">{email}</strong> at T-48H.
+                  sent to <strong className="text-white">{email}</strong> 48 hours before gates
+                  open.
                 </p>
                 <div className="mt-3 pt-3 border-t border-brand-borderMuted font-mono text-[11px] text-slate-300 flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-brand-crimsonBright shrink-0" />
-                  <span>ARRIVAL MODE: {arrivalMode.toUpperCase()}</span>
+                  <span>TRAVEL OPTION: {arrivalMode.toUpperCase()}</span>
                 </div>
               </div>
               <button
@@ -97,7 +114,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
                 }}
                 className="w-full py-3.5 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-sm uppercase tracking-widest border-2 border-white cursor-pointer"
               >
-                RETURN TO GROUNDS BRIEFING
+                BACK TO VENUE INFO
               </button>
             </div>
           ) : (
@@ -114,7 +131,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="CITIZEN@DOMAIN.CO.UK"
+                  placeholder="YOU@EXAMPLE.CO.UK"
                   className="w-full bg-brand-deepBlue border-2 border-brand-borderMuted focus:border-white px-4 py-3 text-white font-headline text-sm font-bold placeholder:text-slate-500 focus:outline-none"
                 />
               </div>
@@ -123,7 +140,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
                   htmlFor="coord-signal"
                   className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
                 >
-                  SIGNAL HANDLE (OPTIONAL)
+                  PHONE OR MESSAGING HANDLE (OPTIONAL)
                 </label>
                 <input
                   id="coord-signal"
@@ -139,7 +156,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
                   htmlFor="coord-arrival"
                   className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2"
                 >
-                  TRANSIT MODE
+                  HOW YOU PLAN TO ARRIVE
                 </label>
                 <select
                   id="coord-arrival"
@@ -151,7 +168,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
                   <option value="Private Vehicle (Meadow Parking)">
                     Private Vehicle (Meadow Parking)
                   </option>
-                  <option value="Regional Patriot Coach">Regional Patriot Coach</option>
+                  <option value="Regional Festival Coach">Regional Festival Coach</option>
                 </select>
               </div>
               {error && (
@@ -161,9 +178,10 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
               )}
               <button
                 type="submit"
-                className="w-full bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black py-4 uppercase tracking-widest text-sm border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black py-4 uppercase tracking-widest text-sm border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer disabled:opacity-60"
               >
-                CONFIRM T-48H COORDINATE DISPATCH
+                {isSubmitting ? 'SAVING...' : 'SEND ME ARRIVAL DETAILS'}
               </button>
             </form>
           )}

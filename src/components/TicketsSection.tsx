@@ -11,17 +11,17 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
       data-purpose="ticketing-matrix"
       id="tickets"
     >
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white mb-3">
-            MOBILISATION PASSES
+            FESTIVAL PASSES
           </div>
           <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
-            CHOOSE YOUR LEVEL OF MOBILISATION
+            CHOOSE YOUR FESTIVAL PASS
           </h2>
           <p className="font-body text-sm sm:text-base text-slate-200 mt-3 font-medium">
-            All tickets include access to grounds, camping space, unrestricted entry to the Main
-            Stage, and decentralized live broadcasts.
+            Every pass includes grounds entry, full access to live music and guest talks, and
+            community village entry.
           </p>
         </div>
 

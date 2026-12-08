@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email address submitted via the Freedom Fest Join the List signup form.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Lowercase email address of the festival subscriber."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["newsletter", "arrival-updates"],
+          "description": "Form source where the subscriber entered their email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded when the email was saved."
+        }
+      },
+      "required": ["email", "source", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Organiser account granted read and export access to subscriber lists.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified organiser email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role assigned to the administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": {
+        "$ref": "#/entities/NewsletterSubscriber"
+      },
+      "description": "Collection of newsletter email signups; write-only for public visitors and read/delete restricted to verified admins."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Collection of authorised organiser admin accounts."
+    }
+  }
+}
