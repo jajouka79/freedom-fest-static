@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { StGeorgeCrossSvg, UnionJackSvg } from './BritishFlags';
+import { EMAIL_MAX_LENGTH, EMAIL_MIN_LENGTH, EMAIL_REGEX, saveNewsletterEmail } from '../firebase';
 
 interface HeroSectionProps {
   onEnlistClick: () => void;
@@ -20,6 +22,10 @@ function getCountdownParts() {
 
 export function HeroSection({ onEnlistClick }: HeroSectionProps) {
   const [countdown, setCountdown] = useState(getCountdownParts);
+  const [signupEmail, setSignupEmail] = useState('');
+  const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [signupError, setSignupError] = useState<string | null>(null);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -28,6 +34,31 @@ export function HeroSection({ onEnlistClick }: HeroSectionProps) {
 
     return () => window.clearInterval(interval);
   }, []);
+
+  const handleTopSignupSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = signupEmail.trim().toLowerCase();
+    if (
+      trimmed.length < EMAIL_MIN_LENGTH ||
+      trimmed.length > EMAIL_MAX_LENGTH ||
+      !EMAIL_REGEX.test(trimmed)
+    ) {
+      setSignupError('Please enter a valid email address.');
+      return;
+    }
+
+    setSignupError(null);
+    setIsSubmitting(true);
+    try {
+      await saveNewsletterEmail(trimmed, 'newsletter');
+      setSubmittedEmail(trimmed);
+      setSignupEmail('');
+    } catch {
+      setSignupError('Unable to save your email right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section
@@ -103,7 +134,7 @@ export function HeroSection({ onEnlistClick }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 flex flex-col gap-6">
             <div
               className="relative bg-brand-navy border-4 border-white shadow-[12px_12px_0px_0px_#C8102E] p-8 md:p-10"
               data-purpose="festival-countdown-module"
@@ -194,6 +225,73 @@ export function HeroSection({ onEnlistClick }: HeroSectionProps) {
                   </span>
                 </div>
               </div>
+            </div>
+
+            <div
+              className="bg-brand-red border-4 border-white shadow-[10px_10px_0px_0px_#000B26] p-6"
+              data-purpose="hero-newsletter-enlistment"
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="bg-brand-deepBlue px-2.5 py-0.5 text-white font-headline font-black text-[10px] uppercase tracking-widest border border-white">
+                  FESTIVAL UPDATES
+                </span>
+              </div>
+              <h3 className="font-headline text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-none mt-2">
+                STAY IN THE LOOP
+              </h3>
+              <p className="font-body text-xs sm:text-sm text-white/95 mt-1.5 font-medium">
+                Lineup drops, arrival directions, and community news straight to your inbox.
+              </p>
+
+              {submittedEmail ? (
+                <div className="mt-4 bg-brand-deepBlue border-2 border-white p-4">
+                  <div className="flex items-center gap-2 text-emerald-400 font-headline font-black text-xs uppercase tracking-wider">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>WELCOME TO FREEDOM FEST</span>
+                  </div>
+                  <p className="font-mono text-xs text-slate-200 mt-1 break-all">
+                    {submittedEmail} added to our update list.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedEmail(null)}
+                    className="mt-2 text-[11px] font-headline font-bold uppercase tracking-widest text-brand-crimsonBright hover:text-white underline cursor-pointer"
+                  >
+                    ADD ANOTHER ADDRESS
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleTopSignupSubmit} noValidate className="mt-4 space-y-2">
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <input
+                      className="flex-1 min-w-0 bg-brand-deepBlue border-2 border-white px-4 py-3 text-white font-headline text-sm focus:outline-none placeholder:text-slate-400 uppercase font-bold"
+                      placeholder="ENTER YOUR EMAIL..."
+                      type="email"
+                      maxLength={EMAIL_MAX_LENGTH}
+                      value={signupEmail}
+                      disabled={isSubmitting}
+                      onChange={(e) => {
+                        setSignupEmail(e.target.value);
+                        if (signupError) setSignupError(null);
+                      }}
+                      aria-label="Email address for Freedom Fest updates"
+                      required
+                    />
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="bg-white hover:bg-brand-deepBlue hover:text-white text-brand-red font-headline font-black text-xs sm:text-sm tracking-widest px-5 py-3 uppercase border-2 border-white whitespace-nowrap transition-colors shadow-[3px_3px_0px_#000B26] cursor-pointer disabled:opacity-60"
+                    >
+                      {isSubmitting ? 'SAVING...' : 'JOIN LIST'}
+                    </button>
+                  </div>
+                  {signupError && (
+                    <p className="font-mono text-xs bg-brand-deepBlue text-white px-3 py-1.5 border border-white">
+                      {signupError}
+                    </p>
+                  )}
+                </form>
+              )}
             </div>
           </div>
         </div>

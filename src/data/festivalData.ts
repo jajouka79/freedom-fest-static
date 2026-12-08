@@ -4,6 +4,7 @@ import catherineBlaicklockImg from '../assets/images/speaker_catherine_blaickloc
 import grahamMooreImg from '../assets/images/speaker_graham_moore.jpg';
 import kamyarFayazImg from '../assets/images/speaker_kamyar_fayaz.jpg';
 import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.png';
+import willColeshillImg from '../assets/images/speaker_will_coleshill.png';
 import mutineersImg from '../assets/images/artist_the_mutineers.png';
 import darkEdgeImg from '../assets/images/artist_dark_edge.png';
 import slicPicklesImg from '../assets/images/artist_slic_pickles.png';
@@ -409,6 +410,35 @@ export const BOOKED_SPEAKERS: BookedSpeaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
   },
+  {
+    id: 'will-coleshill',
+    kind: 'Speaker',
+    number: '07',
+    title: 'Will Coleshill',
+    roleTag: 'SPEAKER 07',
+    category: 'Keynote & Debate',
+    imageUrl: willColeshillImg,
+    imageAlt: 'Portrait of Will Coleshill',
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Independent journalism, citizen reporting with Resistance GB, and defending free speech.',
+    focus: 'Independent journalism, citizen reporting with Resistance GB, and defending free speech.',
+    extendedBio: [
+      'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB, as well as a reporter and commentator with UK Column.',
+      'A former local councillor who turned to citizen journalism, he is known for on-the-ground street reporting, interviewing everyday Britons, and examining civil liberties, media accountability, and open public debate across the UK.',
+    ],
+    origin: 'London & United Kingdom',
+    sessionTitle: 'Citizen Journalism, Resistance GB & Protecting Free Speech',
+    topics: ['Citizen Journalism', 'Free Speech', 'Independent Media'],
+    highlights: [
+      'First-hand insights from on-the-ground independent reporting across the UK',
+      'Discussion on building grassroots media platforms and covering public debate',
+      'Open audience Q&A and conversation session',
+    ],
+    scheduleLabel: 'DATE & TIME TBA',
+    statusLabel: 'BOOKED',
+    status: 'BOOKED',
+  },
 ];
 
 export interface RosterEntry {
@@ -452,6 +482,14 @@ export const FULL_ROSTER: RosterEntry[] = [
     discipline: 'Music',
     summary: 'Heavy-hitting patriotic rock, soaring twin guitars, and anthemic power from The Lost Battalion.',
     status: 'CONFIRMED',
+  },
+  {
+    id: 's7',
+    name: 'WILL COLESHILL',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Keynote & Debate',
+    summary: 'Independent journalism, citizen reporting with Resistance GB, and defending free speech.',
+    status: 'BOOKED',
   },
   {
     id: 's6',
