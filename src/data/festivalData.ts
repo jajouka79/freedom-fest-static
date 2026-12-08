@@ -9,6 +9,8 @@ import mutineersImg from '../assets/images/artist_the_mutineers.png';
 import darkEdgeImg from '../assets/images/artist_dark_edge.png';
 import slicPicklesImg from '../assets/images/artist_slic_pickles.png';
 import outOfKarmaImg from '../assets/images/artist_out_of_karma.png';
+import benWhiteImg from '../assets/images/artist_ben_white.png';
+import djIamIamImg from '../assets/images/artist_dj_iam_iam_wendy_j.png';
 
 export const LOGO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7';
@@ -218,6 +220,67 @@ export const HEADLINERS: HeadlinerCard[] = [
       'Open-air meadow party set bringing attendees together',
     ],
     roleTag: 'LIVE BAND',
+    tagOrder: 'white-first',
+    shadowAccent: 'red',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'CONFIRMED',
+    statusHighlight: true,
+    category: 'Music',
+  },
+  {
+    id: 'ben-white',
+    kind: 'Artist',
+    title: 'BEN WHITE',
+    alias: 'THE KING OF SWING',
+    imageAlt: 'Ben White - The King of Swing live portrait',
+    imageUrl: benWhiteImg,
+    imagePositionClass: 'object-top',
+    shortDescription:
+      'Timeless big-band swing, Rat Pack classics, and charismatic live vocals from The King of Swing.',
+    extendedBio: [
+      'Hailed as The King of Swing, Ben White brings vintage British charm, velvety crooner vocals, and irresistible big-band energy to Freedom Fest 2027.',
+      'Blending golden-era swing standards, upbeat rhythm and jive favourites, and crowd-rousing showmanship, his live set brings classic sophistication and dancing to the meadow.',
+    ],
+    origin: 'Great Britain',
+    sessionTitle: 'The King of Swing: Live Crooner & Swing Showcase',
+    topics: ['Vintage Swing', 'Big-Band Classics', 'Live Crooning'],
+    highlights: [
+      'Classic swing, Rat Pack anthems, and upbeat dancefloor favourites',
+      'Showstopping live vocal performance full of warmth and wit',
+      'Feel-good open-air set bringing every generation together',
+    ],
+    roleTag: 'LIVE ARTIST',
+    tagOrder: 'red-first',
+    shadowAccent: 'royal',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'CONFIRMED',
+    statusHighlight: true,
+    category: 'Music',
+  },
+  {
+    id: 'dj-iam-iam-wendy-j',
+    kind: 'Artist',
+    title: 'DJ IAM IAM FEAT. WENDY J',
+    imageAlt: 'DJ Iam Iam feat. Wendy J portrait',
+    imageUrl: djIamIamImg,
+    imagePositionClass: 'object-center',
+    shortDescription:
+      'Deep tribal, Afrobeats, and DNB electronica fused with soulful, improvised live flute—sacred bass, shamanic rhythm, and pure sonic alchemy.',
+    extendedBio: [
+      'Enter a world where ancient meets modern. DJ Iam Iam delivers deep, tribal, Afrobeats and DNB electronica while Wendy Jane weaves soulful, improvised melodies on the flute—bringing a touch of magic to every beat.',
+      'Together, they create a journey for the dancefloor. Expect sacred bass, shamanic rhythm, and pure sonic alchemy.',
+    ],
+    origin: 'United Kingdom',
+    sessionTitle: 'Sacred Bass, Shamanic Rhythm & Live Flute Alchemy',
+    topics: ['Tribal & Afrobeats', 'DNB Electronica', 'Improvised Live Flute'],
+    highlights: [
+      'Deep tribal, Afrobeats, and DNB electronica driven by DJ Iam Iam',
+      'Soulful, improvised melodies on the flute by Wendy Jane',
+      'An uplifting dancefloor journey blending sacred bass and shamanic rhythm',
+    ],
+    roleTag: 'LIVE DJ & FLUTE',
     tagOrder: 'white-first',
     shadowAccent: 'red',
     timeLabel: 'SCHEDULE: TBA',
@@ -481,6 +544,22 @@ export const FULL_ROSTER: RosterEntry[] = [
     scheduleLabel: 'DATE & TIME TBA',
     discipline: 'Music',
     summary: 'Heavy-hitting patriotic rock, soaring twin guitars, and anthemic power from The Lost Battalion.',
+    status: 'CONFIRMED',
+  },
+  {
+    id: 'r-ben-white',
+    name: 'BEN WHITE (THE KING OF SWING)',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Music',
+    summary: 'Timeless big-band swing, Rat Pack classics, and charismatic live vocals from The King of Swing.',
+    status: 'CONFIRMED',
+  },
+  {
+    id: 'r-dj-iam-iam',
+    name: 'DJ IAM IAM FEAT. WENDY J',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Music',
+    summary: 'Deep tribal, Afrobeats, and DNB electronica fused with soulful improvised live flute—sacred bass, shamanic rhythm, and pure sonic alchemy.',
     status: 'CONFIRMED',
   },
   {

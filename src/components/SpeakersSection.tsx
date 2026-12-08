@@ -127,6 +127,65 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
               </article>
             );
           })}
+
+          <article
+            className={`bg-brand-navy border-4 border-white ${
+              BOOKED_SPEAKERS.length % 2 === 0
+                ? 'shadow-[10px_10px_0px_0px_#C8102E]'
+                : 'shadow-[10px_10px_0px_0px_#012169]'
+            } relative overflow-hidden flex flex-col`}
+            aria-label="More speakers to come"
+          >
+            <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
+              <StGeorgeCrossSvg thin />
+            </div>
+
+            <div className="relative aspect-square overflow-hidden bg-brand-deepBlue flex flex-col items-center justify-center p-8 text-center">
+              <div className="w-full h-full border-2 border-dashed border-brand-borderMuted/80 flex flex-col items-center justify-center p-6">
+                <span
+                  className="material-symbols-outlined text-5xl text-white/30 mb-3"
+                  aria-hidden="true"
+                >
+                  record_voice_over
+                </span>
+                <span className="font-headline text-2xl font-black uppercase tracking-widest text-white/80">
+                  MORE TO COME
+                </span>
+                <span className="font-mono text-[11px] text-slate-400 uppercase tracking-widest mt-1">
+                  GUEST SPEAKERS TBA
+                </span>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
+                <span
+                  className={
+                    BOOKED_SPEAKERS.length % 2 === 0
+                      ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
+                      : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
+                  }
+                >
+                  COMING SOON
+                </span>
+              </div>
+            </div>
+
+            <div className="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight">
+                  MORE TO COME
+                </h3>
+                <p className="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+                  More guest speakers, panel voices, and open forum conversations will be announced
+                  soon.
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between text-xs font-mono tabular-nums">
+                <span className="text-slate-400">DATE &amp; TIME TBA</span>
+                <span className="text-slate-300 font-black uppercase">STAY TUNED</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
