@@ -94,7 +94,7 @@ export function ArtistDetailModal({
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-6 items-start">
             <div className="md:col-span-5 space-y-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden border-2 border-white bg-slate-900">
+              <div className="relative aspect-square w-full overflow-hidden border-2 border-white bg-slate-950">
                 {imgFailed ? (
                   <div className="w-full h-full bg-gradient-to-br from-brand-deepBlue via-brand-navy to-brand-red/60 flex flex-col items-center justify-center p-6 text-center">
                     <span className="font-headline text-xl font-black uppercase tracking-widest text-white">
@@ -110,7 +110,7 @@ export function ArtistDetailModal({
                     alt={profile.imageAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className={`w-full h-full object-cover ${profile.imagePositionClass ?? 'object-center'} filter grayscale contrast-125`}
+                    className={`w-full h-full ${profile.imageFitClass ?? 'object-cover'} ${profile.imagePositionClass ?? 'object-center'} filter grayscale contrast-125`}
                   />
                 )}
               </div>

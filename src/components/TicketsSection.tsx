@@ -29,7 +29,8 @@ interface ApiResponse {
   tiers: BillettoTicketItem[];
 }
 
-const LOCAL_STORAGE_KEY = 'freedom_fest_tickets_cache';
+const LEGACY_LOCAL_STORAGE_KEY = 'freedom_fest_tickets_cache';
+const LOCAL_STORAGE_KEY = 'freedom_fest_tickets_cache_v2';
 const CLIENT_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes client cache
 
 // Default perk highlights by tier keyword if Billetto description is minimal
@@ -71,6 +72,12 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   async function fetchTickets(forceRefresh = false) {
+    try {
+      localStorage.removeItem(LEGACY_LOCAL_STORAGE_KEY);
+    } catch {
+      // Ignore storage cleanup errors
+    }
+
     if (forceRefresh) {
       setRefreshing(true);
       try {

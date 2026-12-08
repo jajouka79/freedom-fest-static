@@ -29,7 +29,9 @@ function HeadlinerImage({ card }: { card: HeadlinerCard }) {
       alt={card.imageAlt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500"
+      className={`w-full h-full ${card.imageFitClass ?? 'object-cover'} ${
+        card.imagePositionClass ?? 'object-center'
+      } filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500`}
     />
   );
 }
@@ -78,9 +80,9 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                   <StGeorgeCrossSvg thin />
                 </div>
 
-                <div className="relative h-80 overflow-hidden bg-slate-900">
+                <div className="relative aspect-square overflow-hidden bg-slate-950">
                   <HeadlinerImage card={card} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
                   <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
                     <span
                       className={
@@ -117,7 +119,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                           : 'text-white font-black uppercase'
                       }
                     >
-                      {card.statusLabel} →
+                      SEE MORE →
                     </span>
                   </div>
                 </div>

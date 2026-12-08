@@ -86,9 +86,9 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                   <StGeorgeCrossSvg thin />
                 </div>
 
-                <div className="relative h-80 overflow-hidden bg-slate-900">
+                <div className="relative aspect-square overflow-hidden bg-slate-900">
                   <SpeakerImage speaker={speaker} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
                   <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
                     <span
                       className={
@@ -120,7 +120,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                   <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between text-xs font-mono tabular-nums">
                     <span className="text-slate-400">{speaker.scheduleLabel}</span>
                     <span className="text-emerald-400 font-black uppercase">
-                      {speaker.status} →
+                      SEE MORE →
                     </span>
                   </div>
                 </div>

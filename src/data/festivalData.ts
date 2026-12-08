@@ -7,6 +7,7 @@ import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.png'
 import mutineersImg from '../assets/images/artist_the_mutineers.png';
 import darkEdgeImg from '../assets/images/artist_dark_edge.png';
 import slicPicklesImg from '../assets/images/artist_slic_pickles.png';
+import outOfKarmaImg from '../assets/images/artist_out_of_karma.png';
 
 export const LOGO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7';
@@ -84,6 +85,7 @@ export interface ArtistDetailProfile {
   imageUrl: string;
   imageAlt: string;
   imagePositionClass?: string;
+  imageFitClass?: string;
   shortDescription: string;
   extendedBio: string[];
   origin: string;
@@ -103,93 +105,35 @@ export interface HeadlinerCard extends ArtistDetailProfile {
 
 export const HEADLINERS: HeadlinerCard[] = [
   {
-    id: 'anarchist-orchestra',
+    id: 'out-of-karma',
     kind: 'Artist',
-    title: 'THE ANARCHIST ORCHESTRA',
-    imageAlt: 'Live rock band performing on stage',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuB5b0Im8Q2Juz3e_H-tXUMTZ4WMLTERzvi6fLGMkyaXsFa75aaQho-qSoXgtOh4OBMaXg_DcxENfcOy39i-tWNTEnTfmp5TzM8jXqWaEZ-_-Rx-ZPd4iUZkc6TPgL1UmAyMZT3T3png5qDfL5vBsSZ1lonYTU1gtALMmZBwwbFhRGNl2mzEH5cDhhIjhLy6OR0DOD9E3peiLPZgXNrqXUq08lxym1bbYHCKE1MaGRw',
+    title: 'OUT OF KARMA',
+    alias: 'LEICESTER REGGAE',
+    imageAlt: 'Out of Karma - Leicester Reggae band portrait',
+    imageUrl: outOfKarmaImg,
+    imagePositionClass: 'object-center',
+    imageFitClass: 'object-contain bg-black',
     shortDescription:
-      'High-energy British rock and anthemic guitar sets bringing the festival crowd together.',
+      'Leicester roots reggae, soulful dub grooves, and uplifting conscious rhythms live on stage.',
     extendedBio: [
-      'Formed by independent session musicians and touring rock players from across the East Midlands, The Anarchist Orchestra blends classic British guitar riffs, brass arrangements, and rousing chorus hooks built for open-air summer crowds.',
-      'Their Freedom Fest headline performance features original material alongside crowd-favourite acoustic-to-electric medleys celebrating freedom, friendship, and live grassroots music without backing tracks.',
+      'Hailing from Leicester, Out of Karma deliver an infectious blend of roots reggae, dub rhythms, and positive conscious lyricism forged in the East Midlands live scene.',
+      'Combining tight rhythmic grooves, warm basslines, and heartfelt vocal harmonies, their Freedom Fest 2027 performance brings sunshine reggae spirit right to their Leicestershire home crowd.',
     ],
-    origin: 'Midlands & Northern England, UK',
-    sessionTitle: 'Live Headline Rock & Brass Set',
-    topics: ['British Rock', 'Live Brass & Guitars', 'Original Anthems'],
+    origin: 'Leicester, UK',
+    sessionTitle: 'Leicester Reggae Live Showcase',
+    topics: ['Roots Reggae', 'Dub Grooves', 'Conscious Lyrics'],
     highlights: [
-      'Full six-piece live band performance with horn section and dual guitars',
-      'Premiere of brand-new tracks recorded specifically for Freedom Fest 2027',
-      'Informal backstage meet-up and merch signing in the Community Village after the set',
+      'Home-county headline reggae set from Leicester favourites Out of Karma',
+      'Heavy roots basslines, uplifting harmonies, and live percussion',
+      'Feel-good open-air meadow session bringing the whole festival together',
     ],
-    roleTag: 'HEADLINE ACT',
+    roleTag: 'LIVE BAND',
     tagOrder: 'red-first',
     shadowAccent: 'red',
     timeLabel: 'SCHEDULE: TBA',
     scheduleLabel: 'SCHEDULE: TBA',
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
-    category: 'Music',
-  },
-  {
-    id: 'dissident-voices',
-    kind: 'Artist',
-    title: 'FREEDOM VOICES PANEL',
-    imageAlt: 'Keynote panel discussion',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuATtxS7zM7SxGVRVT4AQa-jm9_Ms2cvimLzsnxEFWbXftkAcHwziGpX-ic_GZ-fJA9OjyypvAP5-dGJcvpa7loT1MUWSQGa6wKcg9jy2TLpXjDq0eP9_-F4MzJdVUq73wORd5Ej1pbmS0Z4ArCfnkRQh41EL0R2roQ_LRV27ZZb2dFpkT838xeFeYm6YX8SFhcbMrAHXT8LeMhPFxOGg-XCeLEuFh9aSwPRO1rxBmE',
-    shortDescription:
-      'Journalists, authors, and community advocates exploring free expression, media literacy, and civil liberties.',
-    extendedBio: [
-      'The Freedom Voices Panel brings together independent writers, investigative broadcasters, and legal thinkers for an unscripted afternoon of honest dialogue and audience questions.',
-      'Rather than scripted soundbites, panellists examine how independent journalism, neighbourhood mutual aid, and constitutional safeguards keep free societies vibrant.',
-    ],
-    origin: 'National Contributors · UK',
-    sessionTitle: 'Free Expression & Independent Media Forum',
-    topics: ['Free Speech', 'Independent Media', 'Civil Liberties'],
-    highlights: [
-      'Open-mic Q&A segment directly from festival attendees',
-      'Practical takeaways on launching local community newsletters and podcasts',
-      'Book signing and conversation table immediately following the session',
-    ],
-    roleTag: 'KEYNOTE PANEL',
-    tagOrder: 'white-first',
-    shadowAccent: 'royal',
-    timeLabel: 'SCHEDULE: TBA',
-    scheduleLabel: 'SCHEDULE: TBA',
-    statusLabel: 'CONFIRMED',
-    statusHighlight: true,
-    category: 'Keynote & Debate',
-  },
-  {
-    id: 'sovereign-sound-system',
-    kind: 'Artist',
-    title: 'SOVEREIGN SOUND SYSTEM',
-    imageAlt: 'Sovereign Sound System live performance',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDFufKT2dLGQD7IC7G0jsZRcOG605J7u2e5rNOia6-TuoZctsEKmtH_fR6Tn2-ssfEzvxYzzFsOG-yCkDt2FOejUDKhFkwjQwqt1omNNIQEQdoTQrF_YJrDuAl9CR1XvK6MeuW7G3AOZssb-hez2MhBHncvPAyuuCGBbZoII6YSvMg2N41sJanC8QA3ApMRWjsJVSzXCFWnevIVisnzVGyEYTOKrkVNzcf71My_vyxmawL11U1POsNqGKhiYLoReT9ixQwC0wr2i0Y',
-    shortDescription:
-      'Warm analog bass, uplifting electronic rhythms, and evening spoken word under the Leicestershire stars.',
-    extendedBio: [
-      'Inspired by classic British outdoor sound-system culture, Sovereign Sound System pairs hand-built speaker stacks with live dub percussion, melodic synths, and uplifting vocalists.',
-      'Designed as an atmospheric evening gathering, their set transitions smoothly from relaxed sunset grooves into an energetic dancefloor celebration across the meadow.',
-    ],
-    origin: 'Bristol & Leicestershire, UK',
-    sessionTitle: 'Evening Analog Bass & Live Vocal Collective',
-    topics: ['Dub & Electronic', 'Live Percussion', 'Spoken Word'],
-    highlights: [
-      'Custom-tuned warm analog sound rig built for open countryside acoustics',
-      'Guest vocalists and live saxophonist joining throughout the evening',
-      'All-ages friendly early evening warm-up flowing into late-night classics',
-    ],
-    roleTag: 'EVENING SET',
-    tagOrder: 'red-first',
-    shadowAccent: 'red',
-    timeLabel: 'SCHEDULE: TBA',
-    scheduleLabel: 'SCHEDULE: TBA',
-    statusLabel: 'MORE DETAILS SOON',
-    statusHighlight: false,
     category: 'Music',
   },
   {
@@ -478,6 +422,14 @@ export interface RosterEntry {
 
 export const FULL_ROSTER: RosterEntry[] = [
   {
+    id: 'r-out-of-karma',
+    name: 'OUT OF KARMA (LEICESTER REGGAE)',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Music',
+    summary: 'Leicester roots reggae, soulful dub grooves, and uplifting conscious rhythms live on stage.',
+    status: 'CONFIRMED',
+  },
+  {
     id: 'r-slic-pickles',
     name: 'SLIC PICKLES',
     scheduleLabel: 'DATE & TIME TBA',
@@ -534,14 +486,6 @@ export const FULL_ROSTER: RosterEntry[] = [
     status: 'CONFIRMED',
   },
   {
-    id: 'r1',
-    name: 'THE ANARCHIST ORCHESTRA',
-    scheduleLabel: 'DATE & TIME TBA',
-    discipline: 'Music',
-    summary: 'High-energy British rock and anthemic guitar sets bringing the festival crowd together.',
-    status: 'CONFIRMED',
-  },
-  {
     id: 'r6',
     name: 'MIDLANDS COMEDY COLLECTIVE',
     scheduleLabel: 'DATE & TIME TBA',
@@ -566,14 +510,6 @@ export const FULL_ROSTER: RosterEntry[] = [
     status: 'BOOKED',
   },
   {
-    id: 'r2',
-    name: 'FREEDOM VOICES PANEL',
-    scheduleLabel: 'DATE & TIME TBA',
-    discipline: 'Keynote & Debate',
-    summary: 'Journalists, authors, and community advocates exploring free expression and civil liberties.',
-    status: 'CONFIRMED',
-  },
-  {
     id: 's2',
     name: "JOHN O'LOONEY",
     scheduleLabel: 'DATE & TIME TBA',
@@ -588,14 +524,6 @@ export const FULL_ROSTER: RosterEntry[] = [
     discipline: 'Music',
     summary: 'Special evening live band announced ahead of opening day.',
     status: 'SPECIAL GUEST',
-  },
-  {
-    id: 'r3',
-    name: 'SOVEREIGN SOUND SYSTEM',
-    scheduleLabel: 'DATE & TIME TBA',
-    discipline: 'Music',
-    summary: 'Warm analog bass, uplifting electronic rhythms, and evening spoken word.',
-    status: 'SCHEDULED',
   },
   {
     id: 'r8',
