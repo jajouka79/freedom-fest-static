@@ -23,6 +23,7 @@ export interface PublicTicketTier {
   description?: string;
   badgeText?: string;
   checkoutUrl: string;
+  embedUrl: string;
 }
 
 interface CacheStore {
@@ -52,6 +53,7 @@ const BILLETTO_EVENT_ID = cleanEventId(process.env.BILLETTO_EVENT_ID);
 const BILLETTO_API_KEY = process.env.BILLETTO_API_KEY?.trim() || 'BLT2KPK8Q5SCDGS9ULRNKQ9RH';
 const BILLETTO_EVENT_URL = `https://${BILLETTO_DOMAIN}/e/freedom-fest-tickets-${BILLETTO_EVENT_ID}`;
 const BILLETTO_CHECKOUT_URL = `https://${BILLETTO_DOMAIN}/e/freedom-fest-tickets-${BILLETTO_EVENT_ID}/select`;
+const BILLETTO_EMBED_URL = `https://${BILLETTO_DOMAIN}/embed/freedom-fest-tickets-${BILLETTO_EVENT_ID}/tickets?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=${BILLETTO_DOMAIN}`;
 
 // In-memory server cache
 let ticketsCache: CacheStore | null = null;
@@ -110,6 +112,7 @@ async function fetchBillettoTickets(): Promise<{
             description: item.description || '',
             badgeText: 'OFFICIAL BILLETTO PASS',
             checkoutUrl: `https://${BILLETTO_DOMAIN}/e/${eventId}?ticket_id=${item.id}`,
+            embedUrl: BILLETTO_EMBED_URL,
           };
         });
 
@@ -171,6 +174,7 @@ async function fetchBillettoTickets(): Promise<{
                     ? 'LIVE ON BILLETTO // EARLY BIRD'
                     : 'OFFICIAL BILLETTO PASS',
                   checkoutUrl: BILLETTO_CHECKOUT_URL,
+                  embedUrl: BILLETTO_EMBED_URL,
                 };
               });
 
@@ -203,6 +207,7 @@ async function fetchBillettoTickets(): Promise<{
         description: 'Full weekend festival grounds pass with meadow camping at the special early-bird rate.',
         badgeText: 'LIVE ON BILLETTO // EARLY BIRD',
         checkoutUrl: BILLETTO_CHECKOUT_URL,
+        embedUrl: BILLETTO_EMBED_URL,
       },
     ],
     source: 'live',

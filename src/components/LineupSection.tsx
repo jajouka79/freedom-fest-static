@@ -64,7 +64,8 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {HEADLINERS.map((card) => {
+          {HEADLINERS.map((card, idx) => {
+            const isRedBadge = idx % 2 === 0;
             const shadowClass =
               card.shadowAccent === 'royal'
                 ? 'shadow-[10px_10px_0px_0px_#012169]'
@@ -86,7 +87,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                   <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
                     <span
                       className={
-                        card.tagOrder === 'red-first'
+                        isRedBadge
                           ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
                           : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
                       }

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, RefreshCw, Ticket, Check, ShieldAlert, Sparkles } from 'lucide-react';
-import { TicketTier } from '../data/festivalData';
+import { RefreshCw, Ticket, Check, Sparkles } from 'lucide-react';
 
 interface TicketsSectionProps {
-  onSelectTier: (tier: TicketTier) => void;
+  onOpenCheckout: (embedUrl: string, ticketName?: string) => void;
 }
 
 export interface BillettoTicketItem {
@@ -18,7 +17,11 @@ export interface BillettoTicketItem {
   description?: string;
   badgeText?: string;
   checkoutUrl?: string;
+  embedUrl?: string;
 }
+
+const DEFAULT_BILLETTO_EMBED_URL =
+  'https://billetto.co.uk/embed/freedom-fest-tickets-2101567/tickets?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=billetto.co.uk';
 
 interface ApiResponse {
   success: boolean;
@@ -63,7 +66,7 @@ function getTierPerks(name: string, description?: string): string[] {
   ];
 }
 
-export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
+export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
   const [tickets, setTickets] = useState<BillettoTicketItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -154,24 +157,15 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
   }, []);
 
   const handleCheckoutClick = (t: BillettoTicketItem) => {
-    // If a direct Billetto checkout link is available, open it
-    if (t.checkoutUrl) {
-      window.open(t.checkoutUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
+    const resolvedEmbedUrl =
+      t.embedUrl ||
+      (t.checkoutUrl && t.checkoutUrl.includes('/e/freedom-fest-tickets-')
+        ? `${t.checkoutUrl
+            .replace('/e/', '/embed/')
+            .replace(/\/select.*$/, '/tickets')}?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=billetto.co.uk`
+        : DEFAULT_BILLETTO_EMBED_URL);
 
-    // Fall back to the built-in enlistment modal
-    const mockTier: TicketTier = {
-      id: (t.id as any) || 'weekend-dissident',
-      tierLabel: t.badgeText || 'FESTIVAL PASS',
-      name: t.name,
-      price: t.price,
-      featured: t.name.toLowerCase().includes('weekend') || t.name.toLowerCase().includes('rebel'),
-      badgeText: t.badgeText,
-      ctaLabel: 'SELECT PASS',
-      features: getTierPerks(t.name, t.description).map((f) => ({ label: f, included: true })),
-    };
-    onSelectTier(mockTier);
+    onOpenCheckout(resolvedEmbedUrl, t.name);
   };
 
   return (
@@ -232,7 +226,7 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
           </div>
 
           <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
-            CHOOSE YOUR FESTIVAL PASS
+            BUY YOUR TICKETS
           </h2>
           <p className="font-body text-sm sm:text-base text-slate-200 mt-3 font-medium">
             Live tickets fetched from Billetto UK. Every pass includes grounds entry, guest talks,
@@ -330,8 +324,7 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
                       }`}
                     >
                       <Ticket className="w-4 h-4" />
-                      <span>{isSoldOut ? 'SOLD OUT ON BILLETTO' : 'GET PASS VIA BILLETTO'}</span>
-                      <ExternalLink className="w-3.5 h-3.5 ml-1" />
+                      <span>{isSoldOut ? 'SOLD OUT' : 'BUY TICKET NOW'}</span>
                     </button>
                   </div>
                 );
@@ -394,8 +387,7 @@ export function TicketsSection({ onSelectTier }: TicketsSectionProps) {
                     }`}
                   >
                     <Ticket className="w-4 h-4" />
-                    <span>{isSoldOut ? 'SOLD OUT ON BILLETTO' : 'GET PASS VIA BILLETTO'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 ml-1" />
+                    <span>{isSoldOut ? 'SOLD OUT' : 'BUY TICKET NOW'}</span>
                   </button>
                 </div>
               );

@@ -1,6 +1,6 @@
 import andrewBridgenImg from '../assets/images/speaker_andrew_bridgen.jpg';
-import johnOlooneyImg from '../assets/images/speaker_john_olooney.jpg';
-import catherineBlaicklockImg from '../assets/images/speaker_catherine_blaicklock.jpg';
+import johnOlooneyImg from '../assets/images/speaker_john_olooney.png';
+import catherineBlaicklockImg from '../assets/images/speaker_catherine_blaicklock.png';
 import grahamMooreImg from '../assets/images/speaker_graham_moore.jpg';
 import kamyarFayazImg from '../assets/images/speaker_kamyar_fayaz.jpg';
 import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.png';
@@ -159,7 +159,7 @@ export const HEADLINERS: HeadlinerCard[] = [
       'Exclusive festival merch and vinyl signing in the Sovereign Guild',
     ],
     roleTag: 'LIVE BAND',
-    tagOrder: 'red-first',
+    tagOrder: 'white-first',
     shadowAccent: 'red',
     timeLabel: 'SCHEDULE: TBA',
     scheduleLabel: 'SCHEDULE: TBA',
@@ -189,7 +189,7 @@ export const HEADLINERS: HeadlinerCard[] = [
       'Post-set meet-and-greet with the band in the festival grounds',
     ],
     roleTag: 'LIVE BAND',
-    tagOrder: 'white-first',
+    tagOrder: 'red-first',
     shadowAccent: 'royal',
     timeLabel: 'SCHEDULE: TBA',
     scheduleLabel: 'SCHEDULE: TBA',
@@ -218,7 +218,7 @@ export const HEADLINERS: HeadlinerCard[] = [
       'Open-air meadow party set bringing attendees together',
     ],
     roleTag: 'LIVE BAND',
-    tagOrder: 'red-first',
+    tagOrder: 'white-first',
     shadowAccent: 'red',
     timeLabel: 'SCHEDULE: TBA',
     scheduleLabel: 'SCHEDULE: TBA',

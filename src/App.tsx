@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ACCESS_STORAGE_KEY, AccessGate } from './components/AccessGate';
 import { ArtistDetailModal } from './components/ArtistDetailModal';
+import { BillettoCheckoutModal } from './components/BillettoCheckoutModal';
 import { CoordinatesModal } from './components/CoordinatesModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -14,15 +15,12 @@ import { ProtocolModal } from './components/ProtocolModal';
 import { RosterDossierModal } from './components/RosterDossierModal';
 import { SpeakersSection } from './components/SpeakersSection';
 import { SubscribersAdminModal } from './components/SubscribersAdminModal';
-import { TicketEnlistmentModal } from './components/TicketEnlistmentModal';
 import { TicketsSection } from './components/TicketsSection';
 import { TopNoticeBar } from './components/TopNoticeBar';
-import {
-  ArtistDetailProfile,
-  ProtocolDocument,
-  TICKET_TIERS,
-  TicketTier,
-} from './data/festivalData';
+import { ArtistDetailProfile, ProtocolDocument } from './data/festivalData';
+
+const DEFAULT_BILLETTO_EMBED_URL =
+  'https://billetto.co.uk/embed/freedom-fest-tickets-2101567/tickets?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=billetto.co.uk';
 
 export default function App() {
   const [unlocked, setUnlocked] = useState<boolean>(() => {
@@ -32,8 +30,14 @@ export default function App() {
       return false;
     }
   });
-  const [ticketModalOpen, setTicketModalOpen] = useState(false);
-  const [selectedTier, setSelectedTier] = useState<TicketTier>(TICKET_TIERS[1]);
+  const [checkoutModal, setCheckoutModal] = useState<{
+    open: boolean;
+    embedUrl: string;
+    ticketName?: string;
+  }>({
+    open: false,
+    embedUrl: DEFAULT_BILLETTO_EMBED_URL,
+  });
   const [rosterOpen, setRosterOpen] = useState(false);
   const [selectedArtist, setSelectedArtist] = useState<ArtistDetailProfile | null>(null);
   const [coordsOpen, setCoordsOpen] = useState(false);
@@ -42,7 +46,7 @@ export default function App() {
 
   const anyModalOpen =
     unlocked &&
-    (ticketModalOpen ||
+    (checkoutModal.open ||
       rosterOpen ||
       selectedArtist !== null ||
       coordsOpen ||
@@ -79,7 +83,10 @@ export default function App() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     } else {
-      window.open('https://billetto.co.uk/e/freedom-fest-tickets-2101567/select', '_blank', 'noopener,noreferrer');
+      setCheckoutModal({
+        open: true,
+        embedUrl: DEFAULT_BILLETTO_EMBED_URL,
+      });
     }
   };
 
@@ -95,7 +102,11 @@ export default function App() {
         <LineupSection onSelectArtist={setSelectedArtist} />
         <SpeakersSection onSelectSpeaker={setSelectedArtist} />
         <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
-        <TicketsSection onSelectTier={handleTicketsClick} />
+        <TicketsSection
+          onOpenCheckout={(embedUrl, ticketName) =>
+            setCheckoutModal({ open: true, embedUrl, ticketName })
+          }
+        />
         <NewsletterSection />
       </main>
 
@@ -104,11 +115,11 @@ export default function App() {
         onOpenOrganiserList={() => setSubscribersAdminOpen(true)}
       />
 
-      <TicketEnlistmentModal
-        isOpen={ticketModalOpen}
-        initialTier={selectedTier}
-        onClose={() => setTicketModalOpen(false)}
-        onPassIssued={() => {}}
+      <BillettoCheckoutModal
+        isOpen={checkoutModal.open}
+        embedUrl={checkoutModal.embedUrl}
+        ticketName={checkoutModal.ticketName}
+        onClose={() => setCheckoutModal((prev) => ({ ...prev, open: false }))}
       />
 
       <RosterDossierModal
