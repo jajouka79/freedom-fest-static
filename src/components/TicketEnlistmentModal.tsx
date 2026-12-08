@@ -10,7 +10,7 @@ interface TicketEnlistmentModalProps {
   onPassIssued: () => void;
 }
 
-type PaymentRail = 'card' | 'lightning' | 'gate-cash';
+type PaymentRail = 'billetto' | 'card' | 'lightning' | 'gate-cash';
 type DaySelection =
   | 'Tuesday 27 July 2027'
   | 'Wednesday 28 July 2027'
@@ -290,17 +290,18 @@ export function TicketEnlistmentModal({
                 <label className="block font-headline text-xs font-black uppercase tracking-widest text-slate-300 mb-2">
                   PAYMENT METHOD
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    { id: 'card', label: 'DEBIT / CREDIT' },
-                    { id: 'lightning', label: 'BTC LIGHTNING' },
-                    { id: 'gate-cash', label: 'PAY ON ARRIVAL' },
+                    { id: 'billetto', label: 'BILLETTO' },
+                    { id: 'card', label: 'DEBIT / CARD' },
+                    { id: 'lightning', label: 'LIGHTNING' },
+                    { id: 'gate-cash', label: 'AT THE GATE' },
                   ].map((rail) => (
                     <button
                       key={rail.id}
                       type="button"
                       onClick={() => setPaymentRail(rail.id as PaymentRail)}
-                      className={`py-2.5 px-2 font-headline font-black text-xs uppercase border-2 transition-colors cursor-pointer ${
+                      className={`py-2.5 px-2 font-headline font-black text-xs uppercase border-2 transition-colors cursor-pointer text-center ${
                         paymentRail === rail.id
                           ? 'bg-white text-brand-navy border-white'
                           : 'bg-brand-deepBlue text-slate-300 border-brand-borderMuted hover:border-white'
@@ -310,6 +311,11 @@ export function TicketEnlistmentModal({
                     </button>
                   ))}
                 </div>
+                {paymentRail === 'billetto' && (
+                  <p className="mt-2 font-mono text-[11px] text-emerald-300 bg-emerald-950/40 border border-emerald-500/40 p-2">
+                    Official tickets powered securely via Billetto. Verified digital barcodes & entry passes delivered to your email.
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

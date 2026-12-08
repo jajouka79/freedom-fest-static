@@ -6,6 +6,7 @@ import kamyarFayazImg from '../assets/images/speaker_kamyar_fayaz.jpg';
 import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.png';
 import mutineersImg from '../assets/images/artist_the_mutineers.png';
 import darkEdgeImg from '../assets/images/artist_dark_edge.png';
+import slicPicklesImg from '../assets/images/artist_slic_pickles.png';
 
 export const LOGO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7';
@@ -251,6 +252,35 @@ export const HEADLINERS: HeadlinerCard[] = [
     statusHighlight: true,
     category: 'Music',
   },
+  {
+    id: 'slic-pickles',
+    kind: 'Artist',
+    title: 'SLIC PICKLES',
+    imageAlt: 'Slic Pickles live on stage at Freedom Fest',
+    imageUrl: slicPicklesImg,
+    shortDescription:
+      'Electrifying live groove, powerhouse lead vocals, and dynamic British rhythm and blues.',
+    extendedBio: [
+      'Slic Pickles bring high-energy musicianship, soulful vocal harmonies, and irresistible rhythm to the Freedom Fest 2027 stage.',
+      'Led by magnetic vocals and locked-in drum and bass grooves, their performance spans uplifting roots rock, blues-funk, and crowd-pleasing live jams crafted for festival crowds.',
+    ],
+    origin: 'Great Britain',
+    sessionTitle: 'Live Soul, Rock & Groove Showcase',
+    topics: ['Roots Rock', 'Soulful Vocals', 'Blues & Funk Groove'],
+    highlights: [
+      'Dynamic live performance with four-piece band and powerhouse lead vocals',
+      'High-octane funk, rock, and soul arrangements',
+      'Open-air meadow party set bringing attendees together',
+    ],
+    roleTag: 'LIVE BAND',
+    tagOrder: 'red-first',
+    shadowAccent: 'red',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'CONFIRMED',
+    statusHighlight: true,
+    category: 'Music',
+  },
 ];
 
 export interface BookedSpeaker extends ArtistDetailProfile {
@@ -447,6 +477,14 @@ export interface RosterEntry {
 }
 
 export const FULL_ROSTER: RosterEntry[] = [
+  {
+    id: 'r-slic-pickles',
+    name: 'SLIC PICKLES',
+    scheduleLabel: 'DATE & TIME TBA',
+    discipline: 'Music',
+    summary: 'Electrifying live groove, powerhouse lead vocals, and dynamic British rhythm and blues.',
+    status: 'CONFIRMED',
+  },
   {
     id: 'r-mutineers',
     name: 'THE MUTINEERS (REBEL ROCK PSYCHONAUTS)',

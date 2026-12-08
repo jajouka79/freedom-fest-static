@@ -74,24 +74,28 @@ export default function App() {
     return <AccessGate onUnlock={() => setUnlocked(true)} />;
   }
 
-  const openTicketModal = (tier: TicketTier = TICKET_TIERS[1]) => {
-    setSelectedTier(tier);
-    setTicketModalOpen(true);
+  const handleTicketsClick = () => {
+    const el = document.getElementById('tickets');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.open('https://billetto.co.uk/e/freedom-fest-tickets-2101567/select', '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
     <div className="min-h-screen bg-brand-royalBright text-white font-body antialiased selection:bg-brand-red selection:text-white">
       <TopNoticeBar />
-      <Header onEnlistClick={() => openTicketModal(TICKET_TIERS[1])} />
+      <Header onEnlistClick={handleTicketsClick} />
 
       <main>
-        <HeroSection onEnlistClick={() => openTicketModal(TICKET_TIERS[1])} />
+        <HeroSection onEnlistClick={handleTicketsClick} />
         <MarqueeRibbon />
         <PillarsSection />
         <LineupSection onSelectArtist={setSelectedArtist} />
         <SpeakersSection onSelectSpeaker={setSelectedArtist} />
         <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
-        <TicketsSection onSelectTier={openTicketModal} />
+        <TicketsSection onSelectTier={handleTicketsClick} />
         <NewsletterSection />
       </main>
 
@@ -117,7 +121,7 @@ export default function App() {
         profile={selectedArtist}
         onSelectProfile={setSelectedArtist}
         onClose={() => setSelectedArtist(null)}
-        onBookPass={() => openTicketModal(TICKET_TIERS[1])}
+        onBookPass={handleTicketsClick}
       />
 
       <CoordinatesModal isOpen={coordsOpen} onClose={() => setCoordsOpen(false)} />
