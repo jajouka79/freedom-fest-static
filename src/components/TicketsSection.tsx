@@ -81,14 +81,24 @@ function getTierPerks(name: string, description?: string): string[] {
 }
 
 export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
-  const [tickets, setTickets] = useState<BillettoTicketItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const useApiProxy = APP_CONFIG.billetto_api_proxy;
+  const [tickets, setTickets] = useState<BillettoTicketItem[]>(
+    useApiProxy ? [] : FALLBACK_BILLETTO_TICKETS
+  );
+  const [loading, setLoading] = useState(useApiProxy);
   const [refreshing, setRefreshing] = useState(false);
   const [source, setSource] = useState<'live' | 'cache' | 'client-cache' | 'fallback'>('fallback');
   const [lastRefreshed, setLastRefreshed] = useState<string | null>(null);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   async function fetchTickets(forceRefresh = false) {
+    if (!useApiProxy) {
+      setTickets(FALLBACK_BILLETTO_TICKETS);
+      setSource('fallback');
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
+
     try {
       localStorage.removeItem(LEGACY_LOCAL_STORAGE_KEY);
     } catch {
@@ -130,7 +140,6 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
       if (!res.ok) {
         setTickets(FALLBACK_BILLETTO_TICKETS);
         setSource('fallback');
-        setStatusMessage('Official Billetto tickets ready');
         return;
       }
       const data: ApiResponse = await res.json();
@@ -140,14 +149,6 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
         setSource(data.source === 'live' ? 'live' : data.source === 'cache' ? 'cache' : 'fallback');
         const now = new Date();
         setLastRefreshed(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-
-        if (data.source === 'live') {
-          setStatusMessage('Directly synced from Billetto API');
-        } else if (data.source === 'cache') {
-          setStatusMessage('Cached from Billetto (0 external API calls)');
-        } else {
-          setStatusMessage('Official Billetto tickets ready');
-        }
 
         // Cache in browser
         try {
@@ -168,7 +169,6 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
     } catch {
       setTickets(FALLBACK_BILLETTO_TICKETS);
       setSource('fallback');
-      setStatusMessage('Official Billetto tickets ready');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -176,8 +176,10 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
   }
 
   useEffect(() => {
-    fetchTickets();
-  }, []);
+    if (useApiProxy) {
+      fetchTickets();
+    }
+  }, [useApiProxy]);
 
   const getExternalCheckoutUrl = (t: BillettoTicketItem): string => {
     if (t.checkoutUrl) return t.checkoutUrl;
@@ -235,17 +237,19 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
               )}
             </div>
 
-            {/* Manual Refresh Button */}
-            <button
-              type="button"
-              onClick={() => fetchTickets(true)}
-              disabled={refreshing || loading}
-              title="Refresh tickets from Billetto"
-              className="inline-flex items-center gap-1 bg-brand-deepBlue hover:bg-white hover:text-brand-navy border border-brand-borderMuted px-2.5 py-1 text-[10px] font-mono text-slate-300 uppercase tracking-widest transition cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
-              <span>REFRESH</span>
-            </button>
+            {/* Manual Refresh Button (only when backend proxy is enabled) */}
+            {useApiProxy && (
+              <button
+                type="button"
+                onClick={() => fetchTickets(true)}
+                disabled={refreshing || loading}
+                title="Refresh tickets from Billetto"
+                className="inline-flex items-center gap-1 bg-brand-deepBlue hover:bg-white hover:text-brand-navy border border-brand-borderMuted px-2.5 py-1 text-[10px] font-mono text-slate-300 uppercase tracking-widest transition cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
+                <span>REFRESH</span>
+              </button>
+            )}
           </div>
 
           <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
@@ -452,8 +456,12 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
           </span>
           <span>·</span>
           <span>Instant PDF Barcode Delivery</span>
-          <span>·</span>
-          <span>Zero Server Overload (10-Min Edge Cache)</span>
+          {useApiProxy && (
+            <>
+              <span>·</span>
+              <span>Zero Server Overload (10-Min Edge Cache)</span>
+            </>
+          )}
         </div>
       </div>
     </section>
