@@ -77,10 +77,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-brand-royalBright text-white font-body antialiased selection:bg-brand-red selection:text-white">
       <TopNoticeBar />
-      <Header onEnlistClick={handleTicketsClick} />
+      <Header />
 
       <main>
-        <HeroSection />
+        <HeroSection onTicketsClick={handleTicketsClick} />
         <MarqueeRibbon />
         <PillarsSection />
         <LineupSection

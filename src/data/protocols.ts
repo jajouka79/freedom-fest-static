@@ -58,8 +58,8 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
         body: 'Line-level live audio feeds and keynote recordings are shared onsite with accredited independent creators.',
       },
       {
-        heading: '03. Festival Programme & Assets',
-        body: 'Official high-resolution Freedom Fest emblems and the full running order are included in the downloadable programme.',
+        heading: '03. Interviews & Press Enquiries',
+        body: 'For press passes, speaker and artist interview requests, or high-resolution press photos, contact our team directly at frpromotions@protonmail.com.',
       },
     ],
   },

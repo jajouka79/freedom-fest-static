@@ -15,7 +15,11 @@ function getCountdownParts() {
   return { days, hours, minutes, seconds };
 }
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onTicketsClick: () => void;
+}
+
+export function HeroSection({ onTicketsClick }: HeroSectionProps) {
   const [countdown, setCountdown] = useState(getCountdownParts);
   const [signupEmail, setSignupEmail] = useState('');
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
@@ -66,10 +70,17 @@ export function HeroSection() {
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-brand-royalVibrant/50 blur-[160px] rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
-        <div className="flex items-center space-x-3 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pt-2 lg:pt-4">
           <div className="inline-flex items-center bg-brand-red text-white text-xs md:text-sm font-headline font-black tracking-widest uppercase px-4 py-1.5 border-2 border-white shadow-[4px_4px_0px_#000]">
             MUSIC, COMMUNITY &amp; LIBERTY // LEICESTERSHIRE
           </div>
+          <button
+            type="button"
+            onClick={onTicketsClick}
+            className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-xs sm:text-sm font-black tracking-widest px-6 sm:px-8 py-2.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-all transform hover:-translate-y-0.5 whitespace-nowrap cursor-pointer text-center"
+          >
+            GET TICKETS
+          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
