@@ -9,5 +9,5 @@ export interface AppConfig {
 export const APP_CONFIG: AppConfig = {
   artist_popup: false,
   speaker_popup: false,
-  ticket_purchase: 'external', // 'internal' | 'external'
+  ticket_purchase: 'internal', // 'internal' | 'external'
 };
