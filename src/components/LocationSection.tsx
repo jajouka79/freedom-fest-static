@@ -20,8 +20,9 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
             LEICESTERSHIRE GROUNDS, LE12
           </h2>
           <p className="font-body text-slate-200 mt-3 text-sm md:text-base">
-            Set across private historic farmland in central England—just 90 minutes from London St
-            Pancras, with full camping and community amenities.
+            Set across private open countryside in the heart of Leicestershire—easy to reach from
+            every corner of Britain, with spacious meadow camping and proper British hospitality all
+            weekend.
           </p>
         </div>
 
@@ -66,8 +67,8 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
                 <span className="text-brand-crimsonBright">LE12 6TF</span>
               </p>
               <p className="font-mono text-xs text-slate-400 mt-4 leading-relaxed">
-                90 MINS DIRECT RAIL FROM LONDON ST PANCRAS TO LOUGHBOROUGH // REGULAR FESTIVAL
-                SHUTTLES OPERATING ALL WEEKEND.
+                EASY ACCESS VIA M1 &amp; LOUGHBOROUGH STATION // REGULAR FESTIVAL SHUTTLES
+                OPERATING ALL WEEKEND.
               </p>
               <div className="mt-8 space-y-3">
                 <button

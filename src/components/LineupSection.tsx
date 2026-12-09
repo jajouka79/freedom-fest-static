@@ -52,9 +52,16 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
       <div className="container mx-auto px-8 sm:px-12 lg:px-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
           <div>
-            <div className="flex items-center space-x-2 text-brand-crimsonBright text-xs font-headline font-black tracking-widest uppercase mb-3">
-              <span className="w-3 h-3 bg-brand-red inline-block" />
-              <span>LIVE PERFORMANCES &amp; TALKS</span>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <div className="bg-brand-red text-white text-xs font-headline font-black px-4 py-1 uppercase tracking-widest border border-white">
+                LIVE ARTISTS
+              </div>
+              <div className="w-16 h-4 bg-white border border-white overflow-hidden shadow-sm flex items-center justify-center">
+                <StGeorgeCrossSvg />
+              </div>
+              <span className="text-brand-crimsonBright text-xs font-mono font-bold tracking-widest">
+                // BANDS &amp; PERFORMANCES
+              </span>
             </div>
             <h2 className="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
               LIVE MUSIC
@@ -62,8 +69,8 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
           </div>
           <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-5 py-3 font-mono text-xs flex items-center gap-3 self-start md:self-auto">
             <span className="w-2.5 h-2.5 rounded-full bg-brand-crimsonBright animate-ping" />
-            <span className="text-slate-300">PROGRAMME STATUS: </span>
-            <span className="text-brand-crimsonBright font-black">LINEUP ANNOUNCED</span>
+            <span className="text-slate-300">STATUS: </span>
+            <span className="text-brand-crimsonBright font-black">LINEUP SO FAR</span>
           </div>
         </div>
 
@@ -83,10 +90,6 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                   APP_CONFIG.artist_popup ? 'cursor-pointer' : ''
                 } flex flex-col`}
               >
-                <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
-                  <StGeorgeCrossSvg thin />
-                </div>
-
                 <div className="relative aspect-square overflow-hidden bg-slate-950">
                   <ArtistImage card={card} />
                 </div>
@@ -147,10 +150,6 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
             } relative overflow-hidden flex flex-col`}
             aria-label="More artists to come"
           >
-            <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
-              <StGeorgeCrossSvg thin />
-            </div>
-
             <div className="relative aspect-square overflow-hidden bg-brand-deepBlue flex flex-col items-center justify-center p-8 text-center">
               <div className="w-full h-full border-2 border-dashed border-brand-borderMuted/80 flex flex-col items-center justify-center p-6">
                 <span

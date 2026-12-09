@@ -88,10 +88,6 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                   APP_CONFIG.speaker_popup ? 'cursor-pointer' : ''
                 } flex flex-col`}
               >
-                <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
-                  <StGeorgeCrossSvg thin />
-                </div>
-
                 <div className="relative aspect-square overflow-hidden bg-slate-900">
                   <SpeakerImage speaker={speaker} />
                   <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
@@ -148,10 +144,6 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
             } relative overflow-hidden flex flex-col`}
             aria-label="More speakers to come"
           >
-            <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
-              <StGeorgeCrossSvg thin />
-            </div>
-
             <div className="relative aspect-square overflow-hidden bg-brand-deepBlue flex flex-col items-center justify-center p-8 text-center">
               <div className="w-full h-full border-2 border-dashed border-brand-borderMuted/80 flex flex-col items-center justify-center p-6">
                 <span

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ACCESS_STORAGE_KEY, AccessGate } from './components/AccessGate';
 import { ArtistDetailModal } from './components/ArtistDetailModal';
-import { BillettoCheckoutModal } from './components/BillettoCheckoutModal';
 import { CoordinatesModal } from './components/CoordinatesModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -21,9 +20,6 @@ import { APP_CONFIG } from './config';
 import { ArtistDetailProfile } from './data/types';
 import { ProtocolDocument } from './data/protocols';
 
-const DEFAULT_BILLETTO_EMBED_URL =
-  'https://billetto.co.uk/embed/freedom-fest-tickets-2101567/tickets?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=billetto.co.uk';
-
 export default function App() {
   const [unlocked, setUnlocked] = useState<boolean>(() => {
     try {
@@ -31,14 +27,6 @@ export default function App() {
     } catch {
       return false;
     }
-  });
-  const [checkoutModal, setCheckoutModal] = useState<{
-    open: boolean;
-    embedUrl: string;
-    ticketName?: string;
-  }>({
-    open: false,
-    embedUrl: DEFAULT_BILLETTO_EMBED_URL,
   });
   const [rosterOpen, setRosterOpen] = useState(false);
   const [selectedArtist, setSelectedArtist] = useState<ArtistDetailProfile | null>(null);
@@ -48,8 +36,7 @@ export default function App() {
 
   const anyModalOpen =
     unlocked &&
-    (checkoutModal.open ||
-      rosterOpen ||
+    (rosterOpen ||
       selectedArtist !== null ||
       coordsOpen ||
       subscribersAdminOpen ||
@@ -84,11 +71,6 @@ export default function App() {
     const el = document.getElementById('tickets');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setCheckoutModal({
-        open: true,
-        embedUrl: DEFAULT_BILLETTO_EMBED_URL,
-      });
     }
   };
 
@@ -98,7 +80,7 @@ export default function App() {
       <Header onEnlistClick={handleTicketsClick} />
 
       <main>
-        <HeroSection onEnlistClick={handleTicketsClick} />
+        <HeroSection />
         <MarqueeRibbon />
         <PillarsSection />
         <LineupSection
@@ -112,13 +94,7 @@ export default function App() {
           }}
         />
         <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
-        <TicketsSection
-          onOpenCheckout={(embedUrl, ticketName) => {
-            if (APP_CONFIG.ticket_purchase === 'internal') {
-              setCheckoutModal({ open: true, embedUrl, ticketName });
-            }
-          }}
-        />
+        <TicketsSection />
         <NewsletterSection />
       </main>
 
@@ -126,15 +102,6 @@ export default function App() {
         onOpenProtocol={(docId) => setProtocolDocId(docId)}
         onOpenOrganiserList={() => setSubscribersAdminOpen(true)}
       />
-
-      {APP_CONFIG.ticket_purchase === 'internal' && (
-        <BillettoCheckoutModal
-          isOpen={checkoutModal.open}
-          embedUrl={checkoutModal.embedUrl}
-          ticketName={checkoutModal.ticketName}
-          onClose={() => setCheckoutModal((prev) => ({ ...prev, open: false }))}
-        />
-      )}
 
       <RosterDossierModal
         isOpen={rosterOpen}

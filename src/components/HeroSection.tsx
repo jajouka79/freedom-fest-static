@@ -1,14 +1,9 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { StGeorgeCrossSvg, UnionJackSvg } from './BritishFlags';
+import { StGeorgeCrossSvg } from './BritishFlags';
 import { EMAIL_MAX_LENGTH, EMAIL_MIN_LENGTH, EMAIL_REGEX, saveNewsletterEmail } from '../firebase';
 
-interface HeroSectionProps {
-  onEnlistClick: () => void;
-}
-
-const SHOW_EVENT_DATES = false;
-const TARGET_EVENT_TIMESTAMP = new Date('2027-07-27T12:00:00+01:00').getTime();
+const TARGET_EVENT_TIMESTAMP = new Date('2027-07-30T12:00:00+01:00').getTime();
 
 function getCountdownParts() {
   const diffMs = Math.max(0, TARGET_EVENT_TIMESTAMP - Date.now());
@@ -20,7 +15,7 @@ function getCountdownParts() {
   return { days, hours, minutes, seconds };
 }
 
-export function HeroSection({ onEnlistClick }: HeroSectionProps) {
+export function HeroSection() {
   const [countdown, setCountdown] = useState(getCountdownParts);
   const [signupEmail, setSignupEmail] = useState('');
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
@@ -75,11 +70,6 @@ export function HeroSection({ onEnlistClick }: HeroSectionProps) {
           <div className="inline-flex items-center bg-brand-red text-white text-xs md:text-sm font-headline font-black tracking-widest uppercase px-4 py-1.5 border-2 border-white shadow-[4px_4px_0px_#000]">
             MUSIC, COMMUNITY &amp; LIBERTY // LEICESTERSHIRE
           </div>
-          <div className="sovereignty-badge bg-brand-red w-9 h-9 flex items-center justify-center border-2 border-white shadow-[2px_2px_0px_#000]">
-            <span className="material-symbols-outlined text-white text-sm" aria-hidden="true">
-              workspace_premium
-            </span>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -95,42 +85,19 @@ export function HeroSection({ onEnlistClick }: HeroSectionProps) {
               <span className="text-white drop-shadow-[4px_4px_0px_#C8102E]">LIBERTY.</span>
             </h1>
 
-            <p className="font-body text-base sm:text-lg text-slate-100 max-w-2xl leading-relaxed border-l-4 border-brand-red pl-5 py-1 font-medium bg-brand-navy/60 backdrop-blur-sm p-4 border border-brand-borderMuted">
-              Freedom Fest brings people together in the heart of Leicestershire for three days of{' '}
-              <strong className="text-white underline decoration-brand-red decoration-4 font-black">
-                live music, open conversation, and shared British values
-              </strong>
-              . Independent musicians, guest speakers, comedians, and local makers gather to
-              celebrate personal liberty, creative expression, and genuine community spirit—free
-              from corporate gatekeeping.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={onEnlistClick}
-                className="inline-block bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-xl font-black tracking-widest px-10 py-5 uppercase border-4 border-white shadow-[8px_8px_0px_#000B26] hover:shadow-[2px_2px_0px_#000B26] transition-all transform hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer"
-              >
-                BOOK YOUR PASS
-              </button>
-              <a
-                className="inline-flex items-center space-x-2 font-headline font-black text-sm uppercase tracking-widest text-white px-8 py-5 border-4 border-white bg-brand-navy hover:bg-white hover:text-brand-royal transition shadow-[6px_6px_0px_#000B26]"
-                href="#pillars"
-              >
-                <span>OUR FOUR VALUES</span>
-                <span className="text-brand-crimsonBright font-bold">→</span>
-              </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-mono text-slate-200">
-              <div className="flex items-center gap-2 bg-brand-deepBlue/80 px-3 py-1.5 border border-brand-borderMuted">
-                <div className="w-16 h-8 bg-white overflow-hidden p-[1px] border-2 border-white/40 shadow-sm inline-block">
-                  <UnionJackSvg />
-                </div>
-                <span className="font-black tracking-widest text-white">MADE IN GREAT BRITAIN</span>
-              </div>
-              <span aria-hidden="true">•</span>
-              <span className="text-emerald-400 font-bold">100% INDEPENDENT</span>
+            <div className="space-y-4 font-body text-base sm:text-lg text-slate-100 max-w-2xl leading-relaxed border-l-4 border-brand-red pl-5 font-medium bg-brand-navy/60 backdrop-blur-sm p-4 border border-brand-borderMuted">
+              <p>
+                Freedom Fest is an independent festival in the heart of Leicestershire, celebrating
+                Britain&apos;s heritage as a cradle of freedom and individual liberty. Now entering
+                its fifth year, it brings together people who value truth, integrity, freedom of
+                thought and individual sovereignty.
+              </p>
+              <p>
+                Through inspiring speakers, thought-provoking talks, workshops, live music and
+                comedy, Freedom Fest provides a platform for independent voices, honest debate and
+                informed discussion about the challenges facing our nation and the wider Western
+                world.
+              </p>
             </div>
           </div>
 
@@ -143,85 +110,65 @@ export function HeroSection({ onEnlistClick }: HeroSectionProps) {
                 <StGeorgeCrossSvg />
               </div>
 
-              <div className="flex items-center justify-between pb-6 border-b-2 border-brand-borderMuted">
-                <div>
-                  <span className="text-brand-crimsonBright text-xs font-headline font-black tracking-[0.25em] block">
-                    {SHOW_EVENT_DATES
-                      ? '// COUNTING DOWN TO GATES'
-                      : '// LEICESTERSHIRE · 3-DAY GATHERING'}
-                  </span>
-                  <h3 className="font-headline text-3xl font-black tracking-wider text-white">
-                    {SHOW_EVENT_DATES ? 'FESTIVAL COUNTDOWN' : 'FESTIVAL DETAILS'}
-                  </h3>
+              <div className="pb-6 border-b-2 border-brand-borderMuted pt-2">
+                <span className="text-brand-crimsonBright text-xs font-headline font-bold tracking-[0.2em] uppercase block mb-1.5">
+                  Leicestershire · 3-Day Weekend
+                </span>
+                <h3 className="font-headline text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight [text-wrap:balance]">
+                  30 JULY – 1 AUGUST 2027
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-[1.25fr_1fr_1fr_1fr] gap-2 my-6 text-center tabular-nums">
+                <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-1.5 py-3 min-w-0">
+                  <div className="font-headline text-xl sm:text-2xl xl:text-[28px] text-white font-black tracking-tight leading-none">
+                    {String(countdown.days).padStart(3, '0')}
+                  </div>
+                  <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-bold mt-1.5">
+                    DAYS
+                  </div>
                 </div>
-                <div className="w-12 h-12 bg-brand-deepBlue border-2 border-brand-borderMuted flex items-center justify-center text-brand-crimsonBright shrink-0">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                    camping
-                  </span>
+                <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-1.5 py-3 min-w-0">
+                  <div className="font-headline text-xl sm:text-2xl xl:text-[28px] text-brand-crimsonBright font-black tracking-tight leading-none">
+                    {String(countdown.hours).padStart(2, '0')}
+                  </div>
+                  <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-bold mt-1.5">
+                    HRS
+                  </div>
+                </div>
+                <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-1.5 py-3 min-w-0">
+                  <div className="font-headline text-xl sm:text-2xl xl:text-[28px] text-white font-black tracking-tight leading-none">
+                    {String(countdown.minutes).padStart(2, '0')}
+                  </div>
+                  <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-bold mt-1.5">
+                    MINS
+                  </div>
+                </div>
+                <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-1.5 py-3 min-w-0">
+                  <div className="font-headline text-xl sm:text-2xl xl:text-[28px] text-brand-crimsonBright font-black tracking-tight leading-none">
+                    {String(countdown.seconds).padStart(2, '0')}
+                  </div>
+                  <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-bold mt-1.5">
+                    SECS
+                  </div>
                 </div>
               </div>
 
-              {SHOW_EVENT_DATES && (
-                <div className="grid grid-cols-4 gap-2 my-8 text-center tabular-nums">
-                  <div className="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
-                    <div className="font-headline text-3xl sm:text-4xl xl:text-5xl text-white font-black tracking-tight">
-                      {String(countdown.days).padStart(3, '0')}
-                    </div>
-                    <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">
-                      DAYS
-                    </div>
-                  </div>
-                  <div className="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
-                    <div className="font-headline text-3xl sm:text-4xl xl:text-5xl text-brand-crimsonBright font-black tracking-tight">
-                      {String(countdown.hours).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">
-                      HRS
-                    </div>
-                  </div>
-                  <div className="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
-                    <div className="font-headline text-3xl sm:text-4xl xl:text-5xl text-white font-black tracking-tight">
-                      {String(countdown.minutes).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">
-                      MINS
-                    </div>
-                  </div>
-                  <div className="bg-brand-deepBlue border-2 border-brand-borderMuted p-3">
-                    <div className="font-headline text-3xl sm:text-4xl xl:text-5xl text-brand-crimsonBright font-black tracking-tight">
-                      {String(countdown.seconds).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-black mt-1">
-                      SECS
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className={`space-y-3 font-mono text-xs text-slate-200 ${SHOW_EVENT_DATES ? '' : 'mt-6'}`}>
-                <div className="flex justify-between py-1.5 border-b border-brand-borderMuted gap-2">
-                  <span className="text-slate-400">FESTIVAL EDITION:</span>
-                  <span className="font-bold text-white tracking-widest text-right">
-                    SUMMER 2027 · LEICESTERSHIRE
+              <div className="space-y-3 text-sm text-slate-200">
+                <div className="flex items-baseline justify-between py-2 border-b border-brand-borderMuted gap-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-slate-400 shrink-0">
+                    Included
+                  </span>
+                  <span className="font-body font-semibold text-white text-right">
+                    Camping, licensed bar &amp; free parking
                   </span>
                 </div>
-                {SHOW_EVENT_DATES && (
-                  <div className="flex justify-between py-1.5 border-b border-brand-borderMuted gap-2">
-                    <span className="text-slate-400">FESTIVAL DATES:</span>
-                    <span className="font-bold text-white text-right">JULY 27 — AUG 2, 2027</span>
-                  </div>
-                )}
-                <div className="flex justify-between py-1.5 border-b border-brand-borderMuted gap-2">
-                  <span className="text-slate-400">VENUE GROUNDS:</span>
-                  <span className="font-bold text-brand-crimsonBright text-right">
-                    LEICESTERSHIRE [LE12]
+                <div className="flex items-baseline justify-between pt-2 gap-4 tabular-nums">
+                  <span className="font-mono text-xs uppercase tracking-wider text-slate-400 shrink-0">
+                    Early Bird
                   </span>
-                </div>
-                <div className="flex justify-between py-1.5 gap-2">
-                  <span className="text-slate-400">TICKET STATUS:</span>
-                  <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-right">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> TICKETS
-                    AVAILABLE
+                  <span className="font-headline font-black text-lg text-white text-right">
+                    <span className="text-brand-crimsonBright">£64</span> Weekend Pass
                   </span>
                 </div>
               </div>
