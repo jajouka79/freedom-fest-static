@@ -37,6 +37,7 @@ export function NewsletterSection() {
     <section
       className="py-20 bg-brand-red text-white border-y-4 border-white relative overflow-hidden"
       data-purpose="newsletter-enlistment"
+      id="newsletter"
     >
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">

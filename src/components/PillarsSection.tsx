@@ -2,7 +2,7 @@ import { Laugh, Mic, Music, Tent } from 'lucide-react';
 import { PILLARS, PillarIcon } from '../data/pillars';
 
 function renderPillarIcon(icon: PillarIcon) {
-  const iconClass = 'w-6 h-6';
+  const iconClass = 'w-5 h-5';
   switch (icon) {
     case 'talks':
       return <Mic className={iconClass} aria-hidden="true" />;
@@ -41,27 +41,27 @@ export function PillarsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {PILLARS.map((pillar) => {
             const isRed = pillar.accent === 'red';
-            const cardAccentClass = isRed
-              ? 'border-t-brand-red hover:border-brand-red'
-              : 'border-t-white hover:border-white';
+            const cardShadowClass = isRed
+              ? 'shadow-[8px_8px_0px_0px_#C8102E]'
+              : 'shadow-[8px_8px_0px_0px_#012169]';
             const badgeClass = isRed
-              ? 'bg-brand-red text-white border-2 border-white shadow-[4px_4px_0px_#000B26]'
-              : 'bg-white text-brand-navy border-2 border-brand-red shadow-[4px_4px_0px_#C8102E]';
+              ? 'bg-brand-red text-white border border-white shadow-[3px_3px_0px_0px_#012169]'
+              : 'bg-white text-brand-navy border border-brand-red shadow-[3px_3px_0px_0px_#C8102E]';
 
             return (
               <div
                 key={pillar.id}
-                className={`bg-brand-navy border-4 border-brand-borderMuted ${cardAccentClass} p-8 relative group transition-colors duration-200 shadow-xl flex flex-col`}
+                className={`bg-brand-navy border-2 border-white ${cardShadowClass} p-6 relative group transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 flex flex-col`}
               >
-                <div className={`w-12 h-12 flex items-center justify-center mb-6 ${badgeClass}`}>
+                <div className={`w-10 h-10 flex items-center justify-center mb-4 ${badgeClass}`}>
                   {renderPillarIcon(pillar.icon)}
                 </div>
 
                 <div>
-                  <h3 className="font-headline text-2xl font-black tracking-wide uppercase text-white group-hover:text-brand-crimsonBright transition-colors mb-3">
+                  <h3 className="font-headline text-xl font-bold tracking-wide uppercase text-white group-hover:text-brand-crimsonBright transition-colors mb-2">
                     {pillar.title}
                   </h3>
                   <p className="font-body text-sm text-slate-200 leading-relaxed">

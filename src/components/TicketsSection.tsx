@@ -1,4 +1,5 @@
-import { Ticket, Check, Sparkles, ExternalLink } from 'lucide-react';
+import { Ticket, Check, Sparkles, ExternalLink, Tent } from 'lucide-react';
+import glampingBellTentsImg from '../assets/images/glamping_bell_tents_1796793436990.jpg';
 
 export interface BillettoTicketItem {
   id: string;
@@ -51,8 +52,10 @@ function getTierPerks(name: string, description?: string): string[] {
     ];
   }
   return [
-    'Meadow campsite pitch included',
-    'Access to all speaker panels & live bands',
+    'Full 3-day festival entry (30 July – 1 August 2027)',
+    'All talks, workshops, live music & comedy stages',
+    'Weekend meadow camping & free on-site parking',
+    'Licensed bar, independent stalls & festival activities',
   ];
 }
 
@@ -69,11 +72,6 @@ export function TicketsSection() {
             <div className="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white">
               FESTIVAL PASSES
             </div>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mono font-bold tracking-wider uppercase border bg-emerald-950/60 border-emerald-500/60 text-emerald-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>OFFICIAL BILLETTO TICKETS</span>
-            </div>
           </div>
 
           <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
@@ -85,15 +83,7 @@ export function TicketsSection() {
           </p>
         </div>
 
-        <div
-          className={`grid gap-8 items-stretch ${
-            BILLETTO_TICKETS.length === 1
-              ? 'max-w-xl mx-auto grid-cols-1'
-              : BILLETTO_TICKETS.length === 2
-              ? 'max-w-4xl mx-auto grid-cols-1 md:grid-cols-2'
-              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-          }`}
-        >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {BILLETTO_TICKETS.map((ticket, index) => {
             const isFeatured =
               ticket.name.toLowerCase().includes('weekend') ||
@@ -107,7 +97,7 @@ export function TicketsSection() {
               return (
                 <div
                   key={ticket.id}
-                  className="bg-brand-navy border-4 border-brand-red p-8 flex flex-col justify-between relative shadow-[0_0_40px_rgba(200,16,46,0.4)] transform lg:-translate-y-3"
+                  className="bg-brand-navy border-4 border-brand-red p-8 flex flex-col justify-between relative shadow-[0_0_40px_rgba(200,16,46,0.4)]"
                 >
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-red text-white text-xs font-headline font-black tracking-widest uppercase px-4 py-1 border-2 border-white shadow-md whitespace-nowrap flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
@@ -115,18 +105,15 @@ export function TicketsSection() {
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-headline text-xs text-brand-crimsonBright font-black tracking-widest uppercase">
-                        PASS 0{index + 1} // OFFICIAL BILLETTO
-                      </span>
-                      {ticket.remaining && ticket.remaining <= 100 && (
+                    {ticket.remaining && ticket.remaining <= 100 && (
+                      <div className="flex justify-end mb-2">
                         <span className="text-[10px] font-mono bg-brand-red/30 border border-brand-red text-white px-2 py-0.5 font-bold uppercase">
                           {ticket.remaining} LEFT
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
 
-                    <h3 className="font-headline text-3xl font-black text-white mt-1 uppercase">
+                    <h3 className="font-headline text-3xl font-black text-white uppercase">
                       {ticket.name}
                     </h3>
 
@@ -145,10 +132,10 @@ export function TicketsSection() {
                       ) : null}
                     </div>
 
-                    <ul className="font-body text-xs text-slate-100 space-y-3 mb-8">
+                    <ul className="font-body text-base text-slate-100 space-y-3.5 mb-8 leading-snug">
                       {perks.map((perk) => (
-                        <li key={perk} className="flex items-start space-x-2">
-                          <Check className="w-4 h-4 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                        <li key={perk} className="flex items-start gap-2.5">
+                          <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
                           <span>{perk}</span>
                         </li>
                       ))}
@@ -186,18 +173,15 @@ export function TicketsSection() {
                 className="bg-brand-navy border-4 border-brand-borderMuted p-8 flex flex-col justify-between hover:border-white transition shadow-xl"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-headline text-xs font-black tracking-widest uppercase text-slate-300">
-                      PASS 0{index + 1} // OFFICIAL
-                    </span>
-                    {ticket.remaining && ticket.remaining <= 50 && (
+                  {ticket.remaining && ticket.remaining <= 50 && (
+                    <div className="flex justify-end mb-2">
                       <span className="text-[10px] font-mono bg-amber-500/20 border border-amber-500 text-amber-300 px-2 py-0.5 font-bold uppercase">
                         {ticket.remaining} LEFT
                       </span>
-                    )}
-                  </div>
+                    </div>
+                  )}
 
-                  <h3 className="font-headline text-3xl font-black text-white mt-1 uppercase">
+                  <h3 className="font-headline text-3xl font-black text-white uppercase">
                     {ticket.name}
                   </h3>
 
@@ -216,10 +200,10 @@ export function TicketsSection() {
                     ) : null}
                   </div>
 
-                  <ul className="font-body text-xs text-slate-200 space-y-3 mb-8">
+                  <ul className="font-body text-base text-slate-200 space-y-3.5 mb-8 leading-snug">
                     {perks.map((perk) => (
-                      <li key={perk} className="flex items-start space-x-2">
-                        <Check className="w-4 h-4 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                      <li key={perk} className="flex items-start gap-2.5">
+                        <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
                         <span>{perk}</span>
                       </li>
                     ))}
@@ -250,15 +234,122 @@ export function TicketsSection() {
               </div>
             );
           })}
-        </div>
 
-        <div className="mt-12 text-center text-xs font-mono text-slate-400 flex flex-wrap items-center justify-center gap-4 border-t border-brand-borderMuted/40 pt-6">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            Official Ticketing Partner: Billetto UK
-          </span>
-          <span>·</span>
-          <span>Instant PDF Barcode Delivery</span>
+          <div className="bg-brand-navy border-4 border-brand-borderMuted p-8 flex flex-col justify-between shadow-xl">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-headline text-xs font-black tracking-widest uppercase text-slate-300">
+                  SINGLE-DAY ENTRY
+                </span>
+                <span className="text-[10px] font-mono bg-brand-deepBlue border border-brand-borderMuted text-slate-300 px-2.5 py-0.5 font-bold uppercase tracking-wider">
+                  TO BE ANNOUNCED
+                </span>
+              </div>
+
+              <h3 className="font-headline text-3xl font-black text-white mt-1 uppercase">
+                DAY TICKETS
+              </h3>
+
+              <div className="my-6">
+                <span className="font-headline text-5xl sm:text-6xl text-slate-300 font-black uppercase">
+                  TBA
+                </span>
+                <span className="block font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">
+                  PRICING &amp; RELEASE DATE TO BE ANNOUNCED
+                </span>
+              </div>
+
+              <p className="font-body text-base text-slate-200 leading-relaxed mb-6">
+                Individual day tickets for Friday, Saturday, and Sunday will be released at a later
+                date.
+              </p>
+
+              <ul className="font-body text-base text-slate-200 space-y-3.5 mb-8 leading-snug">
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                  <span>Full day access to talks, live music &amp; comedy</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                  <span>Crafts, independent stalls &amp; licensed bar</span>
+                </li>
+              </ul>
+            </div>
+
+            <a
+              href="#newsletter"
+              className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
+            >
+              <span>NOTIFY ME WHEN RELEASED</span>
+            </a>
+          </div>
+
+          <div className="bg-brand-navy border-4 border-brand-borderMuted flex flex-col justify-between shadow-xl overflow-hidden md:col-span-2 lg:col-span-1">
+            <div>
+              <div className="relative aspect-video w-full bg-brand-deepBlue overflow-hidden border-b-2 border-brand-borderMuted/70">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-brand-royalMid to-brand-deepBlue text-slate-300">
+                  <Tent className="w-10 h-10 mb-2 text-brand-crimsonBright" />
+                  <span className="font-headline text-xs uppercase tracking-widest">
+                    Bell Tent Glamping Meadow
+                  </span>
+                </div>
+                <img
+                  src={glampingBellTentsImg}
+                  alt="Canvas bell tents pitched in a Leicestershire meadow at golden hour with festoon lights"
+                  referrerPolicy="no-referrer"
+                  className="relative z-10 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 z-20 bg-gradient-to-t from-brand-navy via-brand-navy/20 to-transparent pointer-events-none" />
+                <span className="absolute top-3 right-3 z-30 text-[10px] font-mono bg-brand-deepBlue/90 border border-white/40 text-white px-2.5 py-1 font-bold uppercase tracking-wider">
+                  TO BE ANNOUNCED
+                </span>
+              </div>
+
+              <div className="p-8 pb-0">
+                <span className="font-headline text-xs font-black tracking-widest uppercase text-slate-300">
+                  BOUTIQUE CAMPING
+                </span>
+
+                <h3 className="font-headline text-3xl font-black text-white mt-1 uppercase">
+                  GLAMPING &amp; BELL TENTS
+                </h3>
+
+                <div className="my-5">
+                  <span className="font-headline text-5xl sm:text-6xl text-slate-300 font-black uppercase">
+                    TBA
+                  </span>
+                  <span className="block font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">
+                    PACKAGES &amp; PRICING TO BE ANNOUNCED
+                  </span>
+                </div>
+
+                <p className="font-body text-base text-slate-200 leading-relaxed mb-5">
+                  Upgrade your weekend stay with pre-pitched canvas bell tents in our dedicated
+                  Leicestershire meadow.
+                </p>
+
+                <ul className="font-body text-base text-slate-200 space-y-3 mb-8 leading-snug">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                    <span>Pre-pitched spacious canvas bell tents</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                    <span>Dedicated glamping field &amp; cosy setup</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="p-8 pt-0">
+              <a
+                href="#newsletter"
+                className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
+              >
+                <span>NOTIFY ME WHEN RELEASED</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

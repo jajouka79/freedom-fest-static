@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ProtocolDocument } from '../data/protocols';
-import { FestivalLogo, UnionJackSvg } from './BritishFlags';
+import { FestivalLogo } from './BritishFlags';
 
 interface FooterProps {
   onOpenProtocol: (docId: ProtocolDocument['id']) => void;
@@ -44,15 +44,6 @@ export function Footer({ onOpenProtocol, onOpenOrganiserList }: FooterProps) {
               <a className="inline-flex items-center gap-3.5 group cursor-pointer mb-2" href="#top">
                 <FestivalLogo className="w-auto object-contain h-36 md:h-44" />
               </a>
-            </div>
-            <p className="text-slate-400 text-xs leading-relaxed font-medium">
-              An independent British festival celebrating live music, open dialogue, community
-              spirit, and the enduring values of freedom and liberty since 2018.
-            </p>
-            <div className="flex items-center gap-3 pt-2">
-              <div className="w-16 h-8 bg-white overflow-hidden p-[1px] border-2 border-white shadow-[2px_2px_0px_#000] inline-block">
-                <UnionJackSvg />
-              </div>
             </div>
           </div>
 
