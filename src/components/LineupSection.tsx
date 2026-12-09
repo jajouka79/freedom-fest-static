@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { ArtistDetailProfile, HEADLINERS, HeadlinerCard } from '../data/festivalData';
+import { APP_CONFIG } from '../config';
+import { ARTISTS, ArtistCard } from '../data/artists';
+import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface LineupSectionProps {
   onSelectArtist: (profile: ArtistDetailProfile) => void;
 }
 
-function HeadlinerImage({ card }: { card: HeadlinerCard }) {
+function ArtistImage({ card }: { card: ArtistCard }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -39,6 +41,8 @@ function HeadlinerImage({ card }: { card: HeadlinerCard }) {
 const SHOW_FULL_PROGRAMME_BANNER = false;
 
 export function LineupSection({ onSelectArtist }: LineupSectionProps) {
+  const publishedArtists = ARTISTS.filter((card) => card.publish);
+
   return (
     <section
       className="py-24 bg-gradient-to-b from-brand-royalMid via-brand-royalVibrant to-brand-royalDeep border-t-4 border-white relative"
@@ -53,7 +57,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
               <span>LIVE PERFORMANCES &amp; TALKS</span>
             </div>
             <h2 className="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
-              MUSIC &amp; FESTIVAL HIGHLIGHTS
+              LIVE MUSIC
             </h2>
           </div>
           <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-5 py-3 font-mono text-xs flex items-center gap-3 self-start md:self-auto">
@@ -64,7 +68,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {HEADLINERS.map((card, idx) => {
+          {publishedArtists.map((card, idx) => {
             const isRedBadge = idx % 2 === 0;
             const shadowClass =
               card.shadowAccent === 'royal'
@@ -74,32 +78,39 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
             return (
               <article
                 key={card.id}
-                onClick={() => onSelectArtist(card)}
-                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden group cursor-pointer flex flex-col`}
+                onClick={APP_CONFIG.artist_popup ? () => onSelectArtist(card) : undefined}
+                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden group ${
+                  APP_CONFIG.artist_popup ? 'cursor-pointer' : ''
+                } flex flex-col`}
               >
                 <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
                   <StGeorgeCrossSvg thin />
                 </div>
 
                 <div className="relative aspect-square overflow-hidden bg-slate-950">
-                  <HeadlinerImage card={card} />
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
-                    <span
-                      className={
-                        isRedBadge
-                          ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
-                          : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
-                      }
-                    >
-                      {card.roleTag}
-                    </span>
-                  </div>
+                  <ArtistImage card={card} />
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight group-hover:text-brand-crimsonBright transition-colors">
+                    <div className="mb-3 flex flex-wrap gap-2">
+                      <span
+                        className={
+                          isRedBadge
+                            ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
+                            : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
+                        }
+                      >
+                        {card.roleTag}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-headline text-3xl font-black text-white uppercase tracking-tight ${
+                        APP_CONFIG.artist_popup
+                          ? 'group-hover:text-brand-crimsonBright transition-colors'
+                          : ''
+                      }`}
+                    >
                       {card.title}
                     </h3>
                     {card.alias && (
@@ -107,7 +118,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                         {card.alias}
                       </p>
                     )}
-                    <p className="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+                    <p className="font-body text-sm text-slate-300 mt-2 leading-relaxed">
                       {card.shortDescription}
                     </p>
                   </div>
@@ -120,7 +131,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                           : 'text-white font-black uppercase'
                       }
                     >
-                      SEE MORE →
+                      {APP_CONFIG.artist_popup ? 'SEE MORE →' : card.statusLabel}
                     </span>
                   </div>
                 </div>
@@ -130,7 +141,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
 
           <article
             className={`bg-brand-navy border-4 border-white ${
-              HEADLINERS.length % 2 === 0
+              publishedArtists.length % 2 === 0
                 ? 'shadow-[10px_10px_0px_0px_#012169]'
                 : 'shadow-[10px_10px_0px_0px_#C8102E]'
             } relative overflow-hidden flex flex-col`}
@@ -155,28 +166,36 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                   LINEUP ANNOUNCEMENTS TBA
                 </span>
               </div>
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
-                <span
-                  className={
-                    HEADLINERS.length % 2 === 0
-                      ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
-                      : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
-                  }
-                >
-                  COMING SOON
-                </span>
-              </div>
             </div>
 
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
+                <div className="mb-3 flex flex-wrap gap-2">
+                  <span
+                    className={
+                      publishedArtists.length % 2 === 0
+                        ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
+                        : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
+                    }
+                  >
+                    COMING SOON
+                  </span>
+                </div>
                 <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight">
                   MORE TO COME
                 </h3>
-                <p className="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+                <p className="font-body text-sm text-slate-300 mt-2 leading-relaxed">
                   Further live bands, acoustic acts, and special festival performances will be
                   announced soon.
+                </p>
+                <p className="font-mono text-sm text-slate-300 mt-3">
+                  contact{' '}
+                  <a
+                    href="mailto:frpromotions@protonmail.com"
+                    className="text-brand-crimsonBright hover:text-white underline underline-offset-2 transition-colors"
+                  >
+                    frpromotions@protonmail.com
+                  </a>
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
@@ -202,7 +221,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
             </div>
             <button
               type="button"
-              onClick={() => onSelectArtist(HEADLINERS[0])}
+              onClick={() => publishedArtists[0] && onSelectArtist(publishedArtists[0])}
               className="bg-white text-brand-royal hover:bg-brand-red hover:text-white font-headline font-black text-sm tracking-widest px-8 py-4 uppercase transition-all shadow-[4px_4px_0px_#C8102E] whitespace-nowrap cursor-pointer"
             >
               VIEW &amp; DOWNLOAD PROGRAMME

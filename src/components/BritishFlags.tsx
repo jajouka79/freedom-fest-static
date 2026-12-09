@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LOGO_IMAGE_URL } from '../data/festivalData';
+import { LOGO_IMAGE_URL } from '../data/branding';
 
 export function UnionJackSvg({ className = 'w-full h-full object-cover' }: { className?: string }) {
   return (

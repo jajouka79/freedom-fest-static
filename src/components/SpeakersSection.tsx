@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { ArtistDetailProfile, BOOKED_SPEAKERS, BookedSpeaker } from '../data/festivalData';
+import { APP_CONFIG } from '../config';
+import { SPEAKERS, Speaker } from '../data/speakers';
+import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface SpeakersSectionProps {
   onSelectSpeaker: (profile: ArtistDetailProfile) => void;
 }
 
-function SpeakerImage({ speaker }: { speaker: BookedSpeaker }) {
+function SpeakerImage({ speaker }: { speaker: Speaker }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -35,6 +37,8 @@ function SpeakerImage({ speaker }: { speaker: BookedSpeaker }) {
 }
 
 export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
+  const publishedSpeakers = SPEAKERS.filter((speaker) => speaker.publish);
+
   return (
     <section
       className="py-24 bg-gradient-to-b from-brand-royalDeep via-brand-navy to-brand-royalDeep border-t-4 border-brand-red relative diagonal-bg"
@@ -64,23 +68,25 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
             <span className="w-2.5 h-2.5 bg-emerald-400 inline-block" />
             <span className="text-slate-300">SPEAKER LINEUP:</span>
             <span className="text-emerald-400 font-black">
-              {BOOKED_SPEAKERS.length} CONFIRMED GUESTS
+              {publishedSpeakers.length} CONFIRMED GUESTS
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {BOOKED_SPEAKERS.map((speaker, idx) => {
+          {publishedSpeakers.map((speaker, idx) => {
             const isRedShadow = idx % 2 === 0;
             return (
               <article
                 key={speaker.id}
-                onClick={() => onSelectSpeaker(speaker)}
+                onClick={APP_CONFIG.speaker_popup ? () => onSelectSpeaker(speaker) : undefined}
                 className={`bg-brand-navy border-4 border-white ${
                   isRedShadow
                     ? 'shadow-[10px_10px_0px_0px_#C8102E]'
                     : 'shadow-[10px_10px_0px_0px_#012169]'
-                } relative overflow-hidden group cursor-pointer flex flex-col`}
+                } relative overflow-hidden group ${
+                  APP_CONFIG.speaker_popup ? 'cursor-pointer' : ''
+                } flex flex-col`}
               >
                 <div className="h-2.5 w-full bg-white overflow-hidden flex items-center justify-center">
                   <StGeorgeCrossSvg thin />
@@ -104,7 +110,13 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight group-hover:text-brand-crimsonBright transition-colors leading-tight">
+                    <h3
+                      className={`font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight ${
+                        APP_CONFIG.speaker_popup
+                          ? 'group-hover:text-brand-crimsonBright transition-colors'
+                          : ''
+                      }`}
+                    >
                       {speaker.title}
                     </h3>
                     {speaker.alias && (
@@ -112,7 +124,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                         {speaker.alias}
                       </p>
                     )}
-                    <p className="font-body text-xs text-slate-300 mt-2 leading-relaxed">
+                    <p className="font-body text-sm text-slate-300 mt-2 leading-relaxed">
                       {speaker.shortDescription}
                     </p>
                   </div>
@@ -120,7 +132,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                   <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between text-xs font-mono tabular-nums">
                     <span className="text-slate-400">{speaker.scheduleLabel}</span>
                     <span className="text-emerald-400 font-black uppercase">
-                      SEE MORE →
+                      {APP_CONFIG.speaker_popup ? 'SEE MORE →' : speaker.statusLabel}
                     </span>
                   </div>
                 </div>
@@ -130,7 +142,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
 
           <article
             className={`bg-brand-navy border-4 border-white ${
-              BOOKED_SPEAKERS.length % 2 === 0
+              publishedSpeakers.length % 2 === 0
                 ? 'shadow-[10px_10px_0px_0px_#C8102E]'
                 : 'shadow-[10px_10px_0px_0px_#012169]'
             } relative overflow-hidden flex flex-col`}
@@ -159,7 +171,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
               <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
                 <span
                   className={
-                    BOOKED_SPEAKERS.length % 2 === 0
+                    publishedSpeakers.length % 2 === 0
                       ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
                       : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
                   }
@@ -174,9 +186,17 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                 <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight">
                   MORE TO COME
                 </h3>
-                <p className="font-body text-xs text-slate-300 mt-2 leading-relaxed">
-                  More guest speakers, panel voices, and open forum conversations will be announced
-                  soon.
+                <p className="font-body text-sm text-slate-300 mt-2 leading-relaxed">
+                  More guest speakers, panel conversations will be announced soon.
+                </p>
+                <p className="font-mono text-sm text-slate-300 mt-3">
+                  contact{' '}
+                  <a
+                    href="mailto:frpromotions@protonmail.com"
+                    className="text-brand-crimsonBright hover:text-white underline underline-offset-2 transition-colors"
+                  >
+                    frpromotions@protonmail.com
+                  </a>
                 </p>
               </div>
 

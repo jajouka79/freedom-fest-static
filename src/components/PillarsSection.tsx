@@ -1,4 +1,4 @@
-import { PILLARS } from '../data/festivalData';
+import { PILLARS } from '../data/pillars';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 export function PillarsSection() {

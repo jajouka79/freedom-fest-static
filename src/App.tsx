@@ -17,7 +17,9 @@ import { SpeakersSection } from './components/SpeakersSection';
 import { SubscribersAdminModal } from './components/SubscribersAdminModal';
 import { TicketsSection } from './components/TicketsSection';
 import { TopNoticeBar } from './components/TopNoticeBar';
-import { ArtistDetailProfile, ProtocolDocument } from './data/festivalData';
+import { APP_CONFIG } from './config';
+import { ArtistDetailProfile } from './data/types';
+import { ProtocolDocument } from './data/protocols';
 
 const DEFAULT_BILLETTO_EMBED_URL =
   'https://billetto.co.uk/embed/freedom-fest-tickets-2101567/tickets?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=billetto.co.uk';
@@ -99,13 +101,23 @@ export default function App() {
         <HeroSection onEnlistClick={handleTicketsClick} />
         <MarqueeRibbon />
         <PillarsSection />
-        <LineupSection onSelectArtist={setSelectedArtist} />
-        <SpeakersSection onSelectSpeaker={setSelectedArtist} />
+        <LineupSection
+          onSelectArtist={(artist) => {
+            if (APP_CONFIG.artist_popup) setSelectedArtist(artist);
+          }}
+        />
+        <SpeakersSection
+          onSelectSpeaker={(speaker) => {
+            if (APP_CONFIG.speaker_popup) setSelectedArtist(speaker);
+          }}
+        />
         <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
         <TicketsSection
-          onOpenCheckout={(embedUrl, ticketName) =>
-            setCheckoutModal({ open: true, embedUrl, ticketName })
-          }
+          onOpenCheckout={(embedUrl, ticketName) => {
+            if (APP_CONFIG.ticket_purchase === 'internal') {
+              setCheckoutModal({ open: true, embedUrl, ticketName });
+            }
+          }}
         />
         <NewsletterSection />
       </main>
@@ -115,12 +127,14 @@ export default function App() {
         onOpenOrganiserList={() => setSubscribersAdminOpen(true)}
       />
 
-      <BillettoCheckoutModal
-        isOpen={checkoutModal.open}
-        embedUrl={checkoutModal.embedUrl}
-        ticketName={checkoutModal.ticketName}
-        onClose={() => setCheckoutModal((prev) => ({ ...prev, open: false }))}
-      />
+      {APP_CONFIG.ticket_purchase === 'internal' && (
+        <BillettoCheckoutModal
+          isOpen={checkoutModal.open}
+          embedUrl={checkoutModal.embedUrl}
+          ticketName={checkoutModal.ticketName}
+          onClose={() => setCheckoutModal((prev) => ({ ...prev, open: false }))}
+        />
+      )}
 
       <RosterDossierModal
         isOpen={rosterOpen}
@@ -128,12 +142,14 @@ export default function App() {
         onClose={() => setRosterOpen(false)}
       />
 
-      <ArtistDetailModal
-        profile={selectedArtist}
-        onSelectProfile={setSelectedArtist}
-        onClose={() => setSelectedArtist(null)}
-        onBookPass={handleTicketsClick}
-      />
+      {(APP_CONFIG.artist_popup || APP_CONFIG.speaker_popup) && (
+        <ArtistDetailModal
+          profile={selectedArtist}
+          onSelectProfile={setSelectedArtist}
+          onClose={() => setSelectedArtist(null)}
+          onBookPass={handleTicketsClick}
+        />
+      )}
 
       <CoordinatesModal isOpen={coordsOpen} onClose={() => setCoordsOpen(false)} />
 

@@ -2,8 +2,8 @@ import { FormEvent, useState } from 'react';
 import { Eye, EyeOff, Lock } from 'lucide-react';
 import { FestivalLogo, StGeorgeCrossSvg } from './BritishFlags';
 
-const DEFAULT_ACCESS_HASH = 2783266545;
-export const ACCESS_STORAGE_KEY = 'ff24_access_unlocked';
+const DEFAULT_ACCESS_HASH = 321508407;
+export const ACCESS_STORAGE_KEY = 'ff24_access_unlocked_v2';
 
 function hashAccessCode(value: string): number {
   let h = 2166136261;
@@ -15,10 +15,6 @@ function hashAccessCode(value: string): number {
 }
 
 function getExpectedHash(): number {
-  const envCode = import.meta.env.VITE_ACCESS_CODE?.trim();
-  if (envCode) {
-    return hashAccessCode(envCode);
-  }
   return DEFAULT_ACCESS_HASH;
 }
 

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
-import { PROTOCOL_DOCUMENTS, ProtocolDocument } from '../data/festivalData';
+import { PROTOCOL_DOCUMENTS, ProtocolDocument } from '../data/protocols';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface ProtocolModalProps {

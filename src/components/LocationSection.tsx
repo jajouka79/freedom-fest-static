@@ -1,4 +1,4 @@
-import { LOGISTICS_CARDS } from '../data/festivalData';
+import { LOGISTICS_CARDS } from '../data/logistics';
 
 interface LocationSectionProps {
   onRegisterCoordinates: () => void;

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { ArtistDetailProfile, BOOKED_SPEAKERS, HEADLINERS } from '../data/festivalData';
+import { APP_CONFIG } from '../config';
+import { SPEAKERS } from '../data/speakers';
+import { ARTISTS } from '../data/artists';
+import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface ArtistDetailModalProps {
@@ -10,7 +13,10 @@ interface ArtistDetailModalProps {
   onBookPass: () => void;
 }
 
-const ALL_PROFILES: ArtistDetailProfile[] = [...HEADLINERS, ...BOOKED_SPEAKERS];
+const ALL_PROFILES: ArtistDetailProfile[] = [
+  ...(APP_CONFIG.artist_popup ? ARTISTS : []),
+  ...(APP_CONFIG.speaker_popup ? SPEAKERS : []),
+].filter((item) => item.publish);
 
 export function ArtistDetailModal({
   profile,

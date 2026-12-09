@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
-import { FULL_ROSTER } from '../data/festivalData';
+import { FULL_ROSTER } from '../data/fullRoster';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface RosterDossierModalProps {

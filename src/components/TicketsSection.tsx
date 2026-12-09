@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { RefreshCw, Ticket, Check, Sparkles } from 'lucide-react';
+import { RefreshCw, Ticket, Check, Sparkles, ExternalLink } from 'lucide-react';
+import { APP_CONFIG } from '../config';
 
 interface TicketsSectionProps {
   onOpenCheckout: (embedUrl: string, ticketName?: string) => void;
@@ -22,6 +23,8 @@ export interface BillettoTicketItem {
 
 const DEFAULT_BILLETTO_EMBED_URL =
   'https://billetto.co.uk/embed/freedom-fest-tickets-2101567/tickets?id=freedom-fest-checkout&color=%23C8102E&theme=dark&organization=billetto.co.uk';
+const DEFAULT_BILLETTO_CHECKOUT_URL =
+  'https://billetto.co.uk/e/freedom-fest-tickets-2101567/select';
 
 const FALLBACK_BILLETTO_TICKETS: BillettoTicketItem[] = [
   {
@@ -59,7 +62,6 @@ function getTierPerks(name: string, description?: string): string[] {
   const n = name.toLowerCase();
   if (n.includes('day')) {
     return [
-      'Full single-day grounds access',
       'Open Forum guest speaker talks',
       'Live rock arena & acoustic sets',
       'Sovereign Guild village & craft makers',
@@ -67,16 +69,13 @@ function getTierPerks(name: string, description?: string): string[] {
   }
   if (n.includes('vip') || n.includes('sovereign')) {
     return [
-      'Full 3-day grounds access (July 27 – Aug 2)',
       'Meadow campsite pitch & paddock parking',
       'Backstage speaker hospitality lounge',
       'Exclusive festival banquet & acoustic showcase',
     ];
   }
   return [
-    'Full 3-day grounds access (July 27 – Aug 2)',
     'Meadow campsite pitch included',
-    'Hot solar showers & fresh borehole water',
     'Access to all speaker panels & live bands',
   ];
 }
@@ -179,6 +178,16 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
   useEffect(() => {
     fetchTickets();
   }, []);
+
+  const getExternalCheckoutUrl = (t: BillettoTicketItem): string => {
+    if (t.checkoutUrl) return t.checkoutUrl;
+    if (t.embedUrl && t.embedUrl.includes('/embed/')) {
+      return t.embedUrl
+        .replace('/embed/', '/e/')
+        .replace(/\/tickets.*$/, '/select');
+    }
+    return DEFAULT_BILLETTO_CHECKOUT_URL;
+  };
 
   const handleCheckoutClick = (t: BillettoTicketItem) => {
     const resolvedEmbedUrl =
@@ -308,7 +317,7 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
                         </span>
                         <span className="font-mono text-xs text-slate-300">
                           {' '}
-                          / {ticket.currency || 'GBP'} INC. VAT
+                          / {ticket.currency || 'GBP'}
                         </span>
                         {ticket.fee ? (
                           <span className="block font-mono text-[10px] text-slate-400 mt-1">
@@ -327,19 +336,32 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
                       </ul>
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={isSoldOut}
-                      onClick={() => handleCheckoutClick(ticket)}
-                      className={`w-full text-center py-4 font-headline font-black text-base uppercase tracking-widest transition shadow-lg border-2 border-white flex items-center justify-center gap-2 cursor-pointer ${
-                        isSoldOut
-                          ? 'bg-slate-700 text-slate-400 border-slate-600 cursor-not-allowed'
-                          : 'bg-brand-red hover:bg-brand-crimsonBright text-white shadow-[0_0_20px_rgba(200,16,46,0.6)]'
-                      }`}
-                    >
-                      <Ticket className="w-4 h-4" />
-                      <span>{isSoldOut ? 'SOLD OUT' : 'BUY TICKET NOW'}</span>
-                    </button>
+                    {!isSoldOut && APP_CONFIG.ticket_purchase === 'external' ? (
+                      <a
+                        href={getExternalCheckoutUrl(ticket)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full text-center py-4 font-headline font-black text-base uppercase tracking-widest transition shadow-lg border-2 border-white flex items-center justify-center gap-2 cursor-pointer bg-brand-red hover:bg-brand-crimsonBright text-white shadow-[0_0_20px_rgba(200,16,46,0.6)]"
+                      >
+                        <Ticket className="w-4 h-4" />
+                        <span>BUY TICKET NOW</span>
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={isSoldOut}
+                        onClick={() => handleCheckoutClick(ticket)}
+                        className={`w-full text-center py-4 font-headline font-black text-base uppercase tracking-widest transition shadow-lg border-2 border-white flex items-center justify-center gap-2 cursor-pointer ${
+                          isSoldOut
+                            ? 'bg-slate-700 text-slate-400 border-slate-600 cursor-not-allowed'
+                            : 'bg-brand-red hover:bg-brand-crimsonBright text-white shadow-[0_0_20px_rgba(200,16,46,0.6)]'
+                        }`}
+                      >
+                        <Ticket className="w-4 h-4" />
+                        <span>{isSoldOut ? 'SOLD OUT' : 'BUY TICKET NOW'}</span>
+                      </button>
+                    )}
                   </div>
                 );
               }
@@ -371,7 +393,7 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
                       </span>
                       <span className="font-mono text-xs text-slate-400">
                         {' '}
-                        / {ticket.currency || 'GBP'} INC. VAT
+                        / {ticket.currency || 'GBP'}
                       </span>
                       {ticket.fee ? (
                         <span className="block font-mono text-[10px] text-slate-400 mt-1">
@@ -390,19 +412,32 @@ export function TicketsSection({ onOpenCheckout }: TicketsSectionProps) {
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={isSoldOut}
-                    onClick={() => handleCheckoutClick(ticket)}
-                    className={`w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer ${
-                      isSoldOut
-                        ? 'bg-slate-800 text-slate-500 border-slate-700 cursor-not-allowed'
-                        : 'bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white'
-                    }`}
-                  >
-                    <Ticket className="w-4 h-4" />
-                    <span>{isSoldOut ? 'SOLD OUT' : 'BUY TICKET NOW'}</span>
-                  </button>
+                  {!isSoldOut && APP_CONFIG.ticket_purchase === 'external' ? (
+                    <a
+                      href={getExternalCheckoutUrl(ticket)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
+                    >
+                      <Ticket className="w-4 h-4" />
+                      <span>BUY TICKET NOW</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isSoldOut}
+                      onClick={() => handleCheckoutClick(ticket)}
+                      className={`w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer ${
+                        isSoldOut
+                          ? 'bg-slate-800 text-slate-500 border-slate-700 cursor-not-allowed'
+                          : 'bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white'
+                      }`}
+                    >
+                      <Ticket className="w-4 h-4" />
+                      <span>{isSoldOut ? 'SOLD OUT' : 'BUY TICKET NOW'}</span>
+                    </button>
+                  )}
                 </div>
               );
             })}

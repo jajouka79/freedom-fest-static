@@ -86,7 +86,7 @@ export function TopNoticeBar() {
       <div className="container mx-auto flex justify-between items-center gap-4 min-w-0">
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <span className="inline-block w-2.5 h-2.5 bg-brand-crimsonBright animate-ping shrink-0" />
-          <span className="font-black text-brand-crimsonBright tracking-wider whitespace-nowrap shrink-0">
+          <span className="hidden sm:inline font-black text-brand-crimsonBright tracking-wider whitespace-nowrap shrink-0">
             // FESTIVAL UPDATE:
           </span>
 
@@ -118,7 +118,7 @@ export function TopNoticeBar() {
           </div>
 
           {count > 1 && (
-            <div className="flex items-center gap-1 shrink-0 ml-1">
+            <div className="hidden sm:flex items-center gap-1 shrink-0 ml-1">
               <button
                 type="button"
                 onClick={handlePrev}
@@ -140,12 +140,6 @@ export function TopNoticeBar() {
               </button>
             </div>
           )}
-        </div>
-
-        <div className="hidden md:flex items-center space-x-6 text-xs text-slate-300 font-bold shrink-0">
-          <span className="text-brand-crimsonBright font-mono font-black whitespace-nowrap">
-            [GB] CELEBRATING BRITISH LIBERTY
-          </span>
         </div>
       </div>
     </div>
