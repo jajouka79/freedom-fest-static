@@ -1,5 +1,6 @@
 export * from './types';
 export * from './branding';
+export * from './eventContent';
 export * from './pillars';
 export * from './artists';
 export * from './speakers';

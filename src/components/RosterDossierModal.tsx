@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
+import { EVENT_CONTENT } from '../data/eventContent';
 import { FULL_ROSTER } from '../data/fullRoster';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
@@ -36,15 +37,15 @@ export function RosterDossierModal({ isOpen, initialFilter, onClose }: RosterDos
 
   const handleDownloadDossier = () => {
     const lines = [
-      'FREEDOM FEST 2027 — OFFICIAL FESTIVAL PROGRAMME',
-      'LA FIELD GROUNDS, LE12 6TF — LEICESTERSHIRE',
+      `${EVENT_CONTENT.brand.name} ${EVENT_CONTENT.brand.year} — OFFICIAL FESTIVAL PROGRAMME`,
+      `${EVENT_CONTENT.venue.name}, ${EVENT_CONTENT.venue.postcode} — LEICESTERSHIRE`,
       '=========================================================',
       '',
       ...FULL_ROSTER.map(
         (entry) =>
           `[${entry.scheduleLabel}] ${entry.name}\nCategory: ${entry.discipline} | Status: ${entry.status}\n${entry.summary}\n`
       ),
-      'Plus over 35 bands, speakers, and community workshops across July 27 – August 2, 2027.',
+      `Plus live bands, speakers, and community workshops across ${EVENT_CONTENT.dates.displayRange}.`,
     ];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -76,7 +77,7 @@ export function RosterDossierModal({ isOpen, initialFilter, onClose }: RosterDos
           <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
             <div>
               <span className="text-brand-crimsonBright text-xs font-mono font-black tracking-widest uppercase block">
-                // JULY 27 – AUG 2, 2027 · FESTIVAL RUNNING ORDER
+                // {EVENT_CONTENT.dates.displayRange} · FESTIVAL RUNNING ORDER
               </span>
               <h3
                 id="roster-modal-title"

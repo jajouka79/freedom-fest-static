@@ -1,9 +1,13 @@
+import { EVENT_CONTENT } from './eventContent';
+
 export interface FestivalUpdate {
   id: string;
   text: string;
   shortText?: string;
   href?: string;
 }
+
+const CONTACT_EMAIL_UPPER = EVENT_CONTENT.brand.contactEmail.toUpperCase();
 
 /**
  * Add, edit, or reorder festival notice bar updates here.
@@ -23,8 +27,8 @@ export const FESTIVAL_UPDATES: FestivalUpdate[] = [
   },
   {
     id: 'stall-inquiries',
-    text: 'WANT A STALL? EMAIL FRPROMOTIONS@PROTONMAIL.COM',
-    shortText: 'STALLS: FRPROMOTIONS@PROTONMAIL.COM',
-    href: 'mailto:FRPROMOTIONS@PROTONMAIL.COM',
+    text: `WANT A STALL? EMAIL ${CONTACT_EMAIL_UPPER}`,
+    shortText: `STALLS: ${CONTACT_EMAIL_UPPER}`,
+    href: `mailto:${EVENT_CONTENT.brand.contactEmail}`,
   },
 ];

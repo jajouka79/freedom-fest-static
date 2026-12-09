@@ -1,9 +1,10 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { StGeorgeCrossSvg } from './BritishFlags';
+import { EVENT_CONTENT } from '../data/eventContent';
 import { EMAIL_MAX_LENGTH, EMAIL_MIN_LENGTH, EMAIL_REGEX, saveNewsletterEmail } from '../firebase';
 
-const TARGET_EVENT_TIMESTAMP = new Date('2027-07-30T12:00:00+01:00').getTime();
+const TARGET_EVENT_TIMESTAMP = new Date(EVENT_CONTENT.dates.targetIso).getTime();
 
 function getCountdownParts() {
   const diffMs = Math.max(0, TARGET_EVENT_TIMESTAMP - Date.now());
@@ -72,7 +73,7 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
       <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pt-2 lg:pt-4">
           <div className="inline-flex items-center bg-brand-red text-white text-xs md:text-sm font-headline font-black tracking-widest uppercase px-4 py-1.5 border-2 border-white shadow-[4px_4px_0px_#000]">
-            MUSIC, COMMUNITY &amp; LIBERTY // LEICESTERSHIRE
+            {EVENT_CONTENT.brand.kicker}
           </div>
           <button
             type="button"
@@ -86,29 +87,21 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col space-y-6">
             <h1 className="font-headline tracking-tighter text-5xl sm:text-7xl xl:text-8xl 2xl:text-9xl font-black uppercase leading-[0.88] text-white">
-              CELEBRATING
+              {EVENT_CONTENT.hero.line1}
               <br />
               <span className="text-brand-crimsonBright drop-shadow-[4px_4px_0px_#ffffff] inline-block">
-                FREEDOM.
+                {EVENT_CONTENT.hero.line2}
               </span>
               <br />
-              MUSIC &amp;{' '}
-              <span className="text-white drop-shadow-[4px_4px_0px_#C8102E]">LIBERTY.</span>
+              {EVENT_CONTENT.hero.line3.split(' ').slice(0, -1).join(' ')}{' '}
+              <span className="text-white drop-shadow-[4px_4px_0px_#C8102E]">
+                {EVENT_CONTENT.hero.line3.split(' ').slice(-1)[0]}
+              </span>
             </h1>
 
             <div className="space-y-4 font-body text-base sm:text-lg text-slate-100 max-w-2xl leading-relaxed border-l-4 border-brand-red pl-5 font-medium bg-brand-navy/60 backdrop-blur-sm p-4 border border-brand-borderMuted">
-              <p>
-                Freedom Fest is an independent festival in the heart of Leicestershire, celebrating
-                Britain&apos;s heritage as a cradle of freedom and individual liberty. Now entering
-                its fifth year, it brings together people who value truth, integrity, freedom of
-                thought and individual sovereignty.
-              </p>
-              <p>
-                Through inspiring speakers, thought-provoking talks, workshops, live music and
-                comedy, Freedom Fest provides a platform for independent voices, honest debate and
-                informed discussion about the challenges facing our nation and the wider Western
-                world.
-              </p>
+              <p>{EVENT_CONTENT.hero.paragraph1}</p>
+              <p>{EVENT_CONTENT.hero.paragraph2}</p>
             </div>
           </div>
 
@@ -123,10 +116,10 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
 
               <div className="pb-6 border-b-2 border-brand-borderMuted pt-2">
                 <span className="text-brand-crimsonBright text-xs font-headline font-bold tracking-[0.2em] uppercase block mb-1.5">
-                  Leicestershire · 3-Day Weekend
+                  {EVENT_CONTENT.dates.weekendLabel}
                 </span>
                 <h3 className="font-headline text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight [text-wrap:balance]">
-                  30 JULY – 1 AUGUST 2027
+                  {EVENT_CONTENT.dates.displayRange}
                 </h3>
               </div>
 
@@ -171,7 +164,7 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
                     Included
                   </span>
                   <span className="font-body font-semibold text-white text-right">
-                    Camping, licensed bar &amp; free parking
+                    {EVENT_CONTENT.dates.includedSummary}
                   </span>
                 </div>
                 <div className="flex items-baseline justify-between pt-2 gap-4 tabular-nums">
@@ -179,7 +172,10 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
                     Early Bird
                   </span>
                   <span className="font-headline font-black text-lg text-white text-right">
-                    <span className="text-brand-crimsonBright">£64</span> Weekend Pass
+                    <span className="text-brand-crimsonBright">
+                      {EVENT_CONTENT.tickets.earlyBird.priceFormatted}
+                    </span>{' '}
+                    Weekend Pass
                   </span>
                 </div>
               </div>

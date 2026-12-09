@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { APP_CONFIG } from '../config';
 import { ARTISTS, ArtistCard } from '../data/artists';
+import { EVENT_CONTENT } from '../data/eventContent';
 import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
@@ -190,10 +191,10 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                 <p className="font-mono text-sm text-slate-300 mt-3">
                   contact{' '}
                   <a
-                    href="mailto:frpromotions@protonmail.com"
+                    href={`mailto:${EVENT_CONTENT.brand.contactEmail}`}
                     className="text-brand-crimsonBright hover:text-white underline underline-offset-2 transition-colors"
                   >
-                    frpromotions@protonmail.com
+                    {EVENT_CONTENT.brand.contactEmail}
                   </a>
                 </p>
               </div>

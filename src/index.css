@@ -108,3 +108,70 @@
     animation: none;
   }
 }
+
+.font-flyer-condensed {
+  font-family: "Barlow Condensed", "Bebas Neue", sans-serif;
+}
+
+.font-flyer-serif {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-flyer-sans {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-flyer-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    zoom: 1 !important;
+    transform: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .flyer-page-slot {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .flyer-page-slot:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .a5-print-page {
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+}
+

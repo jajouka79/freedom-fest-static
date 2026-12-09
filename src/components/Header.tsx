@@ -1,3 +1,4 @@
+import { EVENT_CONTENT } from '../data/eventContent';
 import { FestivalLogo } from './BritishFlags';
 
 export function Header() {
@@ -28,7 +29,7 @@ export function Header() {
         <div className="hidden lg:flex items-center justify-end lg:order-3">
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
-            href="mailto:frpromotions@protonmail.com"
+            href={`mailto:${EVENT_CONTENT.brand.contactEmail}`}
           >
             CONTACT
           </a>
@@ -46,7 +47,7 @@ export function Header() {
           </span>
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
-            href="mailto:frpromotions@protonmail.com"
+            href={`mailto:${EVENT_CONTENT.brand.contactEmail}`}
           >
             CONTACT
           </a>

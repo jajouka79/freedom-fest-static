@@ -1,10 +1,10 @@
 import andrewBridgenImg from '../assets/images/speaker_andrew_bridgen.jpg';
-import johnOlooneyImg from '../assets/images/speaker_john_olooney.png';
-import catherineBlaicklockImg from '../assets/images/speaker_catherine_blaicklock.png';
-import grahamMooreImg from '../assets/images/speaker_graham_moore.png';
+import johnOlooneyImg from '../assets/images/speaker_john_olooney.jpg';
+import catherineBlaicklockImg from '../assets/images/speaker_catherine_blaicklock.jpg';
+import grahamMooreImg from '../assets/images/speaker_graham_moore.jpg';
 import kamyarFayazImg from '../assets/images/speaker_kamyar_fayaz.jpg';
-import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.png';
-import willColeshillImg from '../assets/images/speaker_will_coleshill.png';
+import richardDonaldsonImg from '../assets/images/speaker_richard_donaldson.jpg';
+import willColeshillImg from '../assets/images/speaker_will_coleshill.jpg';
 import type { ArtistDetailProfile } from './types';
 
 export interface Speaker extends ArtistDetailProfile {

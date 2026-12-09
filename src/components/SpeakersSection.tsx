@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { APP_CONFIG } from '../config';
+import { EVENT_CONTENT } from '../data/eventContent';
 import { SPEAKERS, Speaker } from '../data/speakers';
 import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
@@ -184,10 +185,10 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                 <p className="font-mono text-sm text-slate-300 mt-3">
                   contact{' '}
                   <a
-                    href="mailto:frpromotions@protonmail.com"
+                    href={`mailto:${EVENT_CONTENT.brand.contactEmail}`}
                     className="text-brand-crimsonBright hover:text-white underline underline-offset-2 transition-colors"
                   >
-                    frpromotions@protonmail.com
+                    {EVENT_CONTENT.brand.contactEmail}
                   </a>
                 </p>
               </div>

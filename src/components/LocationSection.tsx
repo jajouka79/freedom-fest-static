@@ -1,3 +1,4 @@
+import { EVENT_CONTENT } from '../data/eventContent';
 import { LOGISTICS_CARDS } from '../data/logistics';
 
 interface LocationSectionProps {
@@ -17,12 +18,10 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
             VENUE &amp; HOSPITALITY
           </div>
           <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white">
-            LEICESTERSHIRE GROUNDS, LE12
+            {EVENT_CONTENT.venue.sectionTitle}
           </h2>
           <p className="font-body text-slate-200 mt-3 text-sm md:text-base">
-            Set across private open countryside in the heart of Leicestershire—easy to reach from
-            every corner of Britain, with spacious meadow camping and proper British hospitality all
-            weekend.
+            {EVENT_CONTENT.venue.sectionIntro}
           </p>
         </div>
 
@@ -44,7 +43,7 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
                 <h4 className="font-headline text-xl font-bold uppercase text-white mb-2">
                   {card.title}
                 </h4>
-                <p className="font-body text-xs text-slate-300 leading-relaxed">
+                <p className="font-body text-sm text-slate-300 leading-relaxed">
                   {card.description}
                 </p>
               </div>
@@ -59,16 +58,15 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
                 </span>
               </div>
               <h3 className="font-headline text-4xl font-black text-white uppercase tracking-tight">
-                LA FIELD GROUNDS
+                {EVENT_CONTENT.venue.name}
               </h3>
               <div className="w-16 h-1 bg-brand-red mx-auto my-3" />
               <p className="font-headline font-bold text-lg text-slate-200 uppercase tracking-widest">
-                WYMESWOLD LANE, LEICESTERSHIRE <br />
-                <span className="text-brand-crimsonBright">LE12 6TF</span>
+                {EVENT_CONTENT.venue.addressLine} <br />
+                <span className="text-brand-crimsonBright">{EVENT_CONTENT.venue.postcode}</span>
               </p>
               <p className="font-mono text-xs text-slate-400 mt-4 leading-relaxed">
-                EASY ACCESS VIA M1 &amp; LOUGHBOROUGH STATION // REGULAR FESTIVAL SHUTTLES
-                OPERATING ALL WEEKEND.
+                {EVENT_CONTENT.venue.accessNote}
               </p>
               <div className="mt-8 space-y-3">
                 <button
@@ -79,7 +77,7 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
                   REGISTER FOR ARRIVAL DETAILS
                 </button>
                 <span className="block font-label text-[10px] font-black uppercase tracking-[0.25em] text-slate-300">
-                  48-HOUR PRE-EVENT LOCATION DISPATCH
+                  {EVENT_CONTENT.venue.dispatchNote}
                 </span>
               </div>
             </div>

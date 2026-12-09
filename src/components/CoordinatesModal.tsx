@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2, MapPin, X } from 'lucide-react';
+import { EVENT_CONTENT } from '../data/eventContent';
 import { EMAIL_MAX_LENGTH, EMAIL_MIN_LENGTH, EMAIL_REGEX, saveNewsletterEmail } from '../firebase';
 import { StGeorgeCrossSvg } from './BritishFlags';
 
@@ -69,7 +70,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
           <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
             <div>
               <span className="text-brand-crimsonBright text-xs font-mono font-black tracking-widest uppercase block">
-                // LEICESTERSHIRE GROUNDS · LE12 6TF
+                // LEICESTERSHIRE GROUNDS · {EVENT_CONTENT.venue.postcode}
               </span>
               <h3
                 id="coords-modal-title"
@@ -97,7 +98,7 @@ export function CoordinatesModal({ isOpen, onClose }: CoordinatesModalProps) {
                 </div>
                 <p className="font-body text-xs text-slate-200 mt-2 leading-relaxed">
                   Exact gate directions, what3words pin, and shuttle schedule for{' '}
-                  <strong className="text-white">LA Field Grounds (Wymeswold Lane)</strong> will be
+                  <strong className="text-white">{EVENT_CONTENT.venue.shortLine}</strong> will be
                   sent to <strong className="text-white">{email}</strong> 48 hours before gates
                   open.
                 </p>

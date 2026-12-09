@@ -1,5 +1,7 @@
+import { EVENT_CONTENT } from '../data/eventContent';
+
 const SHOW_EVENT_DATES = false;
-const DATE_ITEM = 'JULY 27 – AUG 2, 2027';
+const DATE_ITEM = EVENT_CONTENT.dates.displayRange;
 
 const ALL_TICKER_ITEMS = [
   'LIVE MUSIC & OPEN CONVERSATION',

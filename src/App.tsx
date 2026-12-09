@@ -19,8 +19,20 @@ import { TopNoticeBar } from './components/TopNoticeBar';
 import { APP_CONFIG } from './config';
 import { ArtistDetailProfile } from './data/types';
 import { ProtocolDocument } from './data/protocols';
+import { FlyerStudio } from './flyer/FlyerStudio';
 
 export default function App() {
+  const [activeView, setActiveView] = useState<'flyer' | 'site'>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'flyer' || window.location.pathname === '/flyer') {
+        return 'flyer';
+      }
+      return 'site';
+    } catch {
+      return 'site';
+    }
+  });
   const [unlocked, setUnlocked] = useState<boolean>(() => {
     try {
       return window.sessionStorage.getItem(ACCESS_STORAGE_KEY) === '1';
@@ -63,8 +75,17 @@ export default function App() {
     };
   }, [anyModalOpen]);
 
+  if (activeView === 'flyer') {
+    return <FlyerStudio onOpenFestivalSite={() => setActiveView('site')} />;
+  }
+
   if (!unlocked) {
-    return <AccessGate onUnlock={() => setUnlocked(true)} />;
+    return (
+      <AccessGate
+        onUnlock={() => setUnlocked(true)}
+        onOpenFlyerStudio={() => setActiveView('flyer')}
+      />
+    );
   }
 
   const handleTicketsClick = () => {
@@ -102,6 +123,16 @@ export default function App() {
         onOpenProtocol={(docId) => setProtocolDocId(docId)}
         onOpenOrganiserList={() => setSubscribersAdminOpen(true)}
       />
+
+      <div className="no-print fixed bottom-4 right-4 z-40">
+        <button
+          type="button"
+          onClick={() => setActiveView('flyer')}
+          className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-xs uppercase tracking-wider px-4 py-2.5 border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
+        >
+          A5 Flyer Studio
+        </button>
+      </div>
 
       <RosterDossierModal
         isOpen={rosterOpen}

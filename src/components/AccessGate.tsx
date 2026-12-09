@@ -20,9 +20,10 @@ function getExpectedHash(): number {
 
 interface AccessGateProps {
   onUnlock: () => void;
+  onOpenFlyerStudio?: () => void;
 }
 
-export function AccessGate({ onUnlock }: AccessGateProps) {
+export function AccessGate({ onUnlock, onOpenFlyerStudio }: AccessGateProps) {
   const [code, setCode] = useState('');
   const [showCode, setShowCode] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -123,6 +124,16 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
             >
               UNLOCK SITE
             </button>
+
+            {onOpenFlyerStudio && (
+              <button
+                type="button"
+                onClick={onOpenFlyerStudio}
+                className="w-full text-center text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-white underline pt-1 cursor-pointer"
+              >
+                Open A5 Flyer Studio
+              </button>
+            )}
           </form>
         </div>
       </div>

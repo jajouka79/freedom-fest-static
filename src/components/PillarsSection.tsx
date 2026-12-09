@@ -1,4 +1,5 @@
 import { Laugh, Mic, Music, Tent } from 'lucide-react';
+import { EVENT_CONTENT } from '../data/eventContent';
 import { PILLARS, PillarIcon } from '../data/pillars';
 
 function renderPillarIcon(icon: PillarIcon) {
@@ -25,19 +26,17 @@ export function PillarsSection() {
       <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b-2 border-brand-borderMuted">
           <div className="max-w-3xl">
-            <h2 className="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
-              A FESTIVAL FOR{' '}
+            <h2 className="font-headline text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white leading-[1.08]">
+              {EVENT_CONTENT.manifesto.prefix}{' '}
               <span className="bg-brand-red px-3 py-0.5 text-white italic underline decoration-4 decoration-white">
-                MUSIC
+                {EVENT_CONTENT.manifesto.highlight}
               </span>{' '}
-              AND <span className="text-outline-white">LIBERTY.</span>
+              {EVENT_CONTENT.manifesto.suffix}{' '}
+              <span className="text-outline-white">{EVENT_CONTENT.manifesto.outline}</span>
             </h2>
           </div>
           <p className="font-body text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed font-medium">
-            Join us for the weekend of 30th July 2027 and enjoy live entertainment, crafts, stalls,
-            activities, a fully licensed bar and camping. Connect with like-minded people, discover
-            new perspectives, forge lasting friendships and be part of a growing community that
-            celebrates and champions freedom and individual liberty.
+            {EVENT_CONTENT.manifesto.shortIntro} {EVENT_CONTENT.manifesto.extendedIntro}
           </p>
         </div>
 

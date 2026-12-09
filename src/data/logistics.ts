@@ -20,7 +20,7 @@ export const LOGISTICS_CARDS: LogisticsCardItem[] = [
     icon: 'camping',
     title: 'MEADOW CAMPING INCLUDED',
     description:
-      'Every weekend pass includes tent pitch space in the orchard meadows, solar-heated showers, and fresh borehole water.',
+      'Every weekend pass includes tent pitch space in the open meadow, with free on-site parking, clean toilets, and bottled water available over the weekend.',
     accent: 'white',
   },
   {
@@ -36,7 +36,7 @@ export const LOGISTICS_CARDS: LogisticsCardItem[] = [
     icon: 'currency_pound',
     title: 'FLEXIBLE LOCAL TRADE',
     description:
-      'Artisan food stalls, craft drinks, and independent bookshop tents welcoming cards, physical cash, silver, and Bitcoin.',
+      'Food stalls, craft drinks, and independent bookshop tents welcoming cards, physical cash, silver, and Bitcoin.',
     accent: 'white',
   },
 ];

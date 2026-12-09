@@ -1,9 +1,11 @@
-import mutineersImg from '../assets/images/artist_the_mutineers.png';
-import darkEdgeImg from '../assets/images/artist_dark_edge.png';
-import slicPicklesImg from '../assets/images/artist_slic_pickles.png';
-import outOfKarmaImg from '../assets/images/artist_out_of_karma.png';
-import benWhiteImg from '../assets/images/artist_ben_white.png';
-import djIamIamImg from '../assets/images/artist_dj_iam_iam_wendy_j.png';
+import silebySoundImg from '../assets/images/artist_sileby_sound_open_mic.jpg';
+import mutineersImg from '../assets/images/artist_the_mutineers.jpg';
+import darkEdgeImg from '../assets/images/artist_dark_edge.jpg';
+import slicPicklesImg from '../assets/images/artist_slic_pickles.jpg';
+import outOfKarmaImg from '../assets/images/artist_out_of_karma.jpg';
+import benWhiteImg from '../assets/images/artist_ben_white.jpg';
+import djIamIamImg from '../assets/images/artist_dj_iam_iam_wendy_j.jpg';
+import jakeHenryImg from '../assets/images/artist_jake_henry.jpg';
 import type { ArtistDetailProfile } from './types';
 
 export interface ArtistCard extends ArtistDetailProfile {
@@ -21,7 +23,7 @@ export const ARTISTS: ArtistCard[] = [
     title: 'SILEBY SOUND OPEN MIC',
     alias: 'MAKING MUSIC MATTER',
     imageAlt: 'Sileby Sound Open Mic — Making Music Matter poster',
-    imageUrl: '/assets/aistudio/Sileby_Sound_Open_Mic_Poster_868b21bf.png',
+    imageUrl: silebySoundImg,
     imagePositionClass: 'object-center',
     imageFitClass: 'object-contain bg-white p-4',
     shortDescription:
@@ -243,7 +245,7 @@ export const ARTISTS: ArtistCard[] = [
     title: 'JAKE HENRY',
     alias: 'SOUL, JAZZ & BLUES',
     imageAlt: 'Jake Henry performing live on piano and vocals',
-    imageUrl: '/assets/aistudio/Soulful_Jazz_Keyboard_Performance_84cd82e4.png',
+    imageUrl: jakeHenryImg,
     imagePositionClass: 'object-top',
     shortDescription:
       'Birmingham pianist and singer-songwriter Jake Henry blends soul, jazz and blues, drawing inspiration from Stevie Wonder, Ray Charles and Bill Withers, performing timeless classics alongside original material.',

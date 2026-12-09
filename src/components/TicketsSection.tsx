@@ -1,5 +1,6 @@
 import { Ticket, Check, Sparkles, ExternalLink, Tent } from 'lucide-react';
 import glampingBellTentsImg from '../assets/images/glamping_bell_tents_1796793436990.jpg';
+import { EVENT_CONTENT } from '../data/eventContent';
 
 export interface BillettoTicketItem {
   id: string;
@@ -15,19 +16,17 @@ export interface BillettoTicketItem {
   checkoutUrl: string;
 }
 
-const DEFAULT_BILLETTO_CHECKOUT_URL =
-  'https://billetto.co.uk/e/freedom-fest-tickets-2101567/select';
+const DEFAULT_BILLETTO_CHECKOUT_URL = EVENT_CONTENT.tickets.checkoutUrl;
 
 const BILLETTO_TICKETS: BillettoTicketItem[] = [
   {
-    id: 'billetto-early-bird',
-    name: 'EARLY BIRD WEEKEND TICKET',
-    price: 64,
-    currency: 'GBP',
+    id: EVENT_CONTENT.tickets.earlyBird.id,
+    name: EVENT_CONTENT.tickets.earlyBird.name,
+    price: EVENT_CONTENT.tickets.earlyBird.priceNumber,
+    currency: EVENT_CONTENT.tickets.earlyBird.currency,
     available: true,
-    description:
-      'Full weekend festival grounds pass with meadow camping at the special early-bird rate.',
-    badgeText: 'LIVE ON BILLETTO // EARLY BIRD',
+    description: EVENT_CONTENT.tickets.earlyBird.description,
+    badgeText: EVENT_CONTENT.tickets.earlyBird.badgeText,
     checkoutUrl: DEFAULT_BILLETTO_CHECKOUT_URL,
   },
 ];
@@ -38,11 +37,7 @@ function getTierPerks(name: string, description?: string): string[] {
   }
   const n = name.toLowerCase();
   if (n.includes('day')) {
-    return [
-      'Open Forum guest speaker talks',
-      'Live rock arena & acoustic sets',
-      'Sovereign Guild village & craft makers',
-    ];
+    return [...EVENT_CONTENT.tickets.dayTickets.perks];
   }
   if (n.includes('vip') || n.includes('sovereign')) {
     return [
@@ -51,12 +46,7 @@ function getTierPerks(name: string, description?: string): string[] {
       'Exclusive festival banquet & acoustic showcase',
     ];
   }
-  return [
-    'Full 3-day festival entry (30 July – 1 August 2027)',
-    'All talks, workshops, live music & comedy stages',
-    'Weekend meadow camping & free on-site parking',
-    'Licensed bar, independent stalls & festival activities',
-  ];
+  return [...EVENT_CONTENT.tickets.earlyBird.perks];
 }
 
 export function TicketsSection() {
@@ -239,40 +229,37 @@ export function TicketsSection() {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-headline text-xs font-black tracking-widest uppercase text-slate-300">
-                  SINGLE-DAY ENTRY
+                  {EVENT_CONTENT.tickets.dayTickets.kicker}
                 </span>
                 <span className="text-[10px] font-mono bg-brand-deepBlue border border-brand-borderMuted text-slate-300 px-2.5 py-0.5 font-bold uppercase tracking-wider">
-                  TO BE ANNOUNCED
+                  {EVENT_CONTENT.tickets.dayTickets.statusBadge}
                 </span>
               </div>
 
               <h3 className="font-headline text-3xl font-black text-white mt-1 uppercase">
-                DAY TICKETS
+                {EVENT_CONTENT.tickets.dayTickets.title}
               </h3>
 
               <div className="my-6">
                 <span className="font-headline text-5xl sm:text-6xl text-slate-300 font-black uppercase">
-                  TBA
+                  {EVENT_CONTENT.tickets.dayTickets.priceLabel}
                 </span>
                 <span className="block font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">
-                  PRICING &amp; RELEASE DATE TO BE ANNOUNCED
+                  {EVENT_CONTENT.tickets.dayTickets.subLabel}
                 </span>
               </div>
 
               <p className="font-body text-base text-slate-200 leading-relaxed mb-6">
-                Individual day tickets for Friday, Saturday, and Sunday will be released at a later
-                date.
+                {EVENT_CONTENT.tickets.dayTickets.description}
               </p>
 
               <ul className="font-body text-base text-slate-200 space-y-3.5 mb-8 leading-snug">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
-                  <span>Full day access to talks, live music &amp; comedy</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
-                  <span>Crafts, independent stalls &amp; licensed bar</span>
-                </li>
+                {EVENT_CONTENT.tickets.dayTickets.perks.map((perk) => (
+                  <li key={perk} className="flex items-start gap-2.5">
+                    <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -297,46 +284,43 @@ export function TicketsSection() {
                   src={glampingBellTentsImg}
                   alt="Canvas bell tents pitched in a Leicestershire meadow at golden hour with festoon lights"
                   referrerPolicy="no-referrer"
-                  className="relative z-10 w-full h-full object-cover"
+                  className="relative z-10 w-full h-full object-cover filter grayscale contrast-125"
                 />
                 <div className="absolute inset-0 z-20 bg-gradient-to-t from-brand-navy via-brand-navy/20 to-transparent pointer-events-none" />
                 <span className="absolute top-3 right-3 z-30 text-[10px] font-mono bg-brand-deepBlue/90 border border-white/40 text-white px-2.5 py-1 font-bold uppercase tracking-wider">
-                  TO BE ANNOUNCED
+                  {EVENT_CONTENT.tickets.glamping.statusBadge}
                 </span>
               </div>
 
               <div className="p-8 pb-0">
                 <span className="font-headline text-xs font-black tracking-widest uppercase text-slate-300">
-                  BOUTIQUE CAMPING
+                  {EVENT_CONTENT.tickets.glamping.kicker}
                 </span>
 
                 <h3 className="font-headline text-3xl font-black text-white mt-1 uppercase">
-                  GLAMPING &amp; BELL TENTS
+                  {EVENT_CONTENT.tickets.glamping.title}
                 </h3>
 
                 <div className="my-5">
                   <span className="font-headline text-5xl sm:text-6xl text-slate-300 font-black uppercase">
-                    TBA
+                    {EVENT_CONTENT.tickets.glamping.priceLabel}
                   </span>
                   <span className="block font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">
-                    PACKAGES &amp; PRICING TO BE ANNOUNCED
+                    {EVENT_CONTENT.tickets.glamping.subLabel}
                   </span>
                 </div>
 
                 <p className="font-body text-base text-slate-200 leading-relaxed mb-5">
-                  Upgrade your weekend stay with pre-pitched canvas bell tents in our dedicated
-                  Leicestershire meadow.
+                  {EVENT_CONTENT.tickets.glamping.description}
                 </p>
 
                 <ul className="font-body text-base text-slate-200 space-y-3 mb-8 leading-snug">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
-                    <span>Pre-pitched spacious canvas bell tents</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
-                    <span>Dedicated glamping field &amp; cosy setup</span>
-                  </li>
+                  {EVENT_CONTENT.tickets.glamping.perks.map((perk) => (
+                    <li key={perk} className="flex items-start gap-2.5">
+                      <Check className="w-5 h-5 text-brand-crimsonBright font-bold shrink-0 mt-0.5" />
+                      <span>{perk}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>

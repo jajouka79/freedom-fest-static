@@ -1,3 +1,4 @@
+import { EVENT_CONTENT } from '../data/eventContent';
 import { ProtocolDocument } from '../data/protocols';
 
 interface FooterProps {
@@ -13,7 +14,7 @@ export function Footer({ onOpenProtocol, onOpenOrganiserList }: FooterProps) {
     >
       <div className="container mx-auto px-8 sm:px-12 lg:px-16">
         <div className="flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-400 font-mono bg-brand-navy p-4 border border-brand-borderMuted">
-          <div>© 2027 FREEDOM FEST LEICESTERSHIRE.</div>
+          <div>{EVENT_CONTENT.brand.copyright}</div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0 font-bold uppercase">
             <button
               type="button"

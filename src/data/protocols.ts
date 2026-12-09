@@ -1,3 +1,5 @@
+import { EVENT_CONTENT } from './eventContent';
+
 export interface ProtocolDocument {
   id: 'charter' | 'privacy' | 'media' | 'signal';
   kicker: string;
@@ -13,7 +15,7 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
     sections: [
       {
         heading: '01. Private Farmland & Welcoming Spirit',
-        body: 'Freedom Fest 2027 is hosted privately on scenic agricultural grounds in Leicestershire from July 27 to August 2, 2027. All guests share a commitment to peaceful assembly, mutual respect, and caring for the countryside.',
+        body: `Freedom Fest ${EVENT_CONTENT.brand.year} is hosted privately on scenic agricultural grounds in Leicestershire (${EVENT_CONTENT.dates.displayRange}). All guests share a commitment to peaceful assembly, mutual respect, and caring for the countryside.`,
       },
       {
         heading: '02. Free Expression & Open Dialogue',
@@ -59,7 +61,7 @@ export const PROTOCOL_DOCUMENTS: Record<ProtocolDocument['id'], ProtocolDocument
       },
       {
         heading: '03. Interviews & Press Enquiries',
-        body: 'For press passes, speaker and artist interview requests, or high-resolution press photos, contact our team directly at frpromotions@protonmail.com.',
+        body: `For press passes, speaker and artist interview requests, or high-resolution press photos, contact our team directly at ${EVENT_CONTENT.brand.contactEmail}.`,
       },
     ],
   },

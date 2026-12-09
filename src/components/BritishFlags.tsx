@@ -22,9 +22,9 @@ export function StGeorgeCrossSvg({
 }) {
   if (thin) {
     return (
-      <svg className={className} viewBox="0 0 60 6" aria-hidden="true">
+      <svg className={className} viewBox="0 0 60 6" preserveAspectRatio="none" aria-hidden="true">
         <rect fill="#ffffff" height="6" width="60" />
-        <rect fill="#C8102E" height="6" width="6" x="27" />
+        <rect fill="#C8102E" height="6" width="3" x="28.5" />
         <rect fill="#C8102E" height="2" width="60" y="2" />
       </svg>
     );
@@ -38,7 +38,13 @@ export function StGeorgeCrossSvg({
   );
 }
 
-export function FestivalLogo({ className = 'w-auto object-contain h-24 md:h-36' }: { className?: string }) {
+export function FestivalLogo({
+  className = 'w-auto object-contain h-24 md:h-36',
+  style,
+}: {
+  className?: string;
+  style?: import('react').CSSProperties;
+}) {
   const [imgFailed, setImgFailed] = useState(false);
 
   if (imgFailed) {
@@ -64,6 +70,7 @@ export function FestivalLogo({ className = 'w-auto object-contain h-24 md:h-36' 
       src={LOGO_IMAGE_URL}
       alt="Freedom Fest - Music, Community & British Liberty"
       className={className}
+      style={style}
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
     />
