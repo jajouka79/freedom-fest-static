@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowUp,
   Check,
+  Copy,
   Download,
   ImagePlus,
   Loader2,
@@ -127,9 +128,11 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     type: 'success' | 'error';
     message: string;
   } | null>(null);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const exportStageRef = useRef<HTMLDivElement | null>(null);
   const overridesRef = useRef<Partial<FlyerConfig>>(overrides);
   const saveTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const hasPendingSaveRef = useRef(false);
   const hasUserEditsRef = useRef(false);
 
@@ -144,33 +147,30 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   );
 
   const pdfSpec = useMemo(() => getFlyerPdfSpec(config), [config]);
+  const overridesJson = useMemo(() => `${JSON.stringify(overrides, null, 2)}\n`, [overrides]);
+  const overrideCount = useMemo(() => Object.keys(overrides).length, [overrides]);
 
-  const persistOverridesToWorkspace = async (
-    next: Partial<FlyerConfig>,
-    keepalive = false
-  ): Promise<void> => {
+  const persistOverridesToWorkspace = async (next: Partial<FlyerConfig>): Promise<void> => {
+    saveLocalStorageOverrides(next);
     if (typeof __HAS_FLYER_FILE_SYNC__ !== 'undefined' && __HAS_FLYER_FILE_SYNC__) {
       try {
-        const res = await fetch('/api/flyer/overrides', {
+        await fetch('/api/flyer/overrides', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(next),
-          keepalive,
         });
-        if (res.ok) {
-          clearLocalStorageOverrides();
-          return;
-        }
       } catch {
-        // Fallback to localStorage if dev backend is unavailable
+        // localStorage already holds the latest edits
       }
     }
-    saveLocalStorageOverrides(next);
   };
 
   useEffect(() => {
     let cancelled = false;
     const loadFromWorkspace = async () => {
+      const local = loadLocalStorageOverrides();
+      let fileOverrides: Partial<FlyerConfig> | null = null;
+
       if (typeof __HAS_FLYER_FILE_SYNC__ !== 'undefined' && __HAS_FLYER_FILE_SYNC__) {
         try {
           const res = await fetch('/api/flyer/overrides', { cache: 'no-store' });
@@ -179,14 +179,8 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
               overrides?: Partial<FlyerConfig> | null;
               source?: string;
             };
-            if (!cancelled && !hasUserEditsRef.current && payload.source === 'file' && payload.overrides) {
-              overridesRef.current = payload.overrides;
-              setOverrides(payload.overrides);
-              clearLocalStorageOverrides();
-              return;
-            }
-            if (payload.source === 'file') {
-              return;
+            if (payload.source === 'file' && payload.overrides) {
+              fileOverrides = payload.overrides;
             }
           }
         } catch {
@@ -195,12 +189,10 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
       }
 
       if (!cancelled && !hasUserEditsRef.current) {
-        const local = loadLocalStorageOverrides();
-        if (Object.keys(local).length > 0) {
-          const merged = { ...getBundledOverrides(), ...local };
-          overridesRef.current = merged;
-          setOverrides(merged);
-        }
+        const base = fileOverrides ?? getBundledOverrides();
+        const merged = Object.keys(local).length > 0 ? { ...base, ...local } : base;
+        overridesRef.current = merged;
+        setOverrides(merged);
       }
     };
 
@@ -218,13 +210,16 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
         saveTimerRef.current = null;
       }
       hasPendingSaveRef.current = false;
-      void persistOverridesToWorkspace(overridesRef.current, true);
+      saveLocalStorageOverrides(overridesRef.current);
     };
 
     window.addEventListener('pagehide', flushPendingSave);
     return () => {
       window.removeEventListener('pagehide', flushPendingSave);
       flushPendingSave();
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
     };
   }, []);
 
@@ -298,6 +293,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     overridesRef.current = next;
     hasUserEditsRef.current = true;
     setOverrides(next);
+    saveLocalStorageOverrides(next);
 
     if (saveTimerRef.current !== null) {
       window.clearTimeout(saveTimerRef.current);
@@ -313,7 +309,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
         saveTimerRef.current = null;
         hasPendingSaveRef.current = false;
         void persistOverridesToWorkspace(overridesRef.current);
-      }, 200);
+      }, 250);
     }
   };
 
@@ -390,7 +386,62 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   };
 
   const handleReset = () => {
+    clearLocalStorageOverrides();
     commitOverrides(() => ({}), true);
+  };
+
+  const handleCopyOverridesJson = async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(overridesJson);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = overridesJson;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(helper);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+
+    if (copied) {
+      setCopyState('copied');
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyState('idle');
+      }, 2500);
+    } else {
+      setCopyState('manual');
+    }
+  };
+
+  const handleDownloadOverridesJson = () => {
+    const blob = new Blob([overridesJson], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'flyerOverrides.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const showFront = previewSide === 'both' || previewSide === 'front';
@@ -1289,6 +1340,70 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                   </button>
                 </div>
               </>
+            )}
+          </div>
+
+          <div className="no-print p-3 border-t border-[#1a3b8b] bg-[#000B26] shrink-0 space-y-2">
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <span className="font-headline font-bold uppercase tracking-wider text-slate-300">
+                Save Changes for GitHub
+              </span>
+              <span className="font-mono text-slate-400 tabular-nums">
+                {overrideCount} {overrideCount === 1 ? 'edit' : 'edits'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => void handleCopyOverridesJson()}
+                className="inline-flex items-center justify-center gap-1.5 bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] hover:border-white text-white font-headline text-[11px] font-bold uppercase tracking-wider px-3 py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {copyState === 'copied' ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>Copied JSON</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 shrink-0" />
+                    <span>Copy JSON</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadOverridesJson}
+                className="inline-flex items-center justify-center gap-1.5 bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] hover:border-white text-white font-headline text-[11px] font-bold uppercase tracking-wider px-3 py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span>Download JSON</span>
+              </button>
+            </div>
+
+            {copyState === 'manual' && (
+              <div className="space-y-1.5 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Copy into flyerOverrides.json or chat:</span>
+                  <button
+                    type="button"
+                    onClick={() => setCopyState('idle')}
+                    aria-label="Close JSON box"
+                    className="p-0.5 text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <textarea
+                  readOnly
+                  rows={4}
+                  value={overridesJson}
+                  onFocus={(e) => e.currentTarget.select()}
+                  aria-label="Flyer overrides JSON"
+                  className="w-full bg-[#011A53] border border-[#1a3b8b] p-2 text-[11px] font-mono text-slate-100 focus:outline-none"
+                />
+              </div>
             )}
           </div>
         </aside>
