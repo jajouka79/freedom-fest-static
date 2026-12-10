@@ -1,58 +1,4 @@
 {
-  "speakerCards": [
-    {
-      "id": "andrew-bridgen",
-      "title": "Andrew Bridgen",
-      "subtitle": "ex-mp, medical informed consent",
-      "imageUrl": "/src/assets/images/speaker_andrew_bridgen.jpg",
-      "imagePositionClass": "object-top"
-    },
-    {
-      "id": "john-olooney",
-      "title": "John O'Looney",
-      "subtitle": "undertaker, covid vax whistle-blower",
-      "imageUrl": "/src/assets/images/speaker_john_olooney.jpg",
-      "imagePositionClass": "object-top"
-    },
-    {
-      "id": "catherine-blaicklock",
-      "title": "Catherine Blaicklock",
-      "subtitle": "brext party founder, hidden halal",
-      "imageUrl": "/src/assets/images/speaker_catherine_blaicklock.jpg",
-      "imagePositionClass": "object-top"
-    },
-    {
-      "id": "graham-moore",
-      "title": "Graham Moore",
-      "subtitle": "A.K.A Daddy Dragon, english constitution",
-      "imageUrl": "/src/assets/images/speaker_graham_moore.jpg",
-      "imagePositionClass": "object-top"
-    },
-    {
-      "id": "kamyar-fayaz",
-      "title": "Kamyar Fayaz",
-      "subtitle": "kampersian, religious extremism",
-      "imageUrl": "/src/assets/images/speaker_kamyar_fayaz.jpg",
-      "imagePositionClass": "object-top"
-    },
-    {
-      "id": "richard-donaldson",
-      "title": "Richard Donaldson",
-      "subtitle": "frontline alliance, community organisation",
-      "imageUrl": "/src/assets/images/speaker_richard_donaldson.jpg",
-      "imagePositionClass": "object-top"
-    },
-    {
-      "id": "will-coleshill",
-      "title": "Will Coleshill",
-      "subtitle": "journalism, free speech, civil liberties",
-      "imageUrl": "/src/assets/images/speaker_will_coleshill.jpg",
-      "imagePositionClass": "object-top"
-    }
-  ],
-  "includeBleed": true,
-  "showSafeGuides": true,
-  "backIntro": "Freedom Fest is an independent family friendly festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and liberty. Now entering its 5th year, it brings together people who value truth, integrity, freedom of speech and individual sovereignty.",
   "pillars": [
     {
       "title": "TALKS & DISCUSSION",
@@ -75,6 +21,7 @@
       "accent": "red"
     }
   ],
+  "backIntro": "Freedom Fest is an independent family friendly festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and liberty. Now entering its 5th year, it brings together people who value truth, integrity, freedom of speech and individual sovereignty.",
   "artistCards": [
     {
       "id": "sileby-sound-open-mic",
@@ -138,5 +85,59 @@
       "title": "Please send to",
       "subtitle": "Andrew Lawrence, Katie Hopkins, Leo Kearse, Nicholas De Santo"
     }
-  ]
+  ],
+  "speakerCards": [
+    {
+      "id": "andrew-bridgen",
+      "title": "Andrew Bridgen",
+      "subtitle": "ex-mp, medical informed consent",
+      "imageUrl": "/src/assets/images/speaker_andrew_bridgen.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "john-olooney",
+      "title": "John O'Looney",
+      "subtitle": "undertaker, covid vax whistle-blower",
+      "imageUrl": "/src/assets/images/speaker_john_olooney.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "catherine-blaicklock",
+      "title": "Catherine Blaicklock",
+      "subtitle": "brext party founder, hidden halal",
+      "imageUrl": "/src/assets/images/speaker_catherine_blaicklock.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "graham-moore",
+      "title": "Graham Moore",
+      "subtitle": "A.K.A Daddy Dragon, english constitution",
+      "imageUrl": "/src/assets/images/speaker_graham_moore.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "kamyar-fayaz",
+      "title": "Kamyar Fayaz",
+      "subtitle": "kampersian, religious extremism",
+      "imageUrl": "/src/assets/images/speaker_kamyar_fayaz.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "richard-donaldson",
+      "title": "Richard Donaldson",
+      "subtitle": "frontline alliance, community organisation",
+      "imageUrl": "/src/assets/images/speaker_richard_donaldson.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "will-coleshill",
+      "title": "Will Coleshill",
+      "subtitle": "journalism, free speech, civil liberties",
+      "imageUrl": "/src/assets/images/speaker_will_coleshill.jpg",
+      "imagePositionClass": "object-top"
+    }
+  ],
+  "includeBleed": true,
+  "showSafeGuides": true,
+  "logoScale": 125
 }
