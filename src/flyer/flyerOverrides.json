@@ -1,1 +1,53 @@
-{}
+{
+  "speakerCards": [
+    {
+      "id": "andrew-bridgen",
+      "title": "Andrew Bridgen",
+      "subtitle": "ex-mp, medical informed consent",
+      "imageUrl": "/src/assets/images/speaker_andrew_bridgen.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "john-olooney",
+      "title": "John O'Looney",
+      "subtitle": "undertaker, covid vax whistle-blower",
+      "imageUrl": "/src/assets/images/speaker_john_olooney.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "catherine-blaicklock",
+      "title": "Catherine Blaicklock",
+      "subtitle": "",
+      "imageUrl": "/src/assets/images/speaker_catherine_blaicklock.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "graham-moore",
+      "title": "Graham Moore",
+      "subtitle": "A.K.A Daddy Dragon",
+      "imageUrl": "/src/assets/images/speaker_graham_moore.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "kamyar-fayaz",
+      "title": "Kamyar Fayaz",
+      "subtitle": "",
+      "imageUrl": "/src/assets/images/speaker_kamyar_fayaz.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "richard-donaldson",
+      "title": "Richard Donaldson",
+      "subtitle": "",
+      "imageUrl": "/src/assets/images/speaker_richard_donaldson.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "will-coleshill",
+      "title": "Will Coleshill",
+      "subtitle": "",
+      "imageUrl": "/src/assets/images/speaker_will_coleshill.jpg",
+      "imagePositionClass": "object-top"
+    }
+  ]
+}
