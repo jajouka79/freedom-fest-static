@@ -51,5 +51,92 @@
     }
   ],
   "includeBleed": true,
-  "showSafeGuides": true
+  "showSafeGuides": true,
+  "backIntro": "Freedom Fest is an independent family friendly festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and liberty. Now entering its 5th year, it brings together people who value truth, integrity, freedom of speech and individual sovereignty.",
+  "pillars": [
+    {
+      "title": "TALKS & DISCUSSION",
+      "description": "Inspiring speakers, fresh perspectives and meaningful conversations.",
+      "accent": "red"
+    },
+    {
+      "title": "LIVE MUSIC",
+      "description": "Independent artists, varied music, live bands.",
+      "accent": "white"
+    },
+    {
+      "title": "COMEDY",
+      "description": "British wit, fearless satire, uncensored observations and plenty of laughter.",
+      "accent": "white"
+    },
+    {
+      "title": "FESTIVAL LIFE",
+      "description": "Licensed bar, workshops, crafts, independent stalls & activities.",
+      "accent": "red"
+    }
+  ],
+  "artistCards": [
+    {
+      "id": "sileby-sound-open-mic",
+      "title": "SILEBY SOUND OPEN MIC",
+      "subtitle": "MAKING MUSIC MATTER",
+      "imageUrl": "/src/assets/images/artist_sileby_sound_open_mic.jpg",
+      "imageFitClass": "object-contain bg-white p-4",
+      "imagePositionClass": "object-center"
+    },
+    {
+      "id": "the-mutineers",
+      "title": "THE MUTINEERS",
+      "subtitle": "REBEL ROCK PSYCHONAUTS",
+      "imageUrl": "/src/assets/images/artist_the_mutineers.jpg"
+    },
+    {
+      "id": "dark-edge",
+      "title": "DARK EDGE",
+      "subtitle": "THE LOST BATTALION",
+      "imageUrl": "/src/assets/images/artist_dark_edge.jpg"
+    },
+    {
+      "id": "slic-pickles",
+      "title": "SLIC PICKLES",
+      "subtitle": "Rock 'n' Soul Band",
+      "imageUrl": "/assets/aistudio/Slic_Pickles_Band_Portrait_in_Fiery_Grunge_3acf1e83.png",
+      "imageFitClass": "object-cover",
+      "imagePositionClass": "object-[50%_22%]"
+    },
+    {
+      "id": "ben-white",
+      "title": "BEN WHITE",
+      "subtitle": "THE KING OF SWING",
+      "imageUrl": "/src/assets/images/artist_ben_white.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "dj-iam-iam-wendy-j",
+      "title": "DJ IAM IAM FEAT. WENDY J",
+      "subtitle": "TRIBAL BEATS & LIVE FLUTE",
+      "imageUrl": "/src/assets/images/artist_dj_iam_iam_wendy_j.jpg",
+      "imagePositionClass": "object-center"
+    },
+    {
+      "id": "jake-henry",
+      "title": "JAKE HENRY",
+      "subtitle": "SOUL, JAZZ, BLUES & beyond",
+      "imageUrl": "/src/assets/images/artist_jake_henry.jpg",
+      "imagePositionClass": "object-top"
+    },
+    {
+      "id": "charlotte-akenhead",
+      "title": "CHARLOTTE AKENHEAD",
+      "subtitle": "CLASSICAL SOPRANO · AS SEEN ON ITV",
+      "imageUrl": "/assets/aistudio/Charlotte_original_sharpened_082d8380.png",
+      "imageFitClass": "object-cover",
+      "imagePositionClass": "object-center"
+    },
+    {
+      "id": "send-to-note",
+      "title": "Please send to",
+      "subtitle": "Andrew Lawrence, Katie Hopkins, Leo Kearse, Nicholas De Santo"
+    }
+  ]
 }
