@@ -45,7 +45,7 @@ export function NewsletterSection() {
         </svg>
       </div>
 
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div>
             <div className="inline-block bg-brand-deepBlue px-3 py-1 text-white font-headline font-black text-xs uppercase tracking-widest mb-3 border border-white">

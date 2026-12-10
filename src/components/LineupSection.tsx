@@ -50,7 +50,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
       data-purpose="lineup-showcase"
       id="lineup"
     >
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-4">

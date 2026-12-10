@@ -28,3 +28,27 @@ export function updateFlyerOverride<K extends keyof FlyerConfig>(
   }
   return next;
 }
+
+export interface FlyerRosterLayout {
+  columns: 3 | 4;
+  density: 'normal' | 'balanced' | 'compact';
+  totalRows: number;
+}
+
+export function getFlyerRosterLayout(
+  artistCount: number,
+  speakerCount: number
+): FlyerRosterLayout {
+  const rowsAt3 = Math.ceil(artistCount / 3) + Math.ceil(speakerCount / 3);
+  if (rowsAt3 <= 5) {
+    return { columns: 3, density: 'normal', totalRows: rowsAt3 };
+  }
+  if (rowsAt3 === 6) {
+    return { columns: 3, density: 'balanced', totalRows: rowsAt3 };
+  }
+  if (rowsAt3 === 7) {
+    return { columns: 3, density: 'compact', totalRows: rowsAt3 };
+  }
+  const rowsAt4 = Math.ceil(artistCount / 4) + Math.ceil(speakerCount / 4);
+  return { columns: 4, density: 'compact', totalRows: rowsAt4 };
+}

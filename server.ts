@@ -301,6 +301,44 @@ async function startServer() {
     });
   });
 
+  // 4. Cached same-origin proxy strictly for the hardcoded festival logo image (used by A5 PDF export)
+  const FESTIVAL_LOGO_URL =
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvqVu71m5UT8EBVtP-JBlKDgRGxcPznlObPUx76evjAc2p7qe9MfKRwJsqGExO7K3didJEt7DToyBWomj_49-bbcNjo5eNNOiTFB29e_V8FUyr_cmGQyi9Yh1B85vwylpPd-bi0CT7_qf77MU_CpCJj1JCsDyB6w4KNqz8OsMUfBid4x4q0pWvwOCQ9a_enblRtY0i7zulF8Cj5PprO2OquiDXtdDxtTAFbm2iPGX0jIeees2vu4V7';
+  let cachedLogoAsset: { buffer: Buffer; contentType: string; fetchedAt: number } | null = null;
+  const LOGO_CACHE_TTL_MS = 60 * 60 * 1000;
+
+  app.get('/api/assets/logo', async (_req: Request, res: Response) => {
+    try {
+      const now = Date.now();
+      if (cachedLogoAsset && now - cachedLogoAsset.fetchedAt < LOGO_CACHE_TTL_MS) {
+        res.setHeader('Content-Type', cachedLogoAsset.contentType);
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.send(cachedLogoAsset.buffer);
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const upstream = await fetch(FESTIVAL_LOGO_URL, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
+      if (!upstream.ok) {
+        return res.status(502).json({ error: 'Unable to fetch logo asset' });
+      }
+
+      const arrayBuffer = await upstream.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      const contentType = upstream.headers.get('content-type') || 'image/png';
+      cachedLogoAsset = { buffer, contentType, fetchedAt: now };
+
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.send(buffer);
+    } catch (err) {
+      console.warn('[Logo Asset Proxy] Failed to load logo:', err);
+      return res.status(502).json({ error: 'Logo asset unavailable' });
+    }
+  });
+
   // Health check endpoint for Google Cloud Run
   app.get('/healthz', (_req: Request, res: Response) => {
     res.status(200).send('OK');

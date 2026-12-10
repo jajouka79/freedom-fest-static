@@ -12,7 +12,7 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
       data-purpose="location-grounds"
       id="location"
     >
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white mb-3">
             VENUE &amp; HOSPITALITY

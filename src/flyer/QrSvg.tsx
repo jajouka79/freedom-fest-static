@@ -18,7 +18,7 @@ export function QrSvg({
 
   useEffect(() => {
     let active = true;
-    const target = value.trim() || 'https://example.com';
+    const target = value.trim() || 'https://freedomfestleicester.co.uk';
 
     QRCode.toString(target, {
       type: 'svg',
@@ -48,6 +48,8 @@ export function QrSvg({
   if (!svgMarkup) {
     return (
       <div
+        data-qr-code="true"
+        data-qr-ready="false"
         className={`flex items-center justify-center bg-white text-[9px] font-flyer-mono text-slate-500 ${className}`}
       >
         QR
@@ -57,6 +59,8 @@ export function QrSvg({
 
   return (
     <div
+      data-qr-code="true"
+      data-qr-ready="true"
       className={`[&>svg]:w-full [&>svg]:h-full [&>svg]:block ${className}`}
       aria-label={`QR code for ${value}`}
       // Generated locally by qrcode package from user input URL

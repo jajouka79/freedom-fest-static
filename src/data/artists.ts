@@ -1,7 +1,6 @@
 import silebySoundImg from '../assets/images/artist_sileby_sound_open_mic.jpg';
 import mutineersImg from '../assets/images/artist_the_mutineers.jpg';
 import darkEdgeImg from '../assets/images/artist_dark_edge.jpg';
-import slicPicklesImg from '../assets/images/artist_slic_pickles.jpg';
 import outOfKarmaImg from '../assets/images/artist_out_of_karma.jpg';
 import benWhiteImg from '../assets/images/artist_ben_white.jpg';
 import djIamIamImg from '../assets/images/artist_dj_iam_iam_wendy_j.jpg';
@@ -146,11 +145,14 @@ export const ARTISTS: ArtistCard[] = [
   },
   {
     id: 'slic-pickles',
-    publish: false,
+    publish: true,
     kind: 'Artist',
     title: 'SLIC PICKLES',
-    imageAlt: 'Slic Pickles live on stage at Freedom Fest',
-    imageUrl: slicPicklesImg,
+    alias: 'Rock \'n\' Soul',
+    imageAlt: 'Slic Pickles band portrait with logo',
+    imageUrl: '/assets/aistudio/Slic_Pickles_Band_Portrait_in_Fiery_Grunge_3acf1e83.png',
+    imagePositionClass: 'object-[50%_22%]',
+    imageFitClass: 'object-cover',
     shortDescription:
       'Electrifying live groove, powerhouse lead vocals, and dynamic British rhythm and blues.',
     extendedBio: [
@@ -264,6 +266,39 @@ export const ARTISTS: ArtistCard[] = [
     roleTag: 'PIANIST & VOCALIST',
     tagOrder: 'red-first',
     shadowAccent: 'royal',
+    timeLabel: 'SCHEDULE: TBA',
+    scheduleLabel: 'SCHEDULE: TBA',
+    statusLabel: 'CONFIRMED',
+    statusHighlight: true,
+    category: 'Music',
+  },
+  {
+    id: 'charlotte-akenhead',
+    publish: true,
+    kind: 'Artist',
+    title: 'CHARLOTTE AKENHEAD',
+    alias: 'CLASSICAL SOPRANO · AS SEEN ON ITV',
+    imageAlt: 'Charlotte Akenhead performing opera live by candlelight',
+    imageUrl: '/assets/aistudio/Charlotte_original_sharpened_082d8380.png',
+    imagePositionClass: 'object-center',
+    imageFitClass: 'object-cover',
+    shortDescription:
+      'British classical soprano and opera singer recently featured on ITV, bringing soaring operatic vocals and timeless classical performance to Freedom Fest.',
+    extendedBio: [
+      'Recently featured on ITV, British classical soprano Charlotte Akenhead brings soaring operatic vocals, dramatic presence, and timeless classical artistry to the Freedom Fest 2027 stage.',
+      'From intimate candlelit cathedral recitals to open-air festival performances, her powerhouse soprano voice delivers an unforgettable live classical showcase.',
+    ],
+    origin: 'United Kingdom',
+    sessionTitle: 'Live Opera & Classical Soprano Showcase',
+    topics: ['Opera', 'Classical Soprano', 'Live Vocals'],
+    highlights: [
+      'Recently featured on ITV',
+      'Soaring operatic arias and timeless classical repertoire performed live',
+      'Powerhouse soprano performance on the Freedom Fest stage',
+    ],
+    roleTag: 'OPERA SINGER',
+    tagOrder: 'white-first',
+    shadowAccent: 'red',
     timeLabel: 'SCHEDULE: TBA',
     scheduleLabel: 'SCHEDULE: TBA',
     statusLabel: 'CONFIRMED',

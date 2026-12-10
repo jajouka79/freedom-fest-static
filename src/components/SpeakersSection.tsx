@@ -21,7 +21,6 @@ function SpeakerImage({ speaker }: { speaker: Speaker }) {
         <span className="font-headline text-lg font-black uppercase tracking-widest text-white">
           {speaker.title}
         </span>
-        <span className="font-mono text-xs text-slate-300 mt-1">{speaker.roleTag}</span>
       </div>
     );
   }
@@ -46,7 +45,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
       data-purpose="booked-speakers"
       id="speakers"
     >
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6 pb-8 border-b-2 border-brand-borderMuted">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -92,17 +91,6 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                 <div className="relative aspect-square overflow-hidden bg-slate-900">
                   <SpeakerImage speaker={speaker} />
                   <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-4 flex flex-wrap gap-2">
-                    <span
-                      className={
-                        isRedShadow
-                          ? 'bg-brand-red text-white text-[11px] font-headline font-black uppercase px-2.5 py-1'
-                          : 'bg-white text-brand-navy text-[11px] font-headline font-black uppercase px-2.5 py-1'
-                      }
-                    >
-                      {speaker.roleTag}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">

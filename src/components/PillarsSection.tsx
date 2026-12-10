@@ -23,7 +23,7 @@ export function PillarsSection() {
       data-purpose="four-pillars-manifesto"
       id="pillars"
     >
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b-2 border-brand-borderMuted">
           <div className="max-w-3xl">
             <h2 className="font-headline text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white leading-[1.08]">

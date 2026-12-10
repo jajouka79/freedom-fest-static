@@ -2,6 +2,7 @@ import { Laugh, Mic, Music, Tent } from 'lucide-react';
 import glampingBellTentsImg from '../assets/images/glamping_bell_tents_1796793436990.jpg';
 import { FestivalLogo, StGeorgeCrossSvg } from '../components/BritishFlags';
 import { EVENT_CONTENT } from '../data/eventContent';
+import { getFlyerRosterLayout } from './configMerge';
 import { PUBLISHED_ARTISTS, PUBLISHED_SPEAKERS } from './presets';
 import { QrSvg } from './QrSvg';
 import { FlyerConfig } from './types';
@@ -22,7 +23,7 @@ function PillarIconSvg({ index }: { index: number }) {
 export function FlyerSheet({ config, side }: FlyerSheetProps) {
   const isWhite = config.theme === 'print-white';
   const sheetDimClass = config.includeBleed ? 'w-[154mm] h-[216mm]' : 'w-[148mm] h-[210mm]';
-  const logoHeightMm = Math.round((41 * config.logoScale) / 100);
+  const logoHeightMm = Math.round((30 * config.logoScale) / 100);
 
   const renderMarksAndGuides = () => (
     <>
@@ -56,27 +57,13 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
 
   const renderFront = () => (
     <div className="relative h-full w-full flex flex-col justify-between">
-      {/* Top Notice Bar matching TopNoticeBar.tsx */}
-      <div
-        className={`px-[6mm] py-[1.9mm] border-b-2 border-[#C8102E] flex items-center justify-between gap-2 shrink-0 ${
-          isWhite ? 'bg-[#011A53] text-white' : 'bg-[#000B26]/95 text-white'
-        }`}
-      >
-        <span className="font-headline text-[7.2pt] font-black uppercase tracking-[0.12em] text-white truncate">
-          {config.topBannerLeft}
-        </span>
-        <span className="font-mono text-[6.8pt] font-bold uppercase tracking-[0.1em] text-[#ff2a4b] whitespace-nowrap shrink-0">
-          {config.topBannerRight}
-        </span>
-      </div>
-
       {/* Main Front Content */}
-      <div className="flex-1 flex flex-col justify-between px-[6mm] py-[3.5mm] gap-[2.4mm]">
+      <div className="flex-1 flex flex-col justify-between px-[5.5mm] py-[3mm] gap-[1.5mm]">
         {/* Hero Centerpiece: BIG CENTRAL LOGO + Hero Slogan */}
         <div className="flex flex-col items-center text-center">
           <div
             className="flex items-center justify-center w-full"
-            style={{ minHeight: `${Math.max(28, logoHeightMm)}mm` }}
+            style={{ minHeight: `${Math.max(24, logoHeightMm)}mm` }}
           >
             <FestivalLogo
               className={`w-auto max-w-[132mm] object-contain mx-auto ${
@@ -88,7 +75,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             />
           </div>
 
-          <h1 className="mt-[1.2mm] font-headline font-black uppercase tracking-tight leading-[0.9] text-[22pt]">
+          <h1 className="mt-[3.8mm] font-headline font-black uppercase tracking-tight leading-[0.9] text-[20.5pt]">
             <span className={isWhite ? 'text-[#011A53]' : 'text-white'}>{config.heroLine1} </span>
             <span
               className="text-[#ff2a4b] inline-block"
@@ -107,34 +94,47 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               {config.heroLine3}
             </span>
           </h1>
+        </div>
 
+        {/* Signature Red Date & Venue Ribbon matching MarqueeRibbon.tsx */}
+        <div className="bg-[#C8102E] border-2 border-white shadow-[4px_4px_0px_#000B26] px-[3mm] py-[2mm] text-center">
+          <div className="font-headline font-black text-[14.5pt] tracking-wider uppercase text-white leading-none">
+            {config.tickerDates}
+          </div>
+          <div className="mt-[1mm] font-mono text-[7.3pt] font-bold uppercase tracking-[0.04em] text-white leading-tight">
+            {config.tickerVenue} <span className="mx-[0.8mm]">■</span> {config.tickerTagline}
+          </div>
+        </div>
+
+        {/* Festival Intro Copy */}
+        <div className="flex flex-col items-center text-center">
           <p
-            className={`mt-[1.6mm] font-body text-[8pt] leading-[1.35] max-w-[130mm] font-medium ${
-              isWhite ? 'text-slate-700' : 'text-slate-100'
+            className={`font-body text-[10pt] leading-[1.24] w-full font-semibold ${
+              isWhite ? 'text-[#011A53]' : 'text-white'
             }`}
           >
             {config.heroIntro}
           </p>
-        </div>
 
-        {/* Signature Red Date & Venue Ribbon matching MarqueeRibbon.tsx */}
-        <div className="bg-[#C8102E] border-2 border-white shadow-[4px_4px_0px_#000B26] px-[3.5mm] py-[2.2mm] text-center">
-          <div className="font-headline font-black text-[14.5pt] tracking-wider uppercase text-white leading-none">
-            {config.tickerDates}
-          </div>
-          <div className="mt-[1mm] font-mono text-[6.8pt] font-bold uppercase tracking-[0.08em] text-white leading-tight">
-            {config.tickerVenue} <span className="mx-[1mm]">■</span> {config.tickerTagline}
-          </div>
+          {config.backIntro && (
+            <p
+              className={`mt-[1mm] font-body text-[10pt] leading-[1.24] w-full font-medium ${
+                isWhite ? 'text-slate-700' : 'text-slate-100'
+              }`}
+            >
+              {config.backIntro}
+            </p>
+          )}
         </div>
 
         {/* 4 Pillars 2x2 Grid matching PillarsSection.tsx */}
-        <div className="grid grid-cols-2 gap-[2.3mm]">
+        <div className="grid grid-cols-2 gap-[1.7mm]">
           {config.pillars.slice(0, 4).map((pillar, idx) => {
             const isRed = pillar.accent === 'red';
             return (
               <div
                 key={`${pillar.title}-${idx}`}
-                className={`p-[2.4mm] border-2 flex items-start gap-[2.2mm] ${
+                className={`p-[1.8mm] border-2 flex items-start gap-[1.8mm] ${
                   isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
                 }`}
                 style={{
@@ -142,7 +142,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 }}
               >
                 <div
-                  className={`w-[6.2mm] h-[6.2mm] shrink-0 flex items-center justify-center border ${
+                  className={`w-[6mm] h-[6mm] shrink-0 flex items-center justify-center border ${
                     isRed
                       ? 'bg-[#C8102E] text-white border-white'
                       : isWhite
@@ -154,14 +154,14 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 </div>
                 <div className="min-w-0">
                   <div
-                    className={`font-headline text-[8.8pt] font-black uppercase tracking-wide leading-tight ${
+                    className={`font-headline text-[9pt] font-black uppercase tracking-wide leading-tight ${
                       isWhite ? 'text-[#011A53]' : 'text-white'
                     }`}
                   >
                     {pillar.title}
                   </div>
                   <p
-                    className={`font-body text-[7.1pt] leading-[1.3] mt-[0.6mm] ${
+                    className={`font-body text-[7.7pt] leading-[1.28] mt-[0.5mm] ${
                       isWhite ? 'text-slate-700' : 'text-slate-200'
                     }`}
                   >
@@ -174,23 +174,20 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
         </div>
 
         {/* Tickets & Glamping 3-Card Row matching TicketsSection.tsx */}
-        <div className="grid grid-cols-3 gap-[2.3mm] items-stretch">
+        <div className="grid grid-cols-3 gap-[1.8mm] items-stretch">
           {/* Card 1: Early Bird Weekend */}
           <div
-            className="border-2 border-[#C8102E] bg-[#011A53] text-white p-[2.6mm] flex flex-col justify-between"
+            className="border-2 border-[#C8102E] bg-[#011A53] text-white p-[1.9mm] flex flex-col justify-between"
             style={{ boxShadow: '3px 3px 0px #C8102E' }}
           >
             <div>
-              <div className="inline-block bg-[#C8102E] text-white font-headline font-black text-[6pt] uppercase tracking-[0.1em] px-[1.6mm] py-[0.4mm] border border-white">
-                EARLY BIRD
-              </div>
-              <div className="font-headline font-black text-[8.4pt] uppercase text-white leading-tight mt-[1.2mm]">
+              <div className="font-headline font-black text-[8.6pt] uppercase text-white leading-tight">
                 {config.earlyBirdTitle}
               </div>
-              <div className="font-headline font-black text-[19pt] text-[#ff2a4b] leading-none my-[1mm] tabular-nums">
+              <div className="font-headline font-black text-[17.5pt] text-[#ff2a4b] leading-none my-[0.7mm] tabular-nums">
                 {config.earlyBirdPrice}
               </div>
-              <p className="font-body text-[6.9pt] text-slate-100 leading-[1.3]">
+              <p className="font-body text-[7.5pt] text-slate-100 leading-[1.24]">
                 {config.earlyBirdDetails}
               </p>
             </div>
@@ -198,7 +195,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
 
           {/* Card 2: Day Tickets */}
           <div
-            className={`border-2 p-[2.6mm] flex flex-col justify-between ${
+            className={`border-2 p-[1.9mm] flex flex-col justify-between ${
               isWhite
                 ? 'bg-white border-[#011A53] text-[#011A53]'
                 : 'bg-[#011A53] border-white/85 text-white'
@@ -206,27 +203,18 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             style={{ boxShadow: '3px 3px 0px #000B26' }}
           >
             <div>
-              <div
-                className={`inline-block font-mono font-bold text-[6pt] uppercase tracking-[0.08em] px-[1.5mm] py-[0.4mm] border ${
-                  isWhite
-                    ? 'bg-slate-100 border-[#011A53]/30 text-[#011A53]'
-                    : 'bg-[#000B26] border-[#1a3b8b] text-slate-200'
-                }`}
-              >
-                SINGLE-DAY
-              </div>
-              <div className="font-headline font-black text-[8.4pt] uppercase leading-tight mt-[1.2mm]">
+              <div className="font-headline font-black text-[8.6pt] uppercase leading-tight">
                 {config.dayTicketsTitle}
               </div>
               <div
-                className={`font-headline font-black text-[17pt] leading-none my-[1mm] ${
+                className={`font-headline font-black text-[16pt] leading-none my-[0.7mm] ${
                   isWhite ? 'text-[#C8102E]' : 'text-slate-100'
                 }`}
               >
                 {config.dayTicketsPrice}
               </div>
               <p
-                className={`font-body text-[6.9pt] leading-[1.3] ${
+                className={`font-body text-[7.5pt] leading-[1.24] ${
                   isWhite ? 'text-slate-700' : 'text-slate-200'
                 }`}
               >
@@ -245,26 +233,23 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             style={{ boxShadow: '3px 3px 0px #000B26' }}
           >
             {config.showGlampingPhoto && (
-              <div className="relative h-[11mm] w-full overflow-hidden border-b border-[#1a3b8b] bg-[#000B26] shrink-0">
+              <div className="relative h-[9.2mm] w-full overflow-hidden border-b border-[#1a3b8b] bg-[#000B26] shrink-0">
                 <img
                   src={glampingBellTentsImg}
                   alt="Canvas bell tents in a Leicestershire meadow"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover filter grayscale contrast-125"
                 />
-                <span className="absolute top-[1mm] right-[1mm] bg-[#000B26]/90 border border-white/50 text-white font-mono text-[5.4pt] font-bold uppercase px-[1.2mm] py-[0.2mm]">
-                  BOUTIQUE CAMPING
-                </span>
               </div>
             )}
-            <div className="p-[2.2mm] flex-1 flex flex-col justify-between">
+            <div className="p-[1.8mm] flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-baseline justify-between gap-1">
-                  <span className="font-headline font-black text-[8pt] uppercase leading-tight">
+                  <span className="font-headline font-black text-[8.4pt] uppercase leading-tight">
                     {config.glampingTitle}
                   </span>
                   <span
-                    className={`font-headline font-black text-[9.5pt] shrink-0 ${
+                    className={`font-headline font-black text-[10pt] shrink-0 ${
                       isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                     }`}
                   >
@@ -272,7 +257,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                   </span>
                 </div>
                 <p
-                  className={`font-body text-[6.8pt] leading-[1.28] mt-[0.8mm] ${
+                  className={`font-body text-[7.4pt] leading-[1.26] mt-[0.7mm] ${
                     isWhite ? 'text-slate-700' : 'text-slate-200'
                   }`}
                 >
@@ -285,7 +270,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
 
         {/* Prominent Website & Ticket QR Dock */}
         <div
-          className={`border-2 p-[2.8mm] flex items-center justify-between gap-[3mm] ${
+          className={`border-2 p-[2.5mm] flex items-center justify-between gap-[2.5mm] ${
             isWhite
               ? 'bg-[#011A53] border-[#011A53] text-white'
               : 'bg-white border-white text-[#011A53]'
@@ -294,11 +279,11 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
         >
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-[1.8mm]">
-              <span className="bg-[#C8102E] text-white font-headline font-black text-[6.6pt] uppercase tracking-[0.12em] px-[2mm] py-[0.5mm]">
+              <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[7.4pt] uppercase tracking-[0.1em] leading-none px-[1.8mm] py-[0.75mm]">
                 TICKETS &amp; INFO
               </span>
               <span
-                className={`font-mono text-[6.6pt] font-bold uppercase tracking-wider ${
+                className={`font-mono text-[7.4pt] font-bold uppercase tracking-wide whitespace-nowrap ${
                   isWhite ? 'text-slate-200' : 'text-[#011A53]'
                 }`}
               >
@@ -306,14 +291,14 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               </span>
             </div>
             <div
-              className={`font-headline font-black text-[12pt] uppercase tracking-tight leading-tight mt-[1.1mm] whitespace-nowrap ${
+              className={`font-headline font-black text-[12.2pt] uppercase tracking-tight leading-tight mt-[1mm] whitespace-nowrap ${
                 isWhite ? 'text-white' : 'text-[#011A53]'
               }`}
             >
               {config.websiteUrl}
             </div>
             <div
-              className={`font-mono text-[6.8pt] font-bold mt-[0.7mm] whitespace-nowrap ${
+              className={`font-mono text-[7.3pt] font-bold mt-[0.6mm] whitespace-nowrap ${
                 isWhite ? 'text-slate-200' : 'text-slate-700'
               }`}
             >
@@ -321,20 +306,20 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-[2mm] shrink-0">
+          <div className="flex items-center gap-[1.8mm] shrink-0">
             <div className="text-right">
-              <div className="font-headline font-black text-[7pt] uppercase tracking-wider text-[#C8102E] leading-tight">
+              <div className="font-headline font-black text-[7.5pt] uppercase tracking-wide text-[#C8102E] leading-tight whitespace-nowrap">
                 {config.qrCaption}
               </div>
               <div
-                className={`font-mono text-[6pt] uppercase mt-[0.4mm] ${
-                  isWhite ? 'text-slate-300' : 'text-slate-600'
+                className={`font-mono text-[7pt] font-bold uppercase mt-[0.4mm] whitespace-nowrap ${
+                  isWhite ? 'text-slate-300' : 'text-slate-700'
                 }`}
               >
                 BILLETTO UK
               </div>
             </div>
-            <div className="w-[16mm] h-[16mm] bg-white p-[0.6mm] border-2 border-[#011A53] shrink-0">
+            <div className="w-[15.5mm] h-[15.5mm] bg-white p-[0.6mm] border-2 border-[#011A53] shrink-0">
               <QrSvg value={config.ticketUrl} darkColor="#011A53" lightColor="#FFFFFF" />
             </div>
           </div>
@@ -343,278 +328,280 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
     </div>
   );
 
-  const renderBack = () => (
-    <div className="relative h-full w-full flex flex-col justify-between">
-      <div className="flex-1 flex flex-col justify-between px-[6.5mm] py-[5.5mm] gap-[3.6mm]">
-        {/* Manifesto Header matching PillarsSection.tsx */}
-        <div
-          className={`pb-[3mm] border-b-2 ${
-            isWhite ? 'border-[#011A53]/25' : 'border-[#1a3b8b]'
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2 mb-[1.6mm]">
-            <div className="flex items-center gap-[2mm]">
-              <span className="bg-[#C8102E] text-white font-headline font-black text-[7pt] uppercase tracking-[0.14em] px-[2.2mm] py-[0.5mm] border border-white">
-                {EVENT_CONTENT.brand.name} {EVENT_CONTENT.brand.year}
-              </span>
-              <div className="w-[8.5mm] h-[4mm] border border-white overflow-hidden">
-                <StGeorgeCrossSvg />
+  const renderBack = () => {
+    const rosterLayout = getFlyerRosterLayout(
+      PUBLISHED_ARTISTS.length,
+      PUBLISHED_SPEAKERS.length
+    );
+    const gridColsClass = rosterLayout.columns === 4 ? 'grid-cols-4' : 'grid-cols-3';
+    const isNormal = rosterLayout.density === 'normal';
+    const isBalanced = rosterLayout.density === 'balanced';
+
+    const backContainerPad = isNormal
+      ? 'px-[6mm] py-[5.2mm] gap-[4.2mm]'
+      : isBalanced
+      ? 'px-[5.5mm] py-[4.8mm] gap-[3.8mm]'
+      : 'px-[5mm] py-[4mm] gap-[2.8mm]';
+    const headerPad = isNormal ? 'pb-[2.8mm]' : isBalanced ? 'pb-[2.4mm]' : 'pb-[1.8mm]';
+    const sectionHeaderMb = isNormal ? 'mb-[2.6mm]' : isBalanced ? 'mb-[2.2mm]' : 'mb-[1.6mm]';
+    const cardGridGap = isNormal ? 'gap-[2.6mm]' : isBalanced ? 'gap-[2.3mm]' : 'gap-[1.7mm]';
+    const cardPad = isNormal
+      ? 'gap-[2.2mm] p-[2mm]'
+      : isBalanced
+      ? 'gap-[2mm] p-[1.75mm]'
+      : 'gap-[1.5mm] p-[1.3mm]';
+    const artistThumbClass = isNormal
+      ? 'w-[19.5mm] h-[19.5mm]'
+      : isBalanced
+      ? 'w-[17.5mm] h-[17.5mm]'
+      : 'w-[13.5mm] h-[13.5mm]';
+    const speakerThumbClass = isNormal
+      ? 'w-[19.5mm] h-[20.5mm]'
+      : isBalanced
+      ? 'w-[17.5mm] h-[18mm]'
+      : 'w-[13.5mm] h-[14mm]';
+    const artistTitleClass = isNormal
+      ? 'text-[9.2pt]'
+      : isBalanced
+      ? 'text-[8.6pt]'
+      : 'text-[7.6pt]';
+    const speakerTitleClass = isNormal
+      ? 'text-[9.6pt]'
+      : isBalanced
+      ? 'text-[9pt]'
+      : 'text-[7.8pt]';
+    const subtitleTextClass = isNormal
+      ? 'text-[7.7pt]'
+      : isBalanced
+      ? 'text-[7.2pt]'
+      : 'text-[6.6pt]';
+
+    return (
+      <div className="relative h-full w-full flex flex-col justify-between">
+        <div className={`flex-1 flex flex-col justify-between ${backContainerPad}`}>
+          {/* Manifesto Header matching PillarsSection.tsx */}
+          <div
+            className={`${headerPad} border-b-2 ${
+              isWhite ? 'border-[#011A53]/25' : 'border-[#1a3b8b]'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 mb-[1.6mm]">
+              <div className="flex items-center gap-[2mm] shrink-0">
+                <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.12em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
+                  {EVENT_CONTENT.brand.name} {EVENT_CONTENT.brand.year}
+                </span>
+                <div className="w-[9mm] h-[4.4mm] border border-white overflow-hidden shrink-0">
+                  <StGeorgeCrossSvg />
+                </div>
               </div>
-            </div>
-            <span
-              className={`font-mono text-[7.2pt] font-bold uppercase tracking-wider ${
-                isWhite ? 'text-[#011A53]' : 'text-slate-200'
-              }`}
-            >
-              {config.tickerDates}
-            </span>
-          </div>
-
-          <h2
-            className={`font-headline font-black uppercase tracking-tight leading-[1.06] text-[15pt] ${
-              isWhite ? 'text-[#011A53]' : 'text-white'
-            }`}
-          >
-            {config.backHeadlinePrefix}{' '}
-            <span className="bg-[#C8102E] text-white px-[1.5mm] italic underline decoration-white">
-              {config.backHeadlineHighlight}
-            </span>{' '}
-            {config.backHeadlineSuffix}{' '}
-            <span className={isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'}>
-              {config.backHeadlineOutline}
-            </span>
-          </h2>
-
-          <p
-            className={`mt-[1.8mm] font-body text-[7.9pt] leading-[1.4] ${
-              isWhite ? 'text-slate-700' : 'text-slate-100'
-            }`}
-          >
-            {config.backIntro}
-          </p>
-        </div>
-
-        {/* Live Music Section — Spacious 3-Column Grid */}
-        <div>
-          <div className="flex items-center justify-between mb-[2.4mm]">
-            <div className="flex items-center gap-[2mm]">
-              <span className="bg-[#C8102E] text-white font-headline font-black text-[6.8pt] uppercase tracking-[0.12em] px-[2.2mm] py-[0.5mm] border border-white">
-                LIVE ARTISTS
-              </span>
               <span
-                className={`font-headline font-black text-[10.5pt] uppercase tracking-tight ${
-                  isWhite ? 'text-[#011A53]' : 'text-white'
+                className={`font-mono text-[8.2pt] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                  isWhite ? 'text-[#011A53]' : 'text-slate-200'
                 }`}
               >
-                {config.artistsHeading}
+                {config.tickerDates}
               </span>
             </div>
-            <span
-              className={`font-mono text-[7pt] font-bold uppercase tracking-wider ${
-                isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
-              }`}
+
+            <h2
+              className={`font-headline font-black uppercase tracking-tight leading-[1.08] ${
+                isNormal ? 'text-[15.5pt]' : 'text-[14.5pt]'
+              } ${isWhite ? 'text-[#011A53]' : 'text-white'}`}
             >
-              + MORE TO COME
-            </span>
+              {config.backHeadlinePrefix}{' '}
+              <span className="bg-[#C8102E] text-white px-[1.5mm] italic underline decoration-white whitespace-nowrap">
+                {config.backHeadlineHighlight}
+              </span>{' '}
+              {config.backHeadlineSuffix}{' '}
+              <span className={isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'}>
+                {config.backHeadlineOutline}
+              </span>
+            </h2>
           </div>
 
-          {config.showPortraits ? (
-            <div className="grid grid-cols-3 gap-[2.4mm]">
-              {PUBLISHED_ARTISTS.slice(0, 6).map((artist, idx) => (
-                <div
-                  key={artist.id}
-                  className={`border-2 flex items-center gap-[2mm] p-[1.6mm] ${
-                    isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
-                  }`}
-                  style={{
-                    boxShadow: idx % 2 === 0 ? '3px 3px 0px #C8102E' : '3px 3px 0px #000B26',
-                  }}
-                >
-                  <div className="w-[15mm] h-[15mm] shrink-0 bg-[#000B26] overflow-hidden border border-white/30">
-                    <img
-                      src={artist.imageUrl}
-                      alt={artist.title}
-                      referrerPolicy="no-referrer"
-                      className={`w-full h-full ${artist.imageFitClass ?? 'object-cover'} ${
-                        artist.imagePositionClass ?? 'object-center'
-                      } filter grayscale contrast-125`}
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div
-                      className={`font-headline font-black text-[7.6pt] uppercase leading-[1.12] ${
-                        isWhite ? 'text-[#011A53]' : 'text-white'
-                      }`}
-                    >
-                      {artist.title}
-                    </div>
-                    {artist.alias && (
-                      <div
-                        className={`font-mono text-[5.9pt] font-bold uppercase leading-[1.18] mt-[0.6mm] ${
-                          isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
-                        }`}
-                      >
-                        {artist.alias}
-                      </div>
-                    )}
-                    <div
-                      className={`font-mono text-[5.5pt] uppercase mt-[0.6mm] ${
-                        isWhite ? 'text-slate-600' : 'text-slate-300'
-                      }`}
-                    >
-                      {artist.roleTag}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-3 gap-[2.4mm]">
-              {config.artistNames.map((name, idx) => (
-                <div
-                  key={`${name}-${idx}`}
-                  className={`font-headline font-bold text-[8.2pt] uppercase border-b pb-[1.2mm] ${
-                    isWhite
-                      ? 'text-[#011A53] border-slate-300'
-                      : 'text-white border-[#1a3b8b]'
+          {/* Live Music Section — All Published Artists */}
+          <div className="flex-1 flex flex-col justify-center">
+            <div className={`flex items-center justify-between gap-2 ${sectionHeaderMb}`}>
+              <div className="flex items-center gap-[2mm] min-w-0">
+                <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.1em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
+                  LIVE ARTISTS
+                </span>
+                <span
+                  className={`font-headline font-black text-[11.5pt] uppercase tracking-tight whitespace-nowrap ${
+                    isWhite ? 'text-[#011A53]' : 'text-white'
                   }`}
                 >
-                  {name}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Speakers & Conversations Section — Spacious 3-Column Grid */}
-        <div>
-          <div className="flex items-center justify-between mb-[2.4mm]">
-            <div className="flex items-center gap-[2mm]">
-              <span className="bg-[#C8102E] text-white font-headline font-black text-[6.8pt] uppercase tracking-[0.12em] px-[2.2mm] py-[0.5mm] border border-white">
-                GUEST SPEAKERS
-              </span>
+                  {config.artistsHeading}
+                </span>
+              </div>
               <span
-                className={`font-headline font-black text-[10.5pt] uppercase tracking-tight ${
-                  isWhite ? 'text-[#011A53]' : 'text-white'
+                className={`font-mono text-[8pt] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                  isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                 }`}
               >
-                {config.speakersHeading}
+                + MORE TO COME
               </span>
             </div>
-            <span
-              className={`font-mono text-[7pt] font-bold uppercase tracking-wider ${
-                isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
-              }`}
-            >
-              + MORE TO COME
-            </span>
-          </div>
 
-          {config.showPortraits ? (
-            <div className="grid grid-cols-3 gap-[2.4mm]">
-              {PUBLISHED_SPEAKERS.slice(0, 7).map((speaker, idx) => (
-                <div
-                  key={speaker.id}
-                  className={`border-2 flex items-center gap-[2mm] p-[1.6mm] ${
-                    isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
-                  }`}
-                  style={{
-                    boxShadow: idx % 2 === 0 ? '3px 3px 0px #C8102E' : '3px 3px 0px #000B26',
-                  }}
-                >
-                  <div className="w-[15mm] h-[16mm] shrink-0 bg-[#000B26] overflow-hidden border border-white/30">
-                    <img
-                      src={speaker.imageUrl}
-                      alt={speaker.title}
-                      referrerPolicy="no-referrer"
-                      className={`w-full h-full object-cover ${
-                        speaker.imagePositionClass ?? 'object-top'
-                      } filter grayscale contrast-125`}
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
+            {config.showPortraits ? (
+              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
+                {PUBLISHED_ARTISTS.map((artist, idx) => (
+                  <div
+                    key={artist.id}
+                    className={`border-2 flex items-center ${cardPad} ${
+                      isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
+                    }`}
+                    style={{
+                      boxShadow: idx % 2 === 0 ? '3px 3px 0px #C8102E' : '3px 3px 0px #000B26',
+                    }}
+                  >
                     <div
-                      className={`font-headline font-black text-[8pt] uppercase leading-[1.12] ${
-                        isWhite ? 'text-[#011A53]' : 'text-white'
-                      }`}
+                      className={`${artistThumbClass} shrink-0 bg-[#000B26] overflow-hidden border border-white/30`}
                     >
-                      {speaker.title}
+                      <img
+                        src={artist.imageUrl}
+                        alt={artist.title}
+                        referrerPolicy="no-referrer"
+                        className={`w-full h-full ${
+                          artist.imageFitClass?.replace(/\bp-\d+\b/g, 'p-[0.8mm]') ?? 'object-cover'
+                        } ${
+                          artist.imagePositionClass ?? 'object-center'
+                        } filter grayscale contrast-125`}
+                      />
                     </div>
-                    {speaker.alias && (
+                    <div className="min-w-0 flex-1">
                       <div
-                        className={`font-mono text-[6pt] font-bold uppercase leading-[1.15] mt-[0.5mm] ${
-                          isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
+                        className={`font-headline font-black ${artistTitleClass} uppercase leading-[1.08] ${
+                          isWhite ? 'text-[#011A53]' : 'text-white'
                         }`}
                       >
-                        {speaker.alias}
+                        {artist.title}
                       </div>
-                    )}
-                    <div
-                      className={`font-mono text-[5.6pt] uppercase mt-[0.6mm] ${
-                        isWhite ? 'text-slate-600' : 'text-slate-300'
-                      }`}
-                    >
-                      {speaker.roleTag}
+                      <div
+                        className={`font-mono ${subtitleTextClass} font-bold uppercase leading-[1.15] mt-[0.7mm] ${
+                          artist.alias
+                            ? isWhite
+                              ? 'text-[#C8102E]'
+                              : 'text-[#ff2a4b]'
+                            : isWhite
+                            ? 'text-slate-700'
+                            : 'text-slate-200'
+                        }`}
+                      >
+                        {artist.alias ?? artist.roleTag}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-3 gap-[2.4mm]">
-              {config.speakerNames.map((name, idx) => (
-                <div
-                  key={`${name}-${idx}`}
-                  className={`font-headline font-bold text-[8.2pt] uppercase border-b pb-[1.2mm] ${
-                    isWhite
-                      ? 'text-[#011A53] border-slate-300'
-                      : 'text-white border-[#1a3b8b]'
-                  }`}
-                >
-                  {name}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Prominent Website, Venue & QR Footer Dock */}
-        <div
-          className={`border-2 p-[3.2mm] flex items-center justify-between gap-[3.5mm] ${
-            isWhite
-              ? 'bg-[#011A53] border-[#011A53] text-white'
-              : 'bg-[#000B26] border-white text-white'
-          }`}
-          style={{ boxShadow: '4px 4px 0px #C8102E' }}
-        >
-          <div className="min-w-0 flex-1">
-            <div className="inline-block bg-[#C8102E] text-white font-headline font-black text-[6.8pt] uppercase tracking-[0.14em] px-[2mm] py-[0.5mm]">
-              FULL DETAILS, LINEUP &amp; TICKETS
-            </div>
-            <div className="font-headline font-black text-[13pt] uppercase tracking-tight text-white leading-tight mt-[1.2mm] whitespace-nowrap">
-              {config.websiteUrl}
-            </div>
-            <div className="font-mono text-[7pt] font-bold text-slate-200 mt-[1mm]">
-              {config.tickerDates} · {config.earlyBirdPrice} EARLY BIRD WEEKEND
-            </div>
-            <div className="font-mono text-[6.8pt] font-bold text-slate-200 mt-[0.5mm]">
-              {config.stallsNotice}{' '}
-              <span className="text-[#ff2a4b]">{config.contactEmail}</span>
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
+                {config.artistNames.map((name, idx) => (
+                  <div
+                    key={`${name}-${idx}`}
+                    className={`font-headline font-bold text-[9pt] uppercase border-b pb-[1.2mm] ${
+                      isWhite
+                        ? 'text-[#011A53] border-slate-300'
+                        : 'text-white border-[#1a3b8b]'
+                    }`}
+                  >
+                    {name}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-col items-center gap-[0.8mm] shrink-0">
-            <div className="w-[18mm] h-[18mm] bg-white p-[0.6mm] border-2 border-white">
-              <QrSvg value={config.ticketUrl} darkColor="#011A53" lightColor="#FFFFFF" />
+          {/* Speakers & Conversations Section — All Published Speakers */}
+          <div className="flex-1 flex flex-col justify-center">
+            <div className={`flex items-center justify-between gap-2 ${sectionHeaderMb}`}>
+              <div className="flex items-center gap-[2mm] min-w-0">
+                <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.1em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
+                  GUEST SPEAKERS
+                </span>
+                <span
+                  className={`font-headline font-black text-[11.5pt] uppercase tracking-tight whitespace-nowrap ${
+                    isWhite ? 'text-[#011A53]' : 'text-white'
+                  }`}
+                >
+                  {config.speakersHeading}
+                </span>
+              </div>
+              <span
+                className={`font-mono text-[8pt] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                  isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
+                }`}
+              >
+                + MORE TO COME
+              </span>
             </div>
-            <span className="font-headline font-black text-[6.2pt] uppercase tracking-wider text-[#ff2a4b]">
-              {config.qrCaption}
-            </span>
+
+            {config.showPortraits ? (
+              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
+                {PUBLISHED_SPEAKERS.map((speaker, idx) => (
+                  <div
+                    key={speaker.id}
+                    className={`border-2 flex items-center ${cardPad} ${
+                      isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
+                    }`}
+                    style={{
+                      boxShadow: idx % 2 === 0 ? '3px 3px 0px #C8102E' : '3px 3px 0px #000B26',
+                    }}
+                  >
+                    <div
+                      className={`${speakerThumbClass} shrink-0 bg-[#000B26] overflow-hidden border border-white/30`}
+                    >
+                      <img
+                        src={speaker.imageUrl}
+                        alt={speaker.title}
+                        referrerPolicy="no-referrer"
+                        className={`w-full h-full object-cover ${
+                          speaker.imagePositionClass ?? 'object-top'
+                        } filter grayscale contrast-125`}
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={`font-headline font-black ${speakerTitleClass} uppercase leading-[1.1] ${
+                          isWhite ? 'text-[#011A53]' : 'text-white'
+                        }`}
+                      >
+                        {speaker.title}
+                      </div>
+                      {speaker.alias && (
+                        <div
+                          className={`font-mono ${subtitleTextClass} font-bold uppercase leading-[1.15] mt-[0.7mm] ${
+                            isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
+                          }`}
+                        >
+                          {speaker.alias}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
+                {config.speakerNames.map((name, idx) => (
+                  <div
+                    key={`${name}-${idx}`}
+                    className={`font-headline font-bold text-[9pt] uppercase border-b pb-[1.2mm] ${
+                      isWhite
+                        ? 'text-[#011A53] border-slate-300'
+                        : 'text-white border-[#1a3b8b]'
+                    }`}
+                  >
+                    {name}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <article

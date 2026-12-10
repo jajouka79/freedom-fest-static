@@ -70,7 +70,7 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-brand-red/30 blur-[130px] rounded-full pointer-events-none" />
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-brand-royalVibrant/50 blur-[160px] rounded-full pointer-events-none" />
 
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pt-2 lg:pt-4">
           <div className="inline-flex items-center bg-brand-red text-white text-xs md:text-sm font-headline font-black tracking-widest uppercase px-4 py-1.5 border-2 border-white shadow-[4px_4px_0px_#000]">
             {EVENT_CONTENT.brand.kicker}

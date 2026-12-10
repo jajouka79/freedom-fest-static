@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { EVENT_CONTENT } from '../data/eventContent';
 import { FESTIVAL_UPDATES } from '../data/updates';
 import { PROTOCOL_DOCUMENTS } from '../data/protocols';
-import { mergeFlyerConfig, updateFlyerOverride } from './configMerge';
+import { getFlyerRosterLayout, mergeFlyerConfig, updateFlyerOverride } from './configMerge';
 import { FlyerConfig } from './types';
 
 function makeSampleDefaults(): FlyerConfig {
@@ -88,4 +88,11 @@ test('updateFlyerOverride removes override key when value matches default', () =
 
   const cleared = updateFlyerOverride(withOverride, defaults, 'earlyBirdPrice', defaults.earlyBirdPrice);
   assert.deepEqual(cleared, {});
+});
+
+test('getFlyerRosterLayout adapts columns and density as artist/speaker counts grow', () => {
+  assert.deepEqual(getFlyerRosterLayout(6, 7), { columns: 3, density: 'normal', totalRows: 5 });
+  assert.deepEqual(getFlyerRosterLayout(7, 7), { columns: 3, density: 'balanced', totalRows: 6 });
+  assert.deepEqual(getFlyerRosterLayout(10, 7), { columns: 3, density: 'compact', totalRows: 7 });
+  assert.deepEqual(getFlyerRosterLayout(12, 10), { columns: 4, density: 'compact', totalRows: 6 });
 });

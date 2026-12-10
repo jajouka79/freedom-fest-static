@@ -56,7 +56,7 @@ export function TicketsSection() {
       data-purpose="ticketing-matrix"
       id="tickets"
     >
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16 relative z-10">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
             <div className="inline-block bg-brand-red text-white text-xs font-headline font-black tracking-widest px-4 py-1 uppercase border border-white">

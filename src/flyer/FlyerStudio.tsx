@@ -1,7 +1,9 @@
-import { CSSProperties, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Download, Printer, RotateCcw } from 'lucide-react';
+import { CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Check, Download, Loader2, Printer, RotateCcw } from 'lucide-react';
 import { EVENT_CONTENT } from '../data/eventContent';
 import { FlyerSheet } from './FlyerSheet';
+import { exportFlyerPagesToPdf } from './pdfExport';
+import { getFlyerPdfSpec } from './pdfSpec';
 import {
   DEFAULT_FREEDOM_FEST_FLYER,
   mergeFlyerConfig,
@@ -38,11 +40,24 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   const [activeTab, setActiveTab] = useState<EditorTab>('front');
   const [zoom, setZoom] = useState<ZoomLevel>('0.8');
   const [previewSide, setPreviewSide] = useState<'both' | 'front' | 'back'>('both');
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [exportStatus, setExportStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+  const exportStageRef = useRef<HTMLDivElement | null>(null);
 
   const config = useMemo(
     () => mergeFlyerConfig(DEFAULT_FREEDOM_FEST_FLYER, overrides),
     [overrides]
   );
+
+  const exportConfig = useMemo<FlyerConfig>(
+    () => ({ ...config, showSafeGuides: false }),
+    [config]
+  );
+
+  const pdfSpec = useMemo(() => getFlyerPdfSpec(config), [config]);
 
   useEffect(() => {
     try {
@@ -56,18 +71,76 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     }
   }, [overrides]);
 
+  useEffect(() => {
+    if (!exportStatus) return;
+    const timer = window.setTimeout(() => setExportStatus(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [exportStatus]);
+
+  useEffect(() => {
+    if (!isExportingPdf) return;
+    let cancelled = false;
+
+    const runExport = async () => {
+      try {
+        // Wait two frames so offscreen 100%-scale sheets mount and lay out cleanly
+        await new Promise<void>((resolve) =>
+          window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()))
+        );
+        if (cancelled) return;
+
+        const stage = exportStageRef.current;
+        if (!stage) {
+          throw new Error('Export staging container failed to mount.');
+        }
+
+        const pageElements = Array.from(
+          stage.querySelectorAll<HTMLElement>('.a5-print-page')
+        );
+        const result = await exportFlyerPagesToPdf(pageElements, exportConfig);
+        if (!cancelled) {
+          setExportStatus({
+            type: 'success',
+            message: `Downloaded ${result.filename} (${result.pageCount} ${
+              result.pageCount === 1 ? 'page' : 'pages'
+            })`,
+          });
+        }
+      } catch (err) {
+        console.error('[Flyer PDF Export] Failed:', err);
+        if (!cancelled) {
+          setExportStatus({
+            type: 'error',
+            message: 'Could not generate PDF. Please try again.',
+          });
+        }
+      } finally {
+        if (!cancelled) {
+          setIsExportingPdf(false);
+        }
+      }
+    };
+
+    void runExport();
+    return () => {
+      cancelled = true;
+    };
+  }, [isExportingPdf, exportConfig]);
+
   const pageSizeCss = useMemo(() => {
-    const w = config.includeBleed ? 154 : 148;
-    const h = config.includeBleed ? 216 : 210;
+    const w = pdfSpec.widthMm;
+    const h = pdfSpec.heightMm;
     return { w, h, css: `@page { size: ${w}mm ${h}mm; margin: 0; }` };
-  }, [config.includeBleed]);
+  }, [pdfSpec.widthMm, pdfSpec.heightMm]);
 
   const updateField = <K extends keyof FlyerConfig>(key: K, value: FlyerConfig[K]) => {
     setOverrides((prev) => updateFlyerOverride(prev, DEFAULT_FREEDOM_FEST_FLYER, key, value));
   };
 
-  const handlePrintPdf = () => {
-    window.print();
+  const handleExportPdf = () => {
+    if (isExportingPdf) return;
+    setExportStatus(null);
+    setIsExportingPdf(true);
   };
 
   const handleReset = () => {
@@ -143,14 +216,38 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
           </button>
         </nav>
 
-        <div className="shrink-0">
+        <div className="shrink-0 flex items-center gap-3">
+          {exportStatus && (
+            <span
+              role="status"
+              aria-live="polite"
+              className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 border ${
+                exportStatus.type === 'success'
+                  ? 'bg-[#000B26] border-emerald-400/70 text-emerald-300'
+                  : 'bg-[#000B26] border-[#ff2a4b] text-[#ff2a4b]'
+              }`}
+            >
+              {exportStatus.type === 'success' && <Check className="w-3.5 h-3.5 shrink-0" />}
+              <span>{exportStatus.message}</span>
+            </span>
+          )}
           <button
             type="button"
-            onClick={handlePrintPdf}
-            className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#ff2a4b] text-white font-headline text-xs font-black uppercase tracking-widest px-4 py-2.5 border-2 border-white shadow-[3px_3px_0px_#000B26] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={handleExportPdf}
+            disabled={isExportingPdf}
+            className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#ff2a4b] disabled:opacity-70 disabled:cursor-wait text-white font-headline text-xs font-black uppercase tracking-widest px-4 py-2.5 border-2 border-white shadow-[3px_3px_0px_#000B26] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Printer className="w-4 h-4" />
-            <span>Export A5 PDF</span>
+            {isExportingPdf ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Generating PDF…</span>
+              </>
+            ) : (
+              <>
+                <Printer className="w-4 h-4" />
+                <span>Export A5 PDF</span>
+              </>
+            )}
           </button>
         </div>
       </header>
@@ -265,10 +362,22 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                   <div>
                     <label className="block text-xs text-slate-300 mb-1">Intro Summary</label>
                     <textarea
-                      rows={3}
+                      rows={2}
                       value={config.heroIntro}
                       onChange={(e) => updateField('heroIntro', e.target.value)}
                       className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none resize-none leading-relaxed"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-slate-300 mb-1">
+                      Festival Description
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={config.backIntro}
+                      onChange={(e) => updateField('backIntro', e.target.value)}
+                      className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none leading-relaxed"
                     />
                   </div>
                 </div>
@@ -386,16 +495,6 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                   <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
                     Back Manifesto &amp; Roster
                   </h2>
-
-                  <div>
-                    <label className="block text-xs text-slate-300 mb-1">Back Description</label>
-                    <textarea
-                      rows={4}
-                      value={config.backIntro}
-                      onChange={(e) => updateField('backIntro', e.target.value)}
-                      className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none leading-relaxed"
-                    />
-                  </div>
 
                   <div>
                     <label className="block text-xs text-slate-300 mb-1">
@@ -593,28 +692,58 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
 
                 <div className="border-t border-[#1a3b8b] pt-5 space-y-2">
                   <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
-                    Print-to-PDF Checklist
+                    Direct PDF Export
                   </h2>
                   <ol className="text-xs text-slate-200 space-y-1 list-decimal list-inside leading-relaxed">
-                    <li>Click <strong>Export A5 PDF</strong> and choose <strong>Save as PDF</strong>.</li>
-                    <li>Set Margins to <strong>None</strong> and Scale to <strong>100%</strong>.</li>
-                    <li>Enable <strong>Background graphics</strong>.</li>
+                    <li>
+                      Downloads a print-ready <strong>{pageSizeCss.w} × {pageSizeCss.h} mm</strong>{' '}
+                      PDF ({pdfSpec.sides.length} {pdfSpec.sides.length === 1 ? 'page' : 'pages'}).
+                    </li>
+                    <li>
+                      Rendered at high print resolution with full-bleed backgrounds and crisp QR code.
+                    </li>
+                    <li>Safe-margin screen guides are excluded automatically.</li>
                   </ol>
                 </div>
+
+                {exportStatus && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className={`text-xs font-mono px-3 py-2 border ${
+                      exportStatus.type === 'success'
+                        ? 'bg-[#000B26] border-emerald-400/70 text-emerald-300'
+                        : 'bg-[#000B26] border-[#ff2a4b] text-[#ff2a4b]'
+                    }`}
+                  >
+                    {exportStatus.message}
+                  </div>
+                )}
 
                 <div className="border-t border-[#1a3b8b] pt-4 flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={handlePrintPdf}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#C8102E] hover:bg-[#ff2a4b] text-white font-headline text-xs font-black uppercase tracking-wider px-4 py-2.5 border-2 border-white cursor-pointer"
+                    onClick={handleExportPdf}
+                    disabled={isExportingPdf}
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#C8102E] hover:bg-[#ff2a4b] disabled:opacity-70 disabled:cursor-wait text-white font-headline text-xs font-black uppercase tracking-wider px-4 py-2.5 border-2 border-white cursor-pointer"
                   >
-                    <Download className="w-4 h-4" />
-                    <span>Save A5 PDF</span>
+                    {isExportingPdf ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Generating PDF…</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-4 h-4" />
+                        <span>Save A5 PDF</span>
+                      </>
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1.5 bg-[#000B26] hover:bg-[#082d8c] border border-[#1a3b8b] text-slate-200 text-xs font-semibold px-3 py-2.5 cursor-pointer"
+                    disabled={isExportingPdf}
+                    className="inline-flex items-center gap-1.5 bg-[#000B26] hover:bg-[#082d8c] disabled:opacity-60 border border-[#1a3b8b] text-slate-200 text-xs font-semibold px-3 py-2.5 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset</span>
@@ -709,6 +838,20 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
           </div>
         </main>
       </div>
+
+      {/* Offscreen 100%-scale staging mount rendered only while exporting PDF */}
+      {isExportingPdf && (
+        <div
+          ref={exportStageRef}
+          aria-hidden="true"
+          className="fixed top-0 -left-[10000px] pointer-events-none flex flex-col gap-4 opacity-100"
+          style={{ zIndex: -1 }}
+        >
+          {pdfSpec.sides.map((side) => (
+            <FlyerSheet key={`export-${side}`} config={exportConfig} side={side} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

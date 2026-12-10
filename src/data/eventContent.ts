@@ -33,9 +33,9 @@ export const EVENT_CONTENT = {
     suffix: 'Preserving it is our',
     outline: 'responsibility.',
     shortIntro:
-      'Join us for the weekend of 30th July 2027 and enjoy live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
+      'Enjoy live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
     extendedIntro:
-      'Connect with like-minded people, discover new perspectives, forge lasting friendships and be part of a growing community that celebrates and champions freedom and individual liberty.',
+      'Connect with like-minded people, discover new perspectives, forge lasting friendships and be part of a growing community that celebrates the value of freedom and individual liberty.',
   },
 
   venue: {

@@ -73,8 +73,12 @@ export function ArtistDetailModal({
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>{profile.category}</span>
-                <span aria-hidden="true">·</span>
-                <span>{profile.roleTag}</span>
+                {profile.roleTag && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{profile.roleTag}</span>
+                  </>
+                )}
               </div>
               <h3
                 id="artist-detail-title"
@@ -106,9 +110,11 @@ export function ArtistDetailModal({
                     <span className="font-headline text-xl font-black uppercase tracking-widest text-white">
                       {profile.title}
                     </span>
-                    <span className="font-mono text-xs text-slate-300 mt-1">
-                      {profile.roleTag}
-                    </span>
+                    {profile.roleTag && (
+                      <span className="font-mono text-xs text-slate-300 mt-1">
+                        {profile.roleTag}
+                      </span>
+                    )}
                   </div>
                 ) : (
                   <img

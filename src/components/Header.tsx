@@ -7,7 +7,7 @@ export function Header() {
       className="relative lg:sticky top-0 z-40 backdrop-blur-md border-b-4 border-brand-red bg-brand-deepBlue/85 overflow-visible"
       data-purpose="main-navigation"
     >
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16 py-3 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 lg:gap-6 overflow-visible">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 py-3 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 lg:gap-6 overflow-visible">
         <div className="hidden lg:flex items-center justify-start lg:order-1">
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"

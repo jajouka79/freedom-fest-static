@@ -78,12 +78,12 @@ export function TopNoticeBar() {
 
   return (
     <div
-      className="bg-brand-deepBlue border-b-2 border-brand-red text-xs tracking-widest uppercase font-mono py-2.5 px-8 sm:px-12 lg:px-16 flex justify-between items-center z-50 relative"
+      className="bg-brand-deepBlue border-b-2 border-brand-red text-xs tracking-widest uppercase font-mono py-2.5 flex justify-between items-center z-50 relative"
       data-purpose="top-alert-banner"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="container mx-auto flex justify-between items-center gap-4 min-w-0">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 flex justify-between items-center gap-4 min-w-0">
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <span className="inline-block w-2.5 h-2.5 bg-brand-crimsonBright animate-ping shrink-0" />
           <span className="hidden sm:inline font-black text-brand-crimsonBright tracking-wider whitespace-nowrap shrink-0">
