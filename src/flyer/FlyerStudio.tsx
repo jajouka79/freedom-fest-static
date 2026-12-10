@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { FLYER_CONTENT } from './flyerContent';
+import bundledFlyerOverrides from './flyerOverrides.json';
 import { FlyerSheet } from './FlyerSheet';
 import { exportFlyerPagesToPdf } from './pdfExport';
 import { getFlyerPdfSpec } from './pdfSpec';
@@ -40,7 +41,18 @@ interface FlyerStudioProps {
   onOpenFestivalSite: () => void;
 }
 
-function loadInitialOverrides(): Partial<FlyerConfig> {
+function getBundledOverrides(): Partial<FlyerConfig> {
+  if (
+    bundledFlyerOverrides &&
+    typeof bundledFlyerOverrides === 'object' &&
+    !Array.isArray(bundledFlyerOverrides)
+  ) {
+    return bundledFlyerOverrides as Partial<FlyerConfig>;
+  }
+  return {};
+}
+
+function loadLocalStorageOverrides(): Partial<FlyerConfig> {
   try {
     const raw = window.localStorage.getItem(OVERRIDES_STORAGE_KEY);
     if (raw) {
@@ -53,6 +65,26 @@ function loadInitialOverrides(): Partial<FlyerConfig> {
     // Ignore storage read errors
   }
   return {};
+}
+
+function saveLocalStorageOverrides(next: Partial<FlyerConfig>) {
+  try {
+    if (Object.keys(next).length === 0) {
+      window.localStorage.removeItem(OVERRIDES_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(next));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function clearLocalStorageOverrides() {
+  try {
+    window.localStorage.removeItem(OVERRIDES_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 async function readResizedImageDataUrl(file: File): Promise<string> {
@@ -84,7 +116,7 @@ async function readResizedImageDataUrl(file: File): Promise<string> {
 }
 
 export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
-  const [overrides, setOverrides] = useState<Partial<FlyerConfig>>(loadInitialOverrides);
+  const [overrides, setOverrides] = useState<Partial<FlyerConfig>>(getBundledOverrides);
   const [activeTab, setActiveTab] = useState<EditorTab>('front');
   const [zoom, setZoom] = useState<ZoomLevel>('0.8');
   const [previewSide, setPreviewSide] = useState<'both' | 'front' | 'back'>('both');
@@ -94,6 +126,10 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     message: string;
   } | null>(null);
   const exportStageRef = useRef<HTMLDivElement | null>(null);
+  const overridesRef = useRef<Partial<FlyerConfig>>(overrides);
+  const saveTimerRef = useRef<number | null>(null);
+  const hasPendingSaveRef = useRef(false);
+  const hasUserEditsRef = useRef(false);
 
   const config = useMemo(
     () => mergeFlyerConfig(DEFAULT_FREEDOM_FEST_FLYER, overrides),
@@ -107,17 +143,84 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
 
   const pdfSpec = useMemo(() => getFlyerPdfSpec(config), [config]);
 
-  useEffect(() => {
+  const persistOverridesToWorkspace = async (
+    next: Partial<FlyerConfig>,
+    keepalive = false
+  ): Promise<void> => {
     try {
-      if (Object.keys(overrides).length === 0) {
-        window.localStorage.removeItem(OVERRIDES_STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(overrides));
+      const res = await fetch('/api/flyer/overrides', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(next),
+        keepalive,
+      });
+      if (res.ok) {
+        clearLocalStorageOverrides();
+        return;
       }
     } catch {
-      // Ignore storage quota errors
+      // Static build without Express backend — fall back to localStorage
     }
-  }, [overrides]);
+    saveLocalStorageOverrides(next);
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadFromWorkspace = async () => {
+      try {
+        const res = await fetch('/api/flyer/overrides', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = (await res.json()) as {
+            overrides?: Partial<FlyerConfig> | null;
+            source?: string;
+          };
+          if (!cancelled && !hasUserEditsRef.current && payload.source === 'file' && payload.overrides) {
+            overridesRef.current = payload.overrides;
+            setOverrides(payload.overrides);
+            clearLocalStorageOverrides();
+            return;
+          }
+          if (payload.source === 'file') {
+            return;
+          }
+        }
+      } catch {
+        // Static build fallback
+      }
+
+      if (!cancelled && !hasUserEditsRef.current) {
+        const local = loadLocalStorageOverrides();
+        if (Object.keys(local).length > 0) {
+          const merged = { ...getBundledOverrides(), ...local };
+          overridesRef.current = merged;
+          setOverrides(merged);
+        }
+      }
+    };
+
+    void loadFromWorkspace();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    const flushPendingSave = () => {
+      if (!hasPendingSaveRef.current) return;
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+      hasPendingSaveRef.current = false;
+      void persistOverridesToWorkspace(overridesRef.current, true);
+    };
+
+    window.addEventListener('pagehide', flushPendingSave);
+    return () => {
+      window.removeEventListener('pagehide', flushPendingSave);
+      flushPendingSave();
+    };
+  }, []);
 
   useEffect(() => {
     if (!exportStatus) return;
@@ -181,8 +284,35 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     return { w, h, css: `@page { size: ${w}mm ${h}mm; margin: 0; }` };
   }, [pdfSpec.widthMm, pdfSpec.heightMm]);
 
+  const commitOverrides = (
+    updater: (prev: Partial<FlyerConfig>) => Partial<FlyerConfig>,
+    immediate = false
+  ) => {
+    const next = updater(overridesRef.current);
+    overridesRef.current = next;
+    hasUserEditsRef.current = true;
+    setOverrides(next);
+
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+
+    if (immediate) {
+      hasPendingSaveRef.current = false;
+      void persistOverridesToWorkspace(next);
+    } else {
+      hasPendingSaveRef.current = true;
+      saveTimerRef.current = window.setTimeout(() => {
+        saveTimerRef.current = null;
+        hasPendingSaveRef.current = false;
+        void persistOverridesToWorkspace(overridesRef.current);
+      }, 200);
+    }
+  };
+
   const updateField = <K extends keyof FlyerConfig>(key: K, value: FlyerConfig[K]) => {
-    setOverrides((prev) => updateFlyerOverride(prev, DEFAULT_FREEDOM_FEST_FLYER, key, value));
+    commitOverrides((prev) => updateFlyerOverride(prev, DEFAULT_FREEDOM_FEST_FLYER, key, value));
   };
 
   const updatePillar = (index: number, patch: Partial<FlyerPillar>) => {
@@ -254,7 +384,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   };
 
   const handleReset = () => {
-    setOverrides({});
+    commitOverrides(() => ({}), true);
   };
 
   const showFront = previewSide === 'both' || previewSide === 'front';

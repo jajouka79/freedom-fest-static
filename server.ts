@@ -2,6 +2,7 @@ import express from 'express';
 import type { Request, Response } from 'express';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
+import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 
@@ -221,7 +222,7 @@ async function startServer() {
   const PORT = parseInt(process.env.PORT || '3000', 10);
   const isProduction = process.env.NODE_ENV === 'production';
 
-  app.use(express.json());
+  app.use(express.json({ limit: '5mb' }));
 
   // 1. Live Cached Ticket Proxy Endpoint
   app.get('/api/billetto/tickets', async (_req: Request, res: Response) => {
@@ -336,6 +337,107 @@ async function startServer() {
     } catch (err) {
       console.warn('[Logo Asset Proxy] Failed to load logo:', err);
       return res.status(502).json({ error: 'Logo asset unavailable' });
+    }
+  });
+
+  // 5. Dev-only Workspace Persistence for A5 Flyer Studio overrides (tracked in git)
+  const FLYER_OVERRIDES_PATH = path.resolve(__dirname, 'src/flyer/flyerOverrides.json');
+  const ALLOWED_FLYER_OVERRIDE_KEYS = new Set([
+    'theme',
+    'sideMode',
+    'logoScale',
+    'topBannerLeft',
+    'topBannerRight',
+    'heroLine1',
+    'heroLine2',
+    'heroLine3',
+    'tickerDates',
+    'tickerTagline',
+    'pillars',
+    'earlyBirdTitle',
+    'earlyBirdPrice',
+    'earlyBirdDetails',
+    'dayTicketsTitle',
+    'dayTicketsPrice',
+    'dayTicketsDetails',
+    'glampingTitle',
+    'glampingPrice',
+    'glampingDetails',
+    'showGlampingPhoto',
+    'backAnniversaryBadge',
+    'backHeadlinePrefix',
+    'backHeadlineHighlight',
+    'backHeadlineSuffix',
+    'backHeadlineOutline',
+    'backIntro',
+    'showPortraits',
+    'artistsHeading',
+    'artistCards',
+    'artistNames',
+    'speakersHeading',
+    'speakerCards',
+    'speakerNames',
+    'websiteUrl',
+    'ticketUrl',
+    'qrCaption',
+    'stallsNotice',
+    'contactEmail',
+    'footerCopyright',
+    'includeBleed',
+    'showCropMarks',
+    'showSafeGuides',
+  ]);
+
+  const sanitizeFlyerOverridesPayload = (input: unknown): Record<string, unknown> | null => {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+      return null;
+    }
+    const clean: Record<string, unknown> = {};
+    for (const key of ALLOWED_FLYER_OVERRIDE_KEYS) {
+      if (Object.prototype.hasOwnProperty.call(input, key)) {
+        const val = (input as Record<string, unknown>)[key];
+        if (val !== undefined) {
+          clean[key] = val;
+        }
+      }
+    }
+    return clean;
+  };
+
+  app.get('/api/flyer/overrides', async (_req: Request, res: Response) => {
+    if (isProduction) {
+      return res.json({ overrides: null, source: 'static' });
+    }
+    try {
+      const raw = await fs.readFile(FLYER_OVERRIDES_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      const clean = sanitizeFlyerOverridesPayload(parsed) ?? {};
+      res.setHeader('Cache-Control', 'no-store');
+      return res.json({ overrides: clean, source: 'file' });
+    } catch (err: any) {
+      if (err?.code === 'ENOENT') {
+        return res.json({ overrides: {}, source: 'file' });
+      }
+      console.warn('[Flyer Overrides] Failed to read file:', err);
+      return res.status(500).json({ error: 'Unable to read flyer overrides' });
+    }
+  });
+
+  app.put('/api/flyer/overrides', async (req: Request, res: Response) => {
+    if (isProduction) {
+      return res.status(403).json({ error: 'Workspace file persistence is only available in development mode' });
+    }
+    const clean = sanitizeFlyerOverridesPayload(req.body);
+    if (!clean) {
+      return res.status(400).json({ error: 'Invalid flyer overrides payload' });
+    }
+    try {
+      const serialized = `${JSON.stringify(clean, null, 2)}\n`;
+      await fs.writeFile(FLYER_OVERRIDES_PATH, serialized, 'utf8');
+      return res.json({ ok: true, overrides: clean });
+    } catch (err) {
+      console.error('[Flyer Overrides] Failed to write file:', err);
+      return res.status(500).json({ error: 'Unable to write flyer overrides' });
     }
   });
 
