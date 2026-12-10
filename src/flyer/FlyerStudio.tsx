@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { FLYER_CONTENT } from './flyerContent';
 import bundledFlyerOverrides from './flyerOverrides.json';
-import { FlyerSheet } from './FlyerSheet';
+import { ChristianCrossSvg, FLYER_CROSS_OPTIONS, FlyerSheet } from './FlyerSheet';
 import { exportFlyerPagesToPdf } from './pdfExport';
 import { getFlyerPdfSpec } from './pdfSpec';
 import {
@@ -1188,6 +1188,114 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                         </div>
                       ))}
                   </div>
+                </div>
+
+                {/* Sunday Morning Prayers Box Controls */}
+                <div className="border-t border-[#1a3b8b] pt-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
+                      Sunday Morning Prayers
+                    </h2>
+                    <label className="inline-flex items-center gap-1.5 text-xs text-slate-200 cursor-pointer">
+                      <span>Show</span>
+                      <input
+                        type="checkbox"
+                        checked={config.showSundayPrayers}
+                        onChange={(e) => updateField('showSundayPrayers', e.target.checked)}
+                        className="h-4 w-4 accent-[#C8102E] cursor-pointer"
+                      />
+                    </label>
+                  </div>
+
+                  {config.showSundayPrayers && (
+                    <div className="space-y-3">
+                      <div>
+                        <div className="block text-xs text-slate-300 mb-1.5">Cross Emblem</div>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          {FLYER_CROSS_OPTIONS.map((opt) => {
+                            const active = config.sundayPrayersIcon === opt.id;
+                            const isWhiteCross = opt.id === 'st-james';
+                            return (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => updateField('sundayPrayersIcon', opt.id)}
+                                aria-pressed={active}
+                                className={`flex ${
+                                  isWhiteCross
+                                    ? 'col-span-3 flex-row items-center justify-start gap-2.5 px-2 py-1.5'
+                                    : 'flex-col items-center gap-1 p-1.5'
+                                } border transition-colors cursor-pointer ${
+                                  active
+                                    ? 'bg-[#C8102E] border-white text-white'
+                                    : 'bg-[#000B26] border-[#1a3b8b] hover:border-white/70 text-slate-200'
+                                }`}
+                              >
+                                <div
+                                  className={`w-9 h-9 flex items-center justify-center overflow-hidden shrink-0 border ${
+                                    isWhiteCross
+                                      ? 'bg-white border-[#C8102E]'
+                                      : 'border-[#FBBF24]/70'
+                                  }`}
+                                  style={
+                                    isWhiteCross
+                                      ? undefined
+                                      : {
+                                          background:
+                                            'radial-gradient(circle at 50% 42%, #e11d38 0%, #8f0a1f 100%)',
+                                        }
+                                  }
+                                >
+                                  <ChristianCrossSvg
+                                    variant={opt.id}
+                                    className={
+                                      isWhiteCross
+                                        ? 'w-full h-full object-contain p-0.5'
+                                        : 'w-7 h-7'
+                                    }
+                                  />
+                                </div>
+                                <span className="text-[10px] font-headline font-bold uppercase tracking-tight leading-none whitespace-nowrap">
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="flyer-sunday-prayers-title"
+                          className="block text-xs text-slate-300 mb-1"
+                        >
+                          Box Heading
+                        </label>
+                        <input
+                          id="flyer-sunday-prayers-title"
+                          type="text"
+                          value={config.sundayPrayersTitle}
+                          onChange={(e) => updateField('sundayPrayersTitle', e.target.value)}
+                          className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="flyer-sunday-prayers-text"
+                          className="block text-xs text-slate-300 mb-1"
+                        >
+                          Prayers Text
+                        </label>
+                        <textarea
+                          id="flyer-sunday-prayers-text"
+                          rows={3}
+                          value={config.sundayPrayersText}
+                          onChange={(e) => updateField('sundayPrayersText', e.target.value)}
+                          className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none resize-none leading-snug"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </>
             )}

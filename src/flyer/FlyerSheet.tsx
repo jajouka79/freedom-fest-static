@@ -4,12 +4,22 @@ import { FestivalLogo, StGeorgeCrossSvg } from '../components/BritishFlags';
 import { getFlyerRosterLayout } from './configMerge';
 import { FLYER_CONTENT } from './flyerContent';
 import { QrSvg } from './QrSvg';
-import { FlyerConfig, FlyerPillarIcon } from './types';
+import { FlyerConfig, FlyerCrossStyle, FlyerPillarIcon } from './types';
 
 interface FlyerSheetProps {
   config: FlyerConfig;
   side: 'front' | 'back';
 }
+
+export const FLYER_CROSS_OPTIONS: { id: FlyerCrossStyle; label: string }[] = [
+  { id: 'st-james', label: 'Red Cross (White)' },
+  { id: 'gothic', label: 'Gothic Flare' },
+  { id: 'minimal', label: 'Street Minimal' },
+  { id: 'crown', label: 'Crown & Cross' },
+  { id: 'radiant', label: 'Sunburst' },
+  { id: 'celtic', label: 'Celtic Heritage' },
+  { id: 'stencil', label: 'Stencil Cut' },
+];
 
 function PillarIconSvg({ icon, index }: { icon?: FlyerPillarIcon; index: number }) {
   const cls = 'w-[5.8mm] h-[5.8mm]';
@@ -19,6 +29,176 @@ function PillarIconSvg({ icon, index }: { icon?: FlyerPillarIcon; index: number 
   if (resolved === 'music') return <Music className={cls} strokeWidth={2.2} aria-hidden="true" />;
   if (resolved === 'laugh') return <Laugh className={cls} strokeWidth={2.2} aria-hidden="true" />;
   return <Tent className={cls} strokeWidth={2.2} aria-hidden="true" />;
+}
+
+export function ChristianCrossSvg({
+  variant = 'st-james',
+  className,
+}: {
+  variant?: FlyerCrossStyle;
+  className?: string;
+}) {
+  if (variant === 'st-james') {
+    return (
+      <img
+        src="/assets/aistudio/image_195946d6.png"
+        alt="Christian cross emblem"
+        referrerPolicy="no-referrer"
+        className={className ?? 'w-full h-full object-contain'}
+      />
+    );
+  }
+
+  if (variant === 'gothic') {
+    // Flared Old-English / luxury Christian streetwear gothic cross with faceted inner bevel
+    return (
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+        <path
+          d="M33 7.5L40 15C37.5 19.2 37.5 22.5 37.5 24C39 24 42.5 24 47.5 21L56 27.5L47.5 34C42.5 31 39 31 37.5 31C37.5 36.5 38 45.5 41 53.5L33 59L25 53.5C28 45.5 28.5 36.5 28.5 31C27 31 23.5 31 18.5 34L10 27.5L18.5 21C23.5 24 27 24 28.5 24C28.5 22.5 28.5 19.2 26 15L33 7.5Z"
+          fill="#000B26"
+          opacity="0.55"
+        />
+        <path
+          d="M32 6L39 13.5C36.5 17.7 36.5 21 36.5 22.5C38 22.5 41.5 22.5 46.5 19.5L55 26L46.5 32.5C41.5 29.5 38 29.5 36.5 29.5C36.5 35 37 44 40 52L32 57.5L24 52C27 44 27.5 35 27.5 29.5C26 29.5 22.5 29.5 17.5 32.5L9 26L17.5 19.5C22.5 22.5 26 22.5 27.5 22.5C27.5 21 27.5 17.7 25 13.5L32 6Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M32 10.5V53M14 26H50"
+          stroke="#FBBF24"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <polygon points="32,21 36.5,26 32,31 27.5,26" fill="#C8102E" stroke="#FFFFFF" strokeWidth="1.1" />
+      </svg>
+    );
+  }
+
+  if (variant === 'minimal') {
+    // Heavy architectural streetwear cross (clean 90-degree geometric proportions + inner gold line)
+    return (
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+        <path
+          d="M27.5 9.5H38.5V21.5H52.5V31.5H38.5V56.5H27.5V31.5H13.5V21.5H27.5V9.5Z"
+          fill="#000B26"
+          opacity="0.55"
+        />
+        <path
+          d="M26 8H38V20H52V30H38V55H26V30H12V20H26V8Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M29.5 11.5H34.5V23H48.5V27H34.5V51.5H29.5V27H15.5V23H29.5V11.5Z"
+          stroke="#000B26"
+          strokeWidth="1.4"
+          opacity="0.32"
+        />
+        <rect x="30.2" y="13" width="3.6" height="36" fill="#F59E0B" opacity="0.9" />
+        <rect x="17" y="23.2" width="30" height="3.6" fill="#F59E0B" opacity="0.9" />
+      </svg>
+    );
+  }
+
+  if (variant === 'crown') {
+    // Tapered modern faith cross encircled by an intertwined Crown of Thorns
+    return (
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+        <circle cx="32" cy="25" r="14.5" stroke="#000B26" strokeWidth="3.5" opacity="0.45" />
+        <path
+          d="M29.5 8H34.5L36 21H49V26.5L36 27.5L34.5 55H29.5L28 27.5L15 26.5V21H28L29.5 8Z"
+          fill="#FFFFFF"
+        />
+        <circle cx="32" cy="24" r="14" stroke="#FBBF24" strokeWidth="2.4" />
+        <circle cx="32" cy="24" r="11.5" stroke="#FDE68A" strokeWidth="1.2" strokeDasharray="4 3" />
+        {/* Sharp thorns around the ring */}
+        <path
+          d="M20 14L15 10M44 14L49 10M46 25L52 24M43 35L48 39M21 35L16 39M18 25L12 24"
+          stroke="#FBBF24"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (variant === 'celtic') {
+    // British / Anglo-Saxon Celtic High Cross with woven heritage ring
+    return (
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+        <circle cx="32" cy="24" r="14.5" stroke="#000B26" strokeWidth="5.5" opacity="0.45" />
+        <circle cx="32" cy="24" r="14" stroke="#FBBF24" strokeWidth="4.2" />
+        <circle cx="32" cy="24" r="14" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="5 3" />
+        <path
+          d="M27.5 7H36.5L35 19H50V29H35L37 56H27L29 29H14V19H29L27.5 7Z"
+          fill="#FFFFFF"
+        />
+        <circle cx="32" cy="24" r="4.5" fill="#C8102E" stroke="#FBBF24" strokeWidth="1.6" />
+        <circle cx="32" cy="24" r="1.6" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+
+  if (variant === 'stencil') {
+    // Bold chamfered streetwear stencil cross with crisp negative-space split channels
+    return (
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+        {/* Top vertical bar */}
+        <polygon points="28,7 36,7 38,10 38,20 26,20 26,10" fill="#FFFFFF" />
+        {/* Bottom vertical bar */}
+        <polygon points="26,30 38,30 38,53 35,57 29,57 26,53" fill="#FFFFFF" />
+        {/* Left horizontal wing */}
+        <polygon points="10,22 13,19 24,19 24,31 13,31 10,28" fill="#FFFFFF" />
+        {/* Right horizontal wing */}
+        <polygon points="40,19 51,19 54,22 54,28 51,31 40,31" fill="#FFFFFF" />
+        {/* Center gold core block */}
+        <polygon points="29,22 35,22 36.5,25 35,28 29,28 27.5,25" fill="#FBBF24" />
+      </svg>
+    );
+  }
+
+  // Default: 'radiant' sunburst heritage cross
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <g stroke="#FDE68A" strokeWidth="1.6" strokeLinecap="round" opacity="0.55">
+        <line x1="32" y1="23" x2="14" y2="9" />
+        <line x1="32" y1="23" x2="50" y2="9" />
+        <line x1="32" y1="23" x2="10" y2="36" />
+        <line x1="32" y1="23" x2="54" y2="36" />
+        <line x1="32" y1="23" x2="20" y2="45" />
+        <line x1="32" y1="23" x2="44" y2="45" />
+      </g>
+      <circle
+        cx="32"
+        cy="23"
+        r="12"
+        stroke="#FBBF24"
+        strokeWidth="1.4"
+        strokeDasharray="2.5 2.5"
+        opacity="0.7"
+      />
+      <path
+        d="M28.5 8.5H37.5V19.5H50.5V28.5H37.5V54.5H42.5V58.5H23.5V54.5H28.5V28.5H15.5V19.5H28.5V8.5Z"
+        fill="#000B26"
+        opacity="0.6"
+      />
+      <path
+        d="M27.5 7H36.5V18H49.5V27H36.5V53H41.5V57H22.5V53H27.5V27H14.5V18H27.5V7Z"
+        fill="#FFFFFF"
+      />
+      <path
+        d="M32 10.5V52M18 22.5H46"
+        stroke="#F59E0B"
+        strokeWidth="2.2"
+        strokeLinecap="square"
+      />
+      <circle cx="32" cy="22.5" r="2.4" fill="#C8102E" stroke="#FFFFFF" strokeWidth="1.1" />
+    </svg>
+  );
 }
 
 export function FlyerSheet({ config, side }: FlyerSheetProps) {
@@ -610,6 +790,95 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                   </div>
                 )
               )}
+
+              {config.showSundayPrayers &&
+                (() => {
+                  const cols = rosterLayout.columns;
+                  const remainder = config.speakerCards.length % cols;
+                  const spanCount = remainder === 0 ? cols : cols - remainder;
+                  const spanClass =
+                    spanCount === 1
+                      ? 'col-span-1'
+                      : spanCount === 2
+                      ? 'col-span-2'
+                      : spanCount === 3
+                      ? 'col-span-3'
+                      : 'col-span-full';
+                  const iconBoxSize = isNormal
+                    ? 'w-[20mm] h-[20mm]'
+                    : isBalanced
+                    ? 'w-[19mm] h-[19mm]'
+                    : 'w-[14.5mm] h-[14.5mm]';
+                  const prayerShadow =
+                    config.speakerCards.length % 2 === 0
+                      ? '3px 3px 0px #C8102E'
+                      : '3px 3px 0px #000B26';
+
+                  const isWhiteCrossBox = config.sundayPrayersIcon === 'st-james';
+
+                  return (
+                    <div
+                      className={`${spanClass} border-2 flex items-center ${cardPad} ${
+                        isWhite ? 'bg-white border-[#011A53]' : 'bg-[#000B26] border-white'
+                      }`}
+                      style={{
+                        boxShadow: prayerShadow,
+                      }}
+                    >
+                      <div
+                        className={`${iconBoxSize} shrink-0 flex items-center justify-center overflow-hidden border ${
+                          isWhiteCrossBox
+                            ? isWhite
+                              ? 'bg-white border-[#011A53]'
+                              : 'bg-white border-[#C8102E]'
+                            : isWhite
+                            ? 'border-[#011A53]'
+                            : 'border-[#FBBF24]/80'
+                        }`}
+                        style={
+                          isWhiteCrossBox
+                            ? undefined
+                            : {
+                                background:
+                                  'radial-gradient(circle at 50% 42%, #e11d38 0%, #8f0a1f 100%)',
+                              }
+                        }
+                      >
+                        <ChristianCrossSvg
+                          variant={config.sundayPrayersIcon}
+                          className={
+                            isWhiteCrossBox
+                              ? 'w-full h-full object-contain p-[0.6mm]'
+                              : 'w-[84%] h-[84%]'
+                          }
+                        />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div
+                          className={`font-headline font-black ${
+                            isNormal ? 'text-[10.5pt]' : isBalanced ? 'text-[10pt]' : 'text-[8.8pt]'
+                          } uppercase tracking-tight leading-[1.06] ${
+                            isWhite ? 'text-[#011A53]' : 'text-white'
+                          }`}
+                        >
+                          {config.sundayPrayersTitle}
+                        </div>
+                        {config.sundayPrayersText && (
+                          <p
+                            className={`font-body font-semibold ${
+                              isNormal ? 'text-[9pt]' : isBalanced ? 'text-[8.8pt]' : 'text-[7.5pt]'
+                            } leading-[1.2] mt-[0.8mm] ${
+                              isWhite ? 'text-slate-700' : 'text-slate-100'
+                            }`}
+                          >
+                            {config.sundayPrayersText}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
             </div>
           </div>
         </div>

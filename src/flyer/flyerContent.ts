@@ -77,5 +77,8 @@ export const FLYER_CONTENT = {
     moreToComeLabel: '+ MORE TO COME',
     extraArtistBoxPrefix: 'Please send to',
     extraArtistBoxText: 'Andrew Lawrence, Katie Hopkins, Leo Kearse, Nicholas De Santo',
+    sundayPrayersTitle: 'SUNDAY MORNING PRAYERS',
+    sundayPrayersText:
+      'Gather beneath the open Leicestershire sky for Sunday morning prayer, quiet reflection, and thanksgiving for faith, family, and freedom.',
   },
 } as const;

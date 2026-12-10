@@ -2,6 +2,14 @@ export type FlyerThemeId = 'website-royal' | 'print-white';
 export type FlyerSideMode = 'double-sided' | 'front-only';
 
 export type FlyerPillarIcon = 'mic' | 'music' | 'laugh' | 'tent';
+export type FlyerCrossStyle =
+  | 'st-james'
+  | 'gothic'
+  | 'minimal'
+  | 'crown'
+  | 'radiant'
+  | 'celtic'
+  | 'stencil';
 
 export interface FlyerPillar {
   title: string;
@@ -62,6 +70,10 @@ export interface FlyerConfig {
   speakersHeading: string;
   speakerCards: FlyerRosterCard[];
   speakerNames: string[];
+  showSundayPrayers: boolean;
+  sundayPrayersIcon: FlyerCrossStyle;
+  sundayPrayersTitle: string;
+  sundayPrayersText: string;
 
   // Prominent website, QR & footer
   websiteUrl: string;

@@ -69,6 +69,10 @@ export const DEFAULT_FREEDOM_FEST_FLYER: FlyerConfig = {
     imagePositionClass: s.imagePositionClass ?? 'object-top',
   })),
   speakerNames: PUBLISHED_SPEAKERS.map((s) => (s.alias ? `${s.title} (${s.alias})` : s.title)),
+  showSundayPrayers: true,
+  sundayPrayersIcon: 'st-james',
+  sundayPrayersTitle: FLYER_CONTENT.back.sundayPrayersTitle,
+  sundayPrayersText: FLYER_CONTENT.back.sundayPrayersText,
 
   websiteUrl: FLYER_CONTENT.front.dock.websiteUrl,
   ticketUrl: FLYER_CONTENT.front.dock.ticketUrl,
