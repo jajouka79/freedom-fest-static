@@ -628,7 +628,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
       {!isWhite && side === 'front' && (
         <>
           <div className="absolute inset-0 union-jack-hero-bg pointer-events-none" />
-          <div className="absolute inset-0 grid-overlay opacity-35 pointer-events-none" />
+          <div className="absolute inset-0 xgrid-overlay opacity-35 pointer-events-none" />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
