@@ -477,6 +477,22 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                   </h2>
 
                   <div>
+                    <label
+                      htmlFor="flyer-back-birthday-text"
+                      className="block text-xs text-slate-300 mb-1"
+                    >
+                      Birthday Banner Text
+                    </label>
+                    <input
+                      id="flyer-back-birthday-text"
+                      type="text"
+                      value={config.backAnniversaryBadge}
+                      onChange={(e) => updateField('backAnniversaryBadge', e.target.value)}
+                      className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
                     <label className="block text-xs text-slate-300 mb-1">
                       Artists Heading
                     </label>

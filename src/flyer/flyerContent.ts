@@ -52,7 +52,7 @@ export const FLYER_CONTENT = {
       dayTicketsDetails: 'Friday, Saturday, Sunday single day festival entry.',
       glampingTitle: 'GLAMPING & BELL TENTS',
       glampingPrice: 'TBA',
-      glampingDetails: 'Pre-pitched spacious bell tents, quiet camping option.',
+      glampingDetails: 'Pre-pitched spacious bell tents.',
     },
     dock: {
       badgeLabel: 'TICKETS AND MORE INFO',
@@ -65,6 +65,7 @@ export const FLYER_CONTENT = {
   },
 
   back: {
+    anniversaryBadge: "Celebrating England's 1100th Birthday July 2027",
     headlinePrefix: 'FREEDOM IS OUR',
     headlineHighlight: 'INHERITANCE.',
     headlineSuffix: 'PRESERVING IT IS OUR',

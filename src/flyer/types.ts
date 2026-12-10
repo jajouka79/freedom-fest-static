@@ -37,6 +37,7 @@ export interface FlyerConfig {
   showGlampingPhoto: boolean;
 
   // Back manifesto & lineup
+  backAnniversaryBadge: string;
   backHeadlinePrefix: string;
   backHeadlineHighlight: string;
   backHeadlineSuffix: string;

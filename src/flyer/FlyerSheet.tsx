@@ -1,4 +1,4 @@
-import { Laugh, Mic, Music, Tent } from 'lucide-react';
+import { Cake, Laugh, Mic, Music, PartyPopper, Tent } from 'lucide-react';
 import glampingBellTentsImg from '../assets/images/glamping_bell_tents_1796793436990.jpg';
 import { FestivalLogo, StGeorgeCrossSvg } from '../components/BritishFlags';
 import { getFlyerRosterLayout } from './configMerge';
@@ -98,7 +98,10 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
 
         {/* Festival Dates Red Box */}
         <div className="bg-[#C8102E] border-2 border-white shadow-[4px_4px_0px_#000B26] px-[3mm] py-[1.6mm] text-center">
-          <div className="font-headline font-black text-[14.5pt] tracking-wider uppercase text-white leading-none">
+          <div
+            className="font-headline font-black text-[14.5pt] tracking-wider uppercase text-white leading-none"
+            style={{ textShadow: '2px 2px 0px #000B26' }}
+          >
             {config.tickerDates}
           </div>
         </div>
@@ -110,6 +113,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               className={`font-body text-[12pt] leading-[1.18] w-full font-semibold ${
                 isWhite ? 'text-[#011A53]' : 'text-white'
               }`}
+              style={isWhite ? undefined : { textShadow: '1.5px 1.5px 0px #000B26' }}
             >
               {config.backIntro}
             </p>
@@ -197,7 +201,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               </div>
               <div
                 className={`font-headline font-black text-[16pt] leading-none my-[0.7mm] ${
-                  isWhite ? 'text-[#C8102E]' : 'text-slate-100'
+                  isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                 }`}
               >
                 {config.dayTicketsPrice}
@@ -222,12 +226,12 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             style={{ boxShadow: '3px 3px 0px #000B26' }}
           >
             {config.showGlampingPhoto && (
-              <div className="relative h-[8mm] w-full overflow-hidden border-b border-[#1a3b8b] bg-[#000B26] shrink-0">
+              <div className="relative h-[14mm] w-full overflow-hidden border-b border-[#1a3b8b] bg-[#000B26] shrink-0">
                 <img
                   src={glampingBellTentsImg}
                   alt="Canvas bell tents in a Leicestershire meadow"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover filter grayscale contrast-125"
+                  className="w-full h-full object-cover object-[50%_58%] filter grayscale contrast-125"
                 />
               </div>
             )}
@@ -309,43 +313,43 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
     const isBalanced = rosterLayout.density === 'balanced';
 
     const backContainerPad = isNormal
-      ? 'px-[6mm] py-[5.2mm] gap-[4.2mm]'
+      ? 'px-[4.4mm] py-[4mm] gap-[2.8mm]'
       : isBalanced
-      ? 'px-[5.5mm] py-[4.8mm] gap-[3.8mm]'
-      : 'px-[5mm] py-[4mm] gap-[2.8mm]';
-    const headerPad = isNormal ? 'pb-[2.8mm]' : isBalanced ? 'pb-[2.4mm]' : 'pb-[1.8mm]';
-    const sectionHeaderMb = isNormal ? 'mb-[2.6mm]' : isBalanced ? 'mb-[2.2mm]' : 'mb-[1.6mm]';
-    const cardGridGap = isNormal ? 'gap-[2.6mm]' : isBalanced ? 'gap-[2.3mm]' : 'gap-[1.7mm]';
+      ? 'px-[4.2mm] py-[3.8mm] gap-[2.4mm]'
+      : 'px-[4mm] py-[3.4mm] gap-[2.2mm]';
+    const headerPad = isNormal ? 'pb-[2.2mm]' : isBalanced ? 'pb-[1.8mm]' : 'pb-[1.5mm]';
+    const sectionHeaderMb = isNormal ? 'mb-[2mm]' : isBalanced ? 'mb-[1.6mm]' : 'mb-[1.4mm]';
+    const cardGridGap = isNormal ? 'gap-[2mm]' : isBalanced ? 'gap-[1.7mm]' : 'gap-[1.5mm]';
     const cardPad = isNormal
-      ? 'gap-[2.2mm] p-[2mm]'
+      ? 'gap-[1.8mm] p-[1.5mm]'
       : isBalanced
-      ? 'gap-[2mm] p-[1.75mm]'
-      : 'gap-[1.5mm] p-[1.3mm]';
+      ? 'gap-[1.6mm] p-[1.4mm]'
+      : 'gap-[1.3mm] p-[1.2mm]';
     const artistThumbClass = isNormal
-      ? 'w-[19.5mm] h-[19.5mm]'
+      ? 'w-[22mm] h-[22mm]'
       : isBalanced
-      ? 'w-[17.5mm] h-[17.5mm]'
-      : 'w-[13.5mm] h-[13.5mm]';
+      ? 'w-[20.5mm] h-[21.5mm]'
+      : 'w-[15.5mm] h-[15.5mm]';
     const speakerThumbClass = isNormal
-      ? 'w-[19.5mm] h-[20.5mm]'
+      ? 'w-[22mm] h-[23mm]'
       : isBalanced
-      ? 'w-[17.5mm] h-[18mm]'
-      : 'w-[13.5mm] h-[14mm]';
+      ? 'w-[20.5mm] h-[22mm]'
+      : 'w-[15.5mm] h-[16mm]';
     const artistTitleClass = isNormal
-      ? 'text-[9.2pt]'
+      ? 'text-[9.5pt]'
       : isBalanced
-      ? 'text-[8.6pt]'
-      : 'text-[7.6pt]';
+      ? 'text-[9pt]'
+      : 'text-[8pt]';
     const speakerTitleClass = isNormal
       ? 'text-[9.6pt]'
       : isBalanced
       ? 'text-[9pt]'
-      : 'text-[7.8pt]';
+      : 'text-[8.2pt]';
     const subtitleTextClass = isNormal
-      ? 'text-[7.7pt]'
+      ? 'text-[9pt]'
       : isBalanced
-      ? 'text-[7.2pt]'
-      : 'text-[6.6pt]';
+      ? 'text-[9pt]'
+      : 'text-[7.2pt]';
 
     return (
       <div className="relative h-full w-full flex flex-col justify-between">
@@ -356,26 +360,30 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               isWhite ? 'border-[#011A53]/25' : 'border-[#1a3b8b]'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 mb-[1.6mm]">
-              <div className="flex items-center gap-[2mm] shrink-0">
-                <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.12em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
-                  {FLYER_CONTENT.brand.name} {FLYER_CONTENT.brand.year}
-                </span>
-                <div className="w-[9mm] h-[4.4mm] border border-white overflow-hidden shrink-0">
-                  <StGeorgeCrossSvg />
-                </div>
-              </div>
-              <span
-                className={`font-mono text-[8.2pt] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
-                  isWhite ? 'text-[#011A53]' : 'text-slate-200'
+            <div className="flex items-center justify-between gap-[2mm] mb-[1.8mm]">
+              <div
+                className={`w-[11.5mm] h-[5.8mm] border overflow-hidden shrink-0 ${
+                  isWhite ? 'border-[#011A53]' : 'border-white'
                 }`}
               >
-                {config.tickerDates}
+                <StGeorgeCrossSvg />
+              </div>
+              <span className="inline-flex items-center gap-[1.5mm] whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.06em] leading-none px-[2.2mm] py-[1mm] border border-white">
+                <Cake className="w-[3.4mm] h-[3.4mm] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                <span>{config.backAnniversaryBadge}</span>
+                <PartyPopper className="w-[3.4mm] h-[3.4mm] shrink-0" strokeWidth={2.2} aria-hidden="true" />
               </span>
+              <div
+                className={`w-[11.5mm] h-[5.8mm] border overflow-hidden shrink-0 ${
+                  isWhite ? 'border-[#011A53]' : 'border-white'
+                }`}
+              >
+                <StGeorgeCrossSvg />
+              </div>
             </div>
 
             <h2
-              className={`font-headline font-black uppercase tracking-tight leading-[1.08] ${
+              className={`text-center font-headline font-black uppercase tracking-tight leading-[1.08] ${
                 isNormal ? 'text-[15.5pt]' : 'text-[14.5pt]'
               } ${isWhite ? 'text-[#011A53]' : 'text-white'}`}
             >
@@ -449,7 +457,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                         {artist.title}
                       </div>
                       <div
-                        className={`font-mono ${subtitleTextClass} font-bold uppercase leading-[1.15] mt-[0.7mm] ${
+                        className={`font-mono ${subtitleTextClass} font-bold uppercase tracking-tight leading-[1.12] mt-[0.5mm] ${
                           artist.alias
                             ? isWhite
                               ? 'text-[#C8102E]'
@@ -541,7 +549,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                       </div>
                       {speaker.alias && (
                         <div
-                          className={`font-mono ${subtitleTextClass} font-bold uppercase leading-[1.15] mt-[0.7mm] ${
+                          className={`font-mono ${subtitleTextClass} font-bold uppercase tracking-tight leading-[1.12] mt-[0.5mm] ${
                             isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                           }`}
                         >

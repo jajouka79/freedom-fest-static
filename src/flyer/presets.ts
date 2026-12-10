@@ -36,6 +36,7 @@ export const DEFAULT_FREEDOM_FEST_FLYER: FlyerConfig = {
   glampingDetails: FLYER_CONTENT.front.tickets.glampingDetails,
   showGlampingPhoto: true,
 
+  backAnniversaryBadge: FLYER_CONTENT.back.anniversaryBadge,
   backHeadlinePrefix: FLYER_CONTENT.back.headlinePrefix,
   backHeadlineHighlight: FLYER_CONTENT.back.headlineHighlight,
   backHeadlineSuffix: FLYER_CONTENT.back.headlineSuffix,
