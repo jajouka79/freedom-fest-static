@@ -21,18 +21,20 @@ import { ArtistDetailProfile } from './data/types';
 import { ProtocolDocument } from './data/protocols';
 import { FlyerStudio } from './flyer/FlyerStudio';
 
+function isFlyerRoute(): boolean {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const cleanPath = window.location.pathname.replace(/\/+$/, '');
+    return params.get('view') === 'flyer' || cleanPath === '/flyer';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
-  const [activeView, setActiveView] = useState<'flyer' | 'site'>(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('view') === 'flyer' || window.location.pathname === '/flyer') {
-        return 'flyer';
-      }
-      return 'site';
-    } catch {
-      return 'site';
-    }
-  });
+  const [activeView, setActiveView] = useState<'flyer' | 'site'>(() =>
+    isFlyerRoute() ? 'flyer' : 'site'
+  );
   const [unlocked, setUnlocked] = useState<boolean>(() => {
     try {
       return window.sessionStorage.getItem(ACCESS_STORAGE_KEY) === '1';
@@ -75,17 +77,34 @@ export default function App() {
     };
   }, [anyModalOpen]);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(isFlyerRoute() ? 'flyer' : 'site');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleOpenFestivalSite = () => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('view');
+      if (url.pathname.replace(/\/+$/, '') === '/flyer') {
+        url.pathname = '/';
+      }
+      window.history.pushState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch {
+      // Ignore history API errors
+    }
+    setActiveView('site');
+  };
+
   if (activeView === 'flyer') {
-    return <FlyerStudio onOpenFestivalSite={() => setActiveView('site')} />;
+    return <FlyerStudio onOpenFestivalSite={handleOpenFestivalSite} />;
   }
 
   if (!unlocked) {
-    return (
-      <AccessGate
-        onUnlock={() => setUnlocked(true)}
-        onOpenFlyerStudio={() => setActiveView('flyer')}
-      />
-    );
+    return <AccessGate onUnlock={() => setUnlocked(true)} />;
   }
 
   const handleTicketsClick = () => {
@@ -123,16 +142,6 @@ export default function App() {
         onOpenProtocol={(docId) => setProtocolDocId(docId)}
         onOpenOrganiserList={() => setSubscribersAdminOpen(true)}
       />
-
-      <div className="no-print fixed bottom-4 right-4 z-40">
-        <button
-          type="button"
-          onClick={() => setActiveView('flyer')}
-          className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-xs uppercase tracking-wider px-4 py-2.5 border-2 border-white shadow-[4px_4px_0px_#000B26] cursor-pointer"
-        >
-          A5 Flyer Studio
-        </button>
-      </div>
 
       <RosterDossierModal
         isOpen={rosterOpen}

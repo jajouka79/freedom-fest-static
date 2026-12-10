@@ -1,3 +1,5 @@
+const EVENT_DATES_RANGE = '30 JULY – 1 AUGUST 2027';
+
 export const EVENT_CONTENT = {
   brand: {
     name: 'FREEDOM FEST',
@@ -13,8 +15,26 @@ export const EVENT_CONTENT = {
   dates: {
     targetIso: '2027-07-30T12:00:00+01:00',
     weekendLabel: 'Leicestershire · 3-Day Weekend',
-    displayRange: '30 JULY – 1 AUGUST 2027',
+    displayRange: EVENT_DATES_RANGE,
     includedSummary: 'Camping, licensed bar & free parking',
+  },
+
+  marquee: {
+    showDates: false,
+    items: [
+      'LIVE MUSIC',
+      'INSPIRING SPEAKERS',
+      'CAMPING & COMMUNITY',
+      'FREE SPEECH',
+      'BRITISH HERITAGE',
+      'LEICESTERSHIRE GROUNDS',
+      'THE HEART OF ENGLAND',
+      'CELEBRATING FREEDOM & LIBERTY',
+      'FEARLESS COMEDY',
+      'DEFEND OUR LIBERTIES',
+      'INSPIRE THE FUTURE',
+      EVENT_DATES_RANGE,
+    ] as readonly string[],
   },
 
   hero: {
@@ -22,7 +42,7 @@ export const EVENT_CONTENT = {
     line2: 'OUR FREEDOM.',
     line3: 'OUR FUTURE.',
     paragraph1:
-      "Freedom Fest is an independent festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and individual liberty. Now entering its fifth year, it brings together people who value truth, integrity, freedom of thought and individual sovereignty.",
+      "Freedom Fest is an independent festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and liberty. Now entering its 5th year, it brings together people who value truth, integrity, freedom of speech and individual sovereignty.",
     paragraph2:
       'Through inspiring speakers, thought-provoking talks, workshops, live music and comedy, Freedom Fest provides a platform for independent voices, honest debate and informed discussion about the challenges facing our nation and the wider Western world.',
   },
@@ -33,7 +53,7 @@ export const EVENT_CONTENT = {
     suffix: 'Preserving it is our',
     outline: 'responsibility.',
     shortIntro:
-      'Enjoy live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
+      'Live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
     extendedIntro:
       'Connect with like-minded people, discover new perspectives, forge lasting friendships and be part of a growing community that celebrates the value of freedom and individual liberty.',
   },
@@ -42,10 +62,10 @@ export const EVENT_CONTENT = {
     sectionTitle: 'LEICESTERSHIRE GROUNDS, LE12',
     sectionIntro:
       'Set across private open countryside in the heart of Leicestershire—easy to reach from every corner of Britain, with spacious meadow camping and proper British hospitality all weekend.',
-    name: 'LA FIELD GROUNDS',
-    addressLine: 'WYMESWOLD LANE, LEICESTERSHIRE',
-    postcode: 'LE12 6TF',
-    shortLine: 'LA FIELD GROUNDS, WYMESWOLD LANE, LE12 6TF',
+    name: 'LA FIELD GROUNDSxxx',
+    addressLine: 'TBA, LEICESTERSHIRE',
+    postcode: 'TBA',
+    shortLine: 'L ocation TBA',
     accessNote:
       'EASY ACCESS VIA M1 & LOUGHBOROUGH STATION // REGULAR FESTIVAL SHUTTLES OPERATING ALL WEEKEND.',
     dispatchNote: '48-HOUR PRE-EVENT LOCATION DISPATCH',

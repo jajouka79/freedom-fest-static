@@ -29,6 +29,17 @@ export default defineConfig(({ command }) => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          const rootHtmlPath = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(rootHtmlPath)) {
+            const flyerDir = path.resolve(distDir, 'flyer');
+            fs.mkdirSync(flyerDir, {recursive: true});
+            const rootHtml = fs.readFileSync(rootHtmlPath, 'utf8');
+            const flyerHtml = rootHtml
+              .replace('<head>', '<head>\n    <base href="/" />')
+              .replace(/(src|href)="\.\/([^"]+)"/g, '$1="/$2"');
+            fs.writeFileSync(path.resolve(flyerDir, 'index.html'), flyerHtml, 'utf8');
+          }
         },
       },
     ],

@@ -1,19 +1,46 @@
-import { CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { User } from 'firebase/auth';
 import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
   Check,
+  ChevronRight,
+  Cloud,
+  CloudUpload,
   Copy,
   Download,
+  ExternalLink,
+  Folder,
+  FolderOpen,
   ImagePlus,
   Loader2,
+  LogOut,
   Plus,
   Printer,
+  RefreshCw,
   RotateCcw,
+  Search,
   Trash2,
   X,
 } from 'lucide-react';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
+import {
+  DRIVE_FOLDER_MIME,
+  DriveAuthExpiredError,
+  DriveFileSummary,
+  FESTIVAL_FOLDER_NAME,
+  clearCachedDriveAccessToken,
+  deleteDriveFile,
+  ensureFestivalDriveFolder,
+  listDriveFiles,
+  readDriveImageAsDataUrl,
+  readDriveTextFile,
+  saveFileToDrive,
+  signInWithGoogleDrive,
+  signOutGoogleDrive,
+  subscribeDriveAuth,
+} from '../googleDrive';
 import { FLYER_CONTENT } from './flyerContent';
 import bundledFlyerOverrides from './flyerOverrides.json';
 import { ChristianCrossSvg, FLYER_CROSS_OPTIONS, FlyerSheet } from './FlyerSheet';
@@ -38,8 +65,27 @@ declare const __HAS_FLYER_FILE_SYNC__: boolean;
 const OVERRIDES_STORAGE_KEY = 'ff_a5_flyer_overrides_v1';
 const BUNDLED_SIGNATURE_KEY = 'ff_a5_flyer_bundled_sig_v1';
 
-type EditorTab = 'front' | 'back' | 'print';
+type EditorTab = 'front' | 'back' | 'print' | 'drive';
 type ZoomLevel = '0.68' | '0.8' | '0.92' | '1';
+type PdfExportMode = 'download' | 'drive' | null;
+
+type PendingDriveConfirm =
+  | {
+      kind: 'overwrite-json';
+      existingFile: DriveFileSummary;
+      filename: string;
+    }
+  | {
+      kind: 'overwrite-pdf';
+      existingFile: DriveFileSummary;
+      filename: string;
+      blob: Blob;
+      pageCount: number;
+    }
+  | {
+      kind: 'delete-file';
+      file: DriveFileSummary;
+    };
 
 interface FlyerStudioProps {
   onOpenFestivalSite: () => void;
@@ -143,12 +189,33 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   const [activeTab, setActiveTab] = useState<EditorTab>('front');
   const [zoom, setZoom] = useState<ZoomLevel>('0.8');
   const [previewSide, setPreviewSide] = useState<'both' | 'front' | 'back'>('both');
-  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [pdfExportMode, setPdfExportMode] = useState<PdfExportMode>(null);
+  const isExportingPdf = pdfExportMode !== null;
   const [exportStatus, setExportStatus] = useState<{
     type: 'success' | 'error';
     message: string;
   } | null>(null);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const [driveUser, setDriveUser] = useState<User | null>(null);
+  const [driveToken, setDriveToken] = useState<string | null>(null);
+  const [driveConnecting, setDriveConnecting] = useState(false);
+  const [driveBusy, setDriveBusy] = useState<
+    'list' | 'save-json' | 'save-pdf' | 'load' | 'image' | 'delete' | null
+  >(null);
+  const [driveFiles, setDriveFiles] = useState<DriveFileSummary[]>([]);
+  const [driveFolderStack, setDriveFolderStack] = useState<{ id: string; name: string }[]>([
+    { id: 'root', name: 'My Drive' },
+  ]);
+  const [driveSearchInput, setDriveSearchInput] = useState('');
+  const [driveActiveSearch, setDriveActiveSearch] = useState('');
+  const [imagePickerFileId, setImagePickerFileId] = useState<string | null>(null);
+  const [imagePickerTarget, setImagePickerTarget] = useState<string>('artistCards:0');
+  const [driveBackupFilename, setDriveBackupFilename] = useState('freedom-fest-flyer-config.json');
+  const [driveStatus, setDriveStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+  const [pendingDriveConfirm, setPendingDriveConfirm] = useState<PendingDriveConfirm | null>(null);
   const exportStageRef = useRef<HTMLDivElement | null>(null);
   const overridesRef = useRef<Partial<FlyerConfig>>(overrides);
   const baseSignatureRef = useRef<string>(JSON.stringify(getBundledOverrides()));
@@ -255,6 +322,61 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     };
   }, []);
 
+  const currentDriveFolder = driveFolderStack[driveFolderStack.length - 1] ?? {
+    id: 'root',
+    name: 'My Drive',
+  };
+
+  const refreshDriveFiles = useCallback(
+    async (
+      tokenToUse?: string | null,
+      folderIdOverride?: string,
+      searchOverride?: string
+    ) => {
+      const token = tokenToUse ?? driveToken;
+      if (!token) return;
+      const folderId = folderIdOverride ?? currentDriveFolder.id;
+      const searchQuery = searchOverride !== undefined ? searchOverride : driveActiveSearch;
+      setDriveBusy('list');
+      try {
+        const files = await listDriveFiles(token, { folderId, searchQuery });
+        setDriveFiles(files);
+      } catch (err) {
+        if (err instanceof DriveAuthExpiredError) {
+          setDriveToken(null);
+          setDriveStatus({ type: 'error', message: err.message });
+        } else {
+          setDriveStatus({
+            type: 'error',
+            message: 'Could not load files from Google Drive. Please try again.',
+          });
+        }
+      } finally {
+        setDriveBusy((prev) => (prev === 'list' ? null : prev));
+      }
+    },
+    [driveToken, currentDriveFolder.id, driveActiveSearch]
+  );
+
+  useEffect(() => {
+    return subscribeDriveAuth(
+      (signedInUser, accessToken) => {
+        setDriveUser(signedInUser);
+        setDriveToken(accessToken);
+      },
+      (signedInUser) => {
+        setDriveUser(signedInUser);
+        setDriveToken(null);
+        setDriveFiles([]);
+      }
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!driveToken) return;
+    void refreshDriveFiles(driveToken);
+  }, [driveToken, refreshDriveFiles]);
+
   useEffect(() => {
     if (!exportStatus) return;
     const timer = window.setTimeout(() => setExportStatus(null), 5000);
@@ -262,8 +384,15 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   }, [exportStatus]);
 
   useEffect(() => {
-    if (!isExportingPdf) return;
+    if (!driveStatus) return;
+    const timer = window.setTimeout(() => setDriveStatus(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [driveStatus]);
+
+  useEffect(() => {
+    if (!pdfExportMode) return;
     let cancelled = false;
+    const mode = pdfExportMode;
 
     const runExport = async () => {
       try {
@@ -281,26 +410,73 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
         const pageElements = Array.from(
           stage.querySelectorAll<HTMLElement>('.a5-print-page')
         );
-        const result = await exportFlyerPagesToPdf(pageElements, exportConfig);
-        if (!cancelled) {
+        const result = await exportFlyerPagesToPdf(pageElements, exportConfig, {
+          download: mode === 'download',
+        });
+        if (cancelled) return;
+
+        if (mode === 'download') {
           setExportStatus({
             type: 'success',
             message: `Downloaded ${result.filename} (${result.pageCount} ${
               result.pageCount === 1 ? 'page' : 'pages'
             })`,
           });
+          return;
         }
+
+        if (!driveToken) {
+          setActiveTab('drive');
+          setDriveStatus({
+            type: 'error',
+            message: 'Sign in with Google first to save your PDF to Google Drive.',
+          });
+          return;
+        }
+
+        const existingPdf = driveFiles.find((file) => file.name === result.filename);
+        if (existingPdf) {
+          setPendingDriveConfirm({
+            kind: 'overwrite-pdf',
+            existingFile: existingPdf,
+            filename: result.filename,
+            blob: result.blob,
+            pageCount: result.pageCount,
+          });
+          return;
+        }
+
+        setDriveBusy('save-pdf');
+        await saveFileToDrive(driveToken, result.filename, result.blob, 'application/pdf');
+        await refreshDriveFiles(driveToken);
+        setDriveStatus({
+          type: 'success',
+          message: `Saved ${result.filename} (${result.pageCount} ${
+            result.pageCount === 1 ? 'page' : 'pages'
+          }) to Google Drive.`,
+        });
       } catch (err) {
         console.error('[Flyer PDF Export] Failed:', err);
         if (!cancelled) {
-          setExportStatus({
-            type: 'error',
-            message: 'Could not generate PDF. Please try again.',
-          });
+          if (err instanceof DriveAuthExpiredError) {
+            setDriveToken(null);
+            setDriveStatus({ type: 'error', message: err.message });
+          } else if (mode === 'drive') {
+            setDriveStatus({
+              type: 'error',
+              message: 'Could not save PDF to Google Drive. Please try again.',
+            });
+          } else {
+            setExportStatus({
+              type: 'error',
+              message: 'Could not generate PDF. Please try again.',
+            });
+          }
         }
       } finally {
         if (!cancelled) {
-          setIsExportingPdf(false);
+          setPdfExportMode(null);
+          setDriveBusy((prev) => (prev === 'save-pdf' ? null : prev));
         }
       }
     };
@@ -309,7 +485,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     return () => {
       cancelled = true;
     };
-  }, [isExportingPdf, exportConfig]);
+  }, [pdfExportMode, exportConfig, driveToken, driveFiles, refreshDriveFiles]);
 
   const pageSizeCss = useMemo(() => {
     const w = pdfSpec.widthMm;
@@ -414,7 +590,305 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   const handleExportPdf = () => {
     if (isExportingPdf) return;
     setExportStatus(null);
-    setIsExportingPdf(true);
+    setPdfExportMode('download');
+  };
+
+  const handleSavePdfToDrive = () => {
+    if (isExportingPdf || driveBusy !== null) return;
+    if (!driveToken) {
+      setActiveTab('drive');
+      setDriveStatus({
+        type: 'error',
+        message: 'Sign in with Google first to save your PDF to Google Drive.',
+      });
+      return;
+    }
+    setDriveStatus(null);
+    setPdfExportMode('drive');
+  };
+
+  const handleDriveSignIn = async () => {
+    setDriveConnecting(true);
+    setDriveStatus(null);
+    try {
+      const { user, accessToken } = await signInWithGoogleDrive();
+      setDriveUser(user);
+      setDriveToken(accessToken);
+      setDriveStatus({
+        type: 'success',
+        message: `Connected to Google Drive (${user.email ?? user.displayName ?? 'signed in'}).`,
+      });
+    } catch (err) {
+      const code = (err as { code?: string })?.code ?? '';
+      if (code === 'auth/unauthorized-domain') {
+        setDriveStatus({
+          type: 'error',
+          message:
+            'This domain is not authorized for Google Sign-In yet. Add it under Firebase Auth Authorized Domains.',
+        });
+      } else if (code !== 'auth/popup-closed-by-user') {
+        setDriveStatus({
+          type: 'error',
+          message: 'Google sign-in could not be completed. Please allow popups and try again.',
+        });
+      }
+    } finally {
+      setDriveConnecting(false);
+    }
+  };
+
+  const handleDriveSignOut = async () => {
+    clearCachedDriveAccessToken();
+    setDriveToken(null);
+    setDriveFiles([]);
+    setDriveFolderStack([{ id: 'root', name: 'My Drive' }]);
+    setDriveSearchInput('');
+    setDriveActiveSearch('');
+    setImagePickerFileId(null);
+    setPendingDriveConfirm(null);
+    try {
+      await signOutGoogleDrive();
+      setDriveUser(null);
+      setDriveStatus({ type: 'success', message: 'Signed out of Google Drive.' });
+    } catch {
+      setDriveStatus({ type: 'error', message: 'Could not complete sign-out cleanly.' });
+    }
+  };
+
+  const handleOpenDriveFolder = (folder: DriveFileSummary) => {
+    setDriveSearchInput('');
+    setDriveActiveSearch('');
+    setImagePickerFileId(null);
+    setDriveFolderStack((prev) => [...prev, { id: folder.id, name: folder.name }]);
+  };
+
+  const handleDriveBreadcrumbClick = (index: number) => {
+    setDriveSearchInput('');
+    setDriveActiveSearch('');
+    setImagePickerFileId(null);
+    setDriveFolderStack((prev) => prev.slice(0, index + 1));
+  };
+
+  const handleJumpToFestivalFolder = async () => {
+    if (!driveToken) return;
+    setDriveBusy('list');
+    setDriveStatus(null);
+    try {
+      const folderId = await ensureFestivalDriveFolder(driveToken);
+      setDriveSearchInput('');
+      setDriveActiveSearch('');
+      setImagePickerFileId(null);
+      setDriveFolderStack([
+        { id: 'root', name: 'My Drive' },
+        { id: folderId, name: FESTIVAL_FOLDER_NAME },
+      ]);
+    } catch (err) {
+      if (err instanceof DriveAuthExpiredError) {
+        setDriveToken(null);
+        setDriveStatus({ type: 'error', message: err.message });
+      } else {
+        setDriveStatus({
+          type: 'error',
+          message: `Could not open ${FESTIVAL_FOLDER_NAME} folder.`,
+        });
+      }
+    } finally {
+      setDriveBusy((prev) => (prev === 'list' ? null : prev));
+    }
+  };
+
+  const handleApplyDriveImage = async (file: DriveFileSummary) => {
+    if (!driveToken) return;
+    const [listKeyRaw, idxRaw] = imagePickerTarget.split(':');
+    const listKey = listKeyRaw === 'speakerCards' ? 'speakerCards' : 'artistCards';
+    const idx = Number(idxRaw);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= config[listKey].length) return;
+
+    setDriveBusy('image');
+    setDriveStatus(null);
+    try {
+      const dataUrl = await readDriveImageAsDataUrl(driveToken, file.id);
+      updateRosterCard(listKey, idx, {
+        imageUrl: dataUrl,
+        imageFitClass: 'object-cover',
+        imagePositionClass: listKey === 'speakerCards' ? 'object-top' : 'object-center',
+      });
+      setImagePickerFileId(null);
+      const cardTitle = config[listKey][idx]?.title || `#${idx + 1}`;
+      setDriveStatus({
+        type: 'success',
+        message: `Applied "${file.name}" to ${cardTitle}.`,
+      });
+    } catch (err) {
+      if (err instanceof DriveAuthExpiredError) {
+        setDriveToken(null);
+        setDriveStatus({ type: 'error', message: err.message });
+      } else {
+        setDriveStatus({
+          type: 'error',
+          message:
+            err instanceof Error ? err.message : 'Could not import that image from Google Drive.',
+        });
+      }
+    } finally {
+      setDriveBusy(null);
+    }
+  };
+
+  const handleSaveConfigToDrive = async () => {
+    if (!driveToken) return;
+    const rawName = driveBackupFilename.trim() || 'freedom-fest-flyer-config.json';
+    const normalizedName = rawName.toLowerCase().endsWith('.json') ? rawName : `${rawName}.json`;
+    setDriveBackupFilename(normalizedName);
+
+    const existing = driveFiles.find((file) => file.name === normalizedName);
+    if (existing) {
+      setPendingDriveConfirm({
+        kind: 'overwrite-json',
+        existingFile: existing,
+        filename: normalizedName,
+      });
+      return;
+    }
+
+    setDriveBusy('save-json');
+    setDriveStatus(null);
+    try {
+      const blob = new Blob([overridesJson], { type: 'application/json;charset=utf-8' });
+      await saveFileToDrive(driveToken, normalizedName, blob, 'application/json');
+      await refreshDriveFiles(driveToken);
+      setDriveStatus({
+        type: 'success',
+        message: `Saved "${normalizedName}" to your Freedom Fest 2027 Drive folder.`,
+      });
+    } catch (err) {
+      if (err instanceof DriveAuthExpiredError) {
+        setDriveToken(null);
+        setDriveStatus({ type: 'error', message: err.message });
+      } else {
+        setDriveStatus({ type: 'error', message: 'Could not save settings to Google Drive.' });
+      }
+    } finally {
+      setDriveBusy(null);
+    }
+  };
+
+  const handleLoadConfigFromDrive = async (file: DriveFileSummary) => {
+    if (!driveToken) return;
+    setDriveBusy('load');
+    setDriveStatus(null);
+    try {
+      const text = await readDriveTextFile(driveToken, file.id);
+      const parsed = JSON.parse(text) as unknown;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Selected Drive file is not a valid flyer JSON backup.');
+      }
+      commitOverrides(() => parsed as Partial<FlyerConfig>, true);
+      setDriveBackupFilename(file.name);
+      setDriveStatus({
+        type: 'success',
+        message: `Loaded "${file.name}" into Flyer Studio.`,
+      });
+    } catch (err) {
+      if (err instanceof DriveAuthExpiredError) {
+        setDriveToken(null);
+        setDriveStatus({ type: 'error', message: err.message });
+      } else {
+        setDriveStatus({
+          type: 'error',
+          message:
+            err instanceof Error ? err.message : 'Could not load that file from Google Drive.',
+        });
+      }
+    } finally {
+      setDriveBusy(null);
+    }
+  };
+
+  const handleConfirmPendingDriveAction = async () => {
+    if (!pendingDriveConfirm || !driveToken) return;
+    const action = pendingDriveConfirm;
+    setPendingDriveConfirm(null);
+
+    if (action.kind === 'overwrite-json') {
+      setDriveBusy('save-json');
+      try {
+        const blob = new Blob([overridesJson], { type: 'application/json;charset=utf-8' });
+        await saveFileToDrive(
+          driveToken,
+          action.filename,
+          blob,
+          'application/json',
+          action.existingFile.id
+        );
+        await refreshDriveFiles(driveToken);
+        setDriveStatus({
+          type: 'success',
+          message: `Updated "${action.filename}" in Google Drive.`,
+        });
+      } catch (err) {
+        if (err instanceof DriveAuthExpiredError) {
+          setDriveToken(null);
+          setDriveStatus({ type: 'error', message: err.message });
+        } else {
+          setDriveStatus({ type: 'error', message: 'Could not update file in Google Drive.' });
+        }
+      } finally {
+        setDriveBusy(null);
+      }
+      return;
+    }
+
+    if (action.kind === 'overwrite-pdf') {
+      setDriveBusy('save-pdf');
+      try {
+        await saveFileToDrive(
+          driveToken,
+          action.filename,
+          action.blob,
+          'application/pdf',
+          action.existingFile.id
+        );
+        await refreshDriveFiles(driveToken);
+        setDriveStatus({
+          type: 'success',
+          message: `Updated "${action.filename}" (${action.pageCount} ${
+            action.pageCount === 1 ? 'page' : 'pages'
+          }) in Google Drive.`,
+        });
+      } catch (err) {
+        if (err instanceof DriveAuthExpiredError) {
+          setDriveToken(null);
+          setDriveStatus({ type: 'error', message: err.message });
+        } else {
+          setDriveStatus({ type: 'error', message: 'Could not update PDF in Google Drive.' });
+        }
+      } finally {
+        setDriveBusy(null);
+      }
+      return;
+    }
+
+    if (action.kind === 'delete-file') {
+      setDriveBusy('delete');
+      try {
+        await deleteDriveFile(driveToken, action.file.id);
+        await refreshDriveFiles(driveToken);
+        setDriveStatus({
+          type: 'success',
+          message: `Deleted "${action.file.name}" from Google Drive.`,
+        });
+      } catch (err) {
+        if (err instanceof DriveAuthExpiredError) {
+          setDriveToken(null);
+          setDriveStatus({ type: 'error', message: err.message });
+        } else {
+          setDriveStatus({ type: 'error', message: 'Could not delete file from Google Drive.' });
+        }
+      } finally {
+        setDriveBusy(null);
+      }
+    }
   };
 
   const handleReset = () => {
@@ -562,6 +1036,18 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
           )}
           <button
             type="button"
+            onClick={() => setActiveTab('drive')}
+            className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-headline font-bold uppercase tracking-wider px-3 py-2.5 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              driveToken
+                ? 'bg-[#000B26] border-emerald-400/70 text-emerald-300 hover:border-white'
+                : 'bg-[#000B26] border-[#1a3b8b] text-slate-200 hover:border-white hover:text-white'
+            }`}
+          >
+            <Cloud className="w-3.5 h-3.5 shrink-0" />
+            <span>{driveToken ? 'Drive Connected' : 'Google Drive'}</span>
+          </button>
+          <button
+            type="button"
             onClick={handleExportPdf}
             disabled={isExportingPdf}
             className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#ff2a4b] disabled:opacity-70 disabled:cursor-wait text-white font-headline text-xs font-black uppercase tracking-widest px-4 py-2.5 border-2 border-white shadow-[3px_3px_0px_#000B26] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -587,19 +1073,20 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
         <aside className="no-print w-full lg:w-[370px] border-b lg:border-b-0 lg:border-r border-[#1a3b8b] bg-[#011A53] flex flex-col shrink-0 lg:h-[calc(100vh-4rem)]">
           {/* Segmented Editor Tabs */}
           <div className="p-3 border-b border-[#1a3b8b]">
-            <div className="grid grid-cols-3 gap-1 p-1 bg-[#000B26] border border-[#1a3b8b]">
+            <div className="grid grid-cols-4 gap-1 p-1 bg-[#000B26] border border-[#1a3b8b]">
               {(
                 [
-                  ['front', 'Front Side'],
-                  ['back', 'Back Side'],
-                  ['print', 'Print Setup'],
+                  ['front', 'Front'],
+                  ['back', 'Back'],
+                  ['print', 'Print'],
+                  ['drive', 'Drive'],
                 ] as const
               ).map(([tabId, label]) => (
                 <button
                   key={tabId}
                   type="button"
                   onClick={() => setActiveTab(tabId)}
-                  className={`py-2 px-2 text-xs font-headline font-bold uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`py-2 px-1.5 text-xs font-headline font-bold uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === tabId
                       ? 'bg-[#C8102E] text-white'
                       : 'text-slate-300 hover:text-white'
@@ -1481,6 +1968,397 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                 </div>
               </>
             )}
+
+            {activeTab === 'drive' && (
+              <>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
+                      Google Drive Sync
+                    </h2>
+                    {driveToken && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase text-emerald-300">
+                        <Check className="w-3 h-3" />
+                        <span>Connected</span>
+                      </span>
+                    )}
+                  </div>
+
+                  {!driveToken ? (
+                    <div className="bg-[#000B26] border border-[#1a3b8b] p-4 space-y-3">
+                      <p className="text-xs text-slate-200 leading-relaxed">
+                        Connect your Google account to browse your Drive folders, import artist and
+                        speaker photos straight onto the flyer, and save flyer backups and A5 PDFs
+                        to Google Drive.
+                      </p>
+                      <GoogleSignInButton
+                        onClick={() => void handleDriveSignIn()}
+                        disabled={driveConnecting}
+                        label={driveConnecting ? 'Connecting…' : 'Sign in with Google'}
+                      />
+                    </div>
+                  ) : (
+                    <>
+                      <div className="bg-[#000B26] border border-[#1a3b8b] p-3 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-mono uppercase text-slate-400">
+                            Signed in
+                          </div>
+                          <div className="text-xs font-semibold text-white truncate">
+                            {driveUser?.email ?? driveUser?.displayName ?? 'Google Account'}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleDriveSignOut()}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] text-[11px] font-headline font-bold uppercase text-slate-200 hover:text-white shrink-0 cursor-pointer"
+                        >
+                          <LogOut className="w-3 h-3" />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
+
+                      <div className="border-t border-[#1a3b8b] pt-4 space-y-2.5">
+                        <h3 className="font-headline text-xs font-black uppercase tracking-widest text-slate-200">
+                          Save Flyer Backup &amp; PDF
+                        </h3>
+
+                        <div>
+                          <label
+                            htmlFor="drive-backup-filename"
+                            className="block text-xs text-slate-300 mb-1"
+                          >
+                            Backup Filename (.json)
+                          </label>
+                          <input
+                            id="drive-backup-filename"
+                            type="text"
+                            value={driveBackupFilename}
+                            onChange={(e) => setDriveBackupFilename(e.target.value)}
+                            className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs font-mono text-white focus:outline-none"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => void handleSaveConfigToDrive()}
+                            disabled={driveBusy !== null || isExportingPdf}
+                            className="inline-flex items-center justify-center gap-2 bg-[#C8102E] hover:bg-[#ff2a4b] disabled:opacity-60 text-white font-headline text-xs font-black uppercase tracking-wider px-3 py-2.5 border-2 border-white cursor-pointer"
+                          >
+                            {driveBusy === 'save-json' ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                                <span>Saving Settings…</span>
+                              </>
+                            ) : (
+                              <>
+                                <CloudUpload className="w-4 h-4" />
+                                <span>Save Settings to Drive</span>
+                              </>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={handleSavePdfToDrive}
+                            disabled={driveBusy !== null || isExportingPdf}
+                            className="inline-flex items-center justify-center gap-2 bg-[#000B26] hover:bg-[#082d8c] disabled:opacity-60 border border-white/80 text-white font-headline text-xs font-bold uppercase tracking-wider px-3 py-2.5 cursor-pointer"
+                          >
+                            {isExportingPdf || driveBusy === 'save-pdf' ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                                <span>Uploading A5 PDF…</span>
+                              </>
+                            ) : (
+                              <>
+                                <Printer className="w-4 h-4" />
+                                <span>Save A5 PDF to Drive</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-[#1a3b8b] pt-4 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-headline text-xs font-black uppercase tracking-widest text-slate-200">
+                            Browse Google Drive ({driveFiles.length})
+                          </h3>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => void handleJumpToFestivalFolder()}
+                              disabled={driveBusy === 'list'}
+                              title={`Open ${FESTIVAL_FOLDER_NAME} folder`}
+                              className="px-2 py-1 bg-[#000B26] hover:bg-[#082d8c] border border-[#1a3b8b] text-[10px] font-headline font-bold uppercase text-slate-200 cursor-pointer"
+                            >
+                              Fest Folder
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void refreshDriveFiles()}
+                              disabled={driveBusy === 'list'}
+                              className="inline-flex items-center gap-1 px-2 py-1 bg-[#000B26] hover:bg-[#082d8c] border border-[#1a3b8b] text-[10px] font-headline font-bold uppercase text-slate-200 cursor-pointer"
+                            >
+                              <RefreshCw
+                                className={`w-3 h-3 ${driveBusy === 'list' ? 'animate-spin' : ''}`}
+                              />
+                              <span>Refresh</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            setDriveActiveSearch(driveSearchInput.trim());
+                          }}
+                          className="flex items-center gap-1"
+                        >
+                          <div className="relative flex-1">
+                            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <input
+                              type="text"
+                              value={driveSearchInput}
+                              onChange={(e) => setDriveSearchInput(e.target.value)}
+                              placeholder="Search Drive files…"
+                              aria-label="Search Google Drive files"
+                              className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white pl-8 pr-7 py-1.5 text-xs text-white focus:outline-none"
+                            />
+                            {(driveSearchInput || driveActiveSearch) && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setDriveSearchInput('');
+                                  setDriveActiveSearch('');
+                                }}
+                                aria-label="Clear Drive search"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            )}
+                          </div>
+                          <button
+                            type="submit"
+                            className="px-2.5 py-1.5 bg-[#000B26] hover:bg-[#082d8c] border border-[#1a3b8b] text-[10px] font-headline font-bold uppercase text-white cursor-pointer"
+                          >
+                            Find
+                          </button>
+                        </form>
+
+                        {!driveActiveSearch ? (
+                          <div className="flex flex-wrap items-center gap-1 text-[11px] font-mono text-slate-300 bg-[#000B26] border border-[#1a3b8b] px-2.5 py-1.5">
+                            {driveFolderStack.map((crumb, idx) => (
+                              <span key={`${crumb.id}-${idx}`} className="inline-flex items-center gap-1">
+                                {idx > 0 && <ChevronRight className="w-3 h-3 text-slate-500" />}
+                                <button
+                                  type="button"
+                                  onClick={() => handleDriveBreadcrumbClick(idx)}
+                                  className={`hover:text-white cursor-pointer ${
+                                    idx === driveFolderStack.length - 1
+                                      ? 'text-white font-bold'
+                                      : 'text-slate-300 underline'
+                                  }`}
+                                >
+                                  {crumb.name}
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="text-[11px] font-mono text-slate-300 bg-[#000B26] border border-[#1a3b8b] px-2.5 py-1.5">
+                            Search results for &ldquo;{driveActiveSearch}&rdquo;
+                          </div>
+                        )}
+
+                        {driveBusy === 'list' && driveFiles.length === 0 ? (
+                          <div className="py-5 text-center font-mono text-xs text-slate-300">
+                            Loading Google Drive files…
+                          </div>
+                        ) : driveFiles.length === 0 ? (
+                          <div className="bg-[#000B26] border border-[#1a3b8b] p-3 text-xs text-slate-300">
+                            {driveActiveSearch
+                              ? 'No matching files found in your Google Drive.'
+                              : 'This folder is empty.'}
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            {driveFiles.map((file) => {
+                              const isFolder = file.mimeType === DRIVE_FOLDER_MIME;
+                              const isJson =
+                                !isFolder &&
+                                (file.mimeType === 'application/json' ||
+                                  file.name.toLowerCase().endsWith('.json'));
+                              const isImage = !isFolder && file.mimeType.startsWith('image/');
+                              const canTrash =
+                                !isFolder && file.capabilities?.canTrash === true;
+                              const pickerOpen = imagePickerFileId === file.id;
+
+                              return (
+                                <div
+                                  key={file.id}
+                                  className="bg-[#000B26] border border-[#1a3b8b] p-2.5 space-y-2"
+                                >
+                                  <div className="flex items-start justify-between gap-2">
+                                    {isFolder ? (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleOpenDriveFolder(file)}
+                                        className="flex items-center gap-2 min-w-0 flex-1 text-left group cursor-pointer"
+                                      >
+                                        <Folder className="w-4 h-4 text-[#fbbf24] shrink-0" />
+                                        <div className="min-w-0">
+                                          <div className="text-xs font-semibold text-white group-hover:underline truncate">
+                                            {file.name}
+                                          </div>
+                                          <div className="text-[10px] font-mono text-slate-400">
+                                            FOLDER
+                                          </div>
+                                        </div>
+                                      </button>
+                                    ) : (
+                                      <div className="min-w-0 flex-1">
+                                        <div className="text-xs font-semibold text-white truncate">
+                                          {file.name}
+                                        </div>
+                                        <div className="text-[10px] font-mono text-slate-400 mt-0.5">
+                                          {isJson
+                                            ? 'JSON BACKUP'
+                                            : isImage
+                                            ? 'IMAGE'
+                                            : file.mimeType.includes('pdf')
+                                            ? 'PDF PRINT FILE'
+                                            : 'DRIVE FILE'}
+                                          {file.modifiedTime
+                                            ? ` · ${new Date(file.modifiedTime).toLocaleDateString(
+                                                'en-GB',
+                                                {
+                                                  day: '2-digit',
+                                                  month: 'short',
+                                                }
+                                              )}`
+                                            : ''}
+                                        </div>
+                                      </div>
+                                    )}
+
+                                    <div className="flex items-center gap-1 shrink-0">
+                                      {file.webViewLink && !isFolder && (
+                                        <a
+                                          href={file.webViewLink}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          title="Open in Google Drive"
+                                          aria-label={`Open ${file.name} in Google Drive`}
+                                          className="p-1 text-slate-300 hover:text-white border border-[#1a3b8b] bg-[#011A53]"
+                                        >
+                                          <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      )}
+                                      {canTrash && (
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setPendingDriveConfirm({ kind: 'delete-file', file })
+                                          }
+                                          disabled={driveBusy !== null}
+                                          title="Delete from Google Drive"
+                                          aria-label={`Delete ${file.name} from Google Drive`}
+                                          className="p-1 text-slate-300 hover:text-[#ff2a4b] border border-[#1a3b8b] bg-[#011A53] cursor-pointer"
+                                        >
+                                          <Trash2 className="w-3 h-3" />
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  {isJson && (
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleLoadConfigFromDrive(file)}
+                                      disabled={driveBusy !== null}
+                                      className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] hover:border-white text-[11px] font-headline font-bold uppercase text-white cursor-pointer"
+                                    >
+                                      <FolderOpen className="w-3.5 h-3.5" />
+                                      <span>Load into Studio</span>
+                                    </button>
+                                  )}
+
+                                  {isImage && (
+                                    <div className="space-y-1.5">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setImagePickerFileId(pickerOpen ? null : file.id)
+                                        }
+                                        disabled={driveBusy !== null}
+                                        className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2 bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] hover:border-white text-[11px] font-headline font-bold uppercase text-white cursor-pointer"
+                                      >
+                                        <ImagePlus className="w-3.5 h-3.5" />
+                                        <span>{pickerOpen ? 'Cancel' : 'Use Photo on Flyer'}</span>
+                                      </button>
+
+                                      {pickerOpen && (
+                                        <div className="flex items-center gap-1.5 pt-1">
+                                          <select
+                                            aria-label={`Target artist or speaker for ${file.name}`}
+                                            value={imagePickerTarget}
+                                            onChange={(e) => setImagePickerTarget(e.target.value)}
+                                            className="flex-1 min-w-0 bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2 py-1 text-[11px] text-white focus:outline-none cursor-pointer"
+                                          >
+                                            {config.artistCards.map((card, i) => (
+                                              <option key={`a-${card.id}`} value={`artistCards:${i}`}>
+                                                Artist: {card.title || `#${i + 1}`}
+                                              </option>
+                                            ))}
+                                            {config.speakerCards.map((card, i) => (
+                                              <option
+                                                key={`s-${card.id}`}
+                                                value={`speakerCards:${i}`}
+                                              >
+                                                Speaker: {card.title || `#${i + 1}`}
+                                              </option>
+                                            ))}
+                                          </select>
+                                          <button
+                                            type="button"
+                                            onClick={() => void handleApplyDriveImage(file)}
+                                            disabled={driveBusy === 'image'}
+                                            className="px-2.5 py-1 bg-[#C8102E] hover:bg-[#ff2a4b] border border-white text-[11px] font-headline font-bold uppercase text-white shrink-0 cursor-pointer"
+                                          >
+                                            {driveBusy === 'image' ? '…' : 'Apply'}
+                                          </button>
+                                        </div>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </>
+                  )}
+
+                  {driveStatus && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className={`text-xs font-mono px-3 py-2 border ${
+                        driveStatus.type === 'success'
+                          ? 'bg-[#000B26] border-emerald-400/70 text-emerald-300'
+                          : 'bg-[#000B26] border-[#ff2a4b] text-[#ff2a4b]'
+                      }`}
+                    >
+                      {driveStatus.message}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           <div className="no-print p-3 border-t border-[#1a3b8b] bg-[#000B26] shrink-0 space-y-2">
@@ -1644,6 +2522,61 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
           {pdfSpec.sides.map((side) => (
             <FlyerSheet key={`export-${side}`} config={exportConfig} side={side} />
           ))}
+        </div>
+      )}
+
+      {/* Explicit user confirmation modal for Google Drive overwrites & deletions */}
+      {pendingDriveConfirm && (
+        <div
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#000B26]/85 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="drive-confirm-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingDriveConfirm(null);
+          }}
+        >
+          <div className="w-full max-w-md bg-[#011A53] border-4 border-white shadow-[10px_10px_0px_#C8102E] p-6 space-y-4">
+            <h2
+              id="drive-confirm-title"
+              className="font-headline text-lg font-black uppercase tracking-wide text-white"
+            >
+              {pendingDriveConfirm.kind === 'delete-file'
+                ? 'Delete Google Drive File?'
+                : 'Overwrite Google Drive File?'}
+            </h2>
+            <p className="text-xs text-slate-200 leading-relaxed">
+              {pendingDriveConfirm.kind === 'delete-file' ? (
+                <>
+                  Are you sure you want to delete{' '}
+                  <strong className="text-white">{pendingDriveConfirm.file.name}</strong> from
+                  Google Drive? This action cannot be undone.
+                </>
+              ) : (
+                <>
+                  A file named{' '}
+                  <strong className="text-white">{pendingDriveConfirm.filename}</strong> already
+                  exists in your Google Drive. Do you want to overwrite it with the latest version?
+                </>
+              )}
+            </p>
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setPendingDriveConfirm(null)}
+                className="px-4 py-2 bg-[#000B26] hover:bg-[#082d8c] border border-[#1a3b8b] text-xs font-headline font-bold uppercase text-slate-200 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleConfirmPendingDriveAction()}
+                className="px-4 py-2 bg-[#C8102E] hover:bg-[#ff2a4b] border-2 border-white text-xs font-headline font-black uppercase text-white cursor-pointer"
+              >
+                {pendingDriveConfirm.kind === 'delete-file' ? 'Confirm Delete' : 'Confirm Overwrite'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -60,8 +60,9 @@ function makeSampleDefaults(): FlyerConfig {
 }
 
 test('flyer content has its own dedicated source independent of website EVENT_CONTENT', () => {
-  assert.ok(FLYER_CONTENT.front.description.includes('freedom of speech'));
-  assert.ok(EVENT_CONTENT.hero.paragraph1.includes('freedom of thought'));
+  assert.ok(FLYER_CONTENT.front.description.includes('fifth year'));
+  assert.ok(EVENT_CONTENT.hero.paragraph1.includes('5th year'));
+  assert.notEqual(FLYER_CONTENT.front.description, EVENT_CONTENT.hero.paragraph1);
   assert.equal(FLYER_CONTENT.front.dock.badgeLabel, 'TICKETS AND MORE INFO');
   assert.equal(FLYER_CONTENT.front.dock.ticketUrl, 'https://www.freedomfestleicester.co.uk');
   assert.ok(FLYER_CONTENT.back.extraArtistBoxText.includes('Andrew Lawrence'));

@@ -11,6 +11,7 @@ export interface ExportFlyerPdfResult {
   sizeBytes: number;
   widthMm: number;
   heightMm: number;
+  blob: Blob;
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {
@@ -99,7 +100,8 @@ function triggerBlobDownload(blob: Blob, filename: string): void {
 
 export async function exportFlyerPagesToPdf(
   pageElements: HTMLElement[],
-  config: FlyerConfig
+  config: FlyerConfig,
+  options?: { download?: boolean }
 ): Promise<ExportFlyerPdfResult> {
   if (pageElements.length === 0) {
     throw new Error('No flyer pages were found to export.');
@@ -159,7 +161,9 @@ export async function exportFlyerPagesToPdf(
   }
 
   const pdfBlob = pdf.output('blob');
-  triggerBlobDownload(pdfBlob, spec.filename);
+  if (options?.download !== false) {
+    triggerBlobDownload(pdfBlob, spec.filename);
+  }
 
   return {
     filename: spec.filename,
@@ -167,5 +171,6 @@ export async function exportFlyerPagesToPdf(
     sizeBytes: pdfBlob.size,
     widthMm: spec.widthMm,
     heightMm: spec.heightMm,
+    blob: pdfBlob,
   };
 }

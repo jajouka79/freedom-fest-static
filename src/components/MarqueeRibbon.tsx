@@ -1,23 +1,8 @@
 import { EVENT_CONTENT } from '../data/eventContent';
 
-const SHOW_EVENT_DATES = false;
-const DATE_ITEM = EVENT_CONTENT.dates.displayRange;
-
-const ALL_TICKER_ITEMS = [
-  'LIVE MUSIC & OPEN CONVERSATION',
-  DATE_ITEM,
-  'LEICESTERSHIRE GROUNDS',
-  'CELEBRATING FREEDOM & LIBERTY',
-  'COMMUNITY, SOUND & SPIRIT',
-  'LIVE MUSIC & OPEN CONVERSATION',
-  DATE_ITEM,
-  'LEICESTERSHIRE GROUNDS',
-  'CELEBRATING FREEDOM & LIBERTY',
-];
-
-const TICKER_ITEMS = SHOW_EVENT_DATES
-  ? ALL_TICKER_ITEMS
-  : ALL_TICKER_ITEMS.filter((item) => item !== DATE_ITEM);
+const TICKER_ITEMS = EVENT_CONTENT.marquee.showDates
+  ? EVENT_CONTENT.marquee.items
+  : EVENT_CONTENT.marquee.items.filter((item) => item !== EVENT_CONTENT.dates.displayRange);
 
 export function MarqueeRibbon() {
   return (
