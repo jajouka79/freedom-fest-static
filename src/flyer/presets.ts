@@ -17,9 +17,7 @@ export const DEFAULT_FREEDOM_FEST_FLYER: FlyerConfig = {
   heroLine2: FLYER_CONTENT.front.heroLine2,
   heroLine3: FLYER_CONTENT.front.heroLine3,
   tickerDates: FLYER_CONTENT.front.dates,
-  tickerVenue: FLYER_CONTENT.front.venue,
   tickerTagline: FLYER_CONTENT.front.tagline,
-  heroIntro: FLYER_CONTENT.front.introSummary,
 
   pillars: FLYER_CONTENT.front.pillars.map((p) => ({
     title: p.title,

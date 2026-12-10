@@ -18,10 +18,7 @@ export const FLYER_CONTENT = {
     heroLine2: 'OUR FREEDOM.',
     heroLine3: 'OUR FUTURE.',
     dates: '30 JULY – 1 AUGUST 2027',
-    venue: 'LA FIELD GROUNDS, WYMESWOLD LANE, LE12 6TF',
     tagline: 'CAMPING, LICENSED BAR & FREE PARKING',
-    introSummary:
-      'Enjoy live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
     description:
       "Freedom Fest is an independent festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and individual liberty. Now entering its fifth year, it brings together people who value truth, integrity, freedom of speech and individual sovereignty.",
     pillars: [
@@ -32,33 +29,30 @@ export const FLYER_CONTENT = {
       },
       {
         title: 'LIVE MUSIC',
-        description: 'Independent artists, original music and live bands across three days.',
+        description: 'Independent artists, varied music, live bands.',
         accent: 'white',
       },
       {
         title: 'COMEDY',
-        description: 'British wit, fearless satire and plenty of laughter.',
+        description: 'British wit, fearless satire, uncensored observations and plenty of laughter.',
         accent: 'red',
       },
       {
         title: 'FESTIVAL LIFE',
-        description: 'Explore workshops, crafts, independent stalls and activities.',
+        description: 'Licensed bar, workshops, crafts, independent stalls & activities.',
         accent: 'white',
       },
     ] as FlyerPillar[],
     tickets: {
       earlyBirdTitle: 'EARLY BIRD WEEKEND',
       earlyBirdPrice: '£64',
-      earlyBirdDetails:
-        'Full 3-day festival entry, talks, live music & comedy, meadow camping & free parking.',
+      earlyBirdDetails: 'Full 3 day entry, meadow camping & free parking.',
       dayTicketsTitle: 'DAY TICKETS',
       dayTicketsPrice: 'TBA',
-      dayTicketsDetails:
-        'Friday, Saturday & Sunday single-day access to talks, live music, comedy, crafts & licensed bar.',
+      dayTicketsDetails: 'Friday, Saturday, Sunday single day festival entry.',
       glampingTitle: 'GLAMPING & BELL TENTS',
       glampingPrice: 'TBA',
-      glampingDetails:
-        'Pre-pitched spacious canvas bell tents in our dedicated Leicestershire meadow.',
+      glampingDetails: 'Pre-pitched spacious bell tents, quiet camping option.',
     },
     dock: {
       badgeLabel: 'TICKETS AND MORE INFO',

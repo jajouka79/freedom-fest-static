@@ -350,26 +350,6 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs text-slate-300 mb-1">Venue Ribbon</label>
-                    <input
-                      type="text"
-                      value={config.tickerVenue}
-                      onChange={(e) => updateField('tickerVenue', e.target.value)}
-                      className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs text-slate-300 mb-1">Intro Summary</label>
-                    <textarea
-                      rows={2}
-                      value={config.heroIntro}
-                      onChange={(e) => updateField('heroIntro', e.target.value)}
-                      className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none resize-none leading-relaxed"
-                    />
-                  </div>
-
-                  <div>
                     <label className="block text-xs text-slate-300 mb-1">
                       Festival Description
                     </label>

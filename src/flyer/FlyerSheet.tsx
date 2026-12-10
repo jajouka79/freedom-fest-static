@@ -13,11 +13,11 @@ interface FlyerSheetProps {
 }
 
 function PillarIconSvg({ index }: { index: number }) {
-  const cls = 'w-[3.4mm] h-[3.4mm]';
-  if (index === 0) return <Mic className={cls} aria-hidden="true" />;
-  if (index === 1) return <Music className={cls} aria-hidden="true" />;
-  if (index === 2) return <Laugh className={cls} aria-hidden="true" />;
-  return <Tent className={cls} aria-hidden="true" />;
+  const cls = 'w-[5.8mm] h-[5.8mm]';
+  if (index === 0) return <Mic className={cls} strokeWidth={2.2} aria-hidden="true" />;
+  if (index === 1) return <Music className={cls} strokeWidth={2.2} aria-hidden="true" />;
+  if (index === 2) return <Laugh className={cls} strokeWidth={2.2} aria-hidden="true" />;
+  return <Tent className={cls} strokeWidth={2.2} aria-hidden="true" />;
 }
 
 export function FlyerSheet({ config, side }: FlyerSheetProps) {
@@ -123,7 +123,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             return (
               <div
                 key={`${pillar.title}-${idx}`}
-                className={`p-[1.6mm] border-2 flex items-start gap-[1.6mm] ${
+                className={`p-[1.6mm] border-2 flex items-start gap-[1.8mm] ${
                   isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
                 }`}
                 style={{
@@ -131,7 +131,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 }}
               >
                 <div
-                  className={`w-[5.6mm] h-[5.6mm] shrink-0 flex items-center justify-center border ${
+                  className={`w-[8.8mm] h-[8.8mm] shrink-0 flex items-center justify-center border ${
                     isRed
                       ? 'bg-[#C8102E] text-white border-white'
                       : isWhite
@@ -257,28 +257,42 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
           </div>
         </div>
 
-        {/* Prominent Website & Ticket QR Dock (Red Box) */}
-        <div
-          className="border-2 border-white bg-[#C8102E] text-white p-[2mm] flex items-center justify-between gap-[1.8mm]"
-          style={{ boxShadow: '4px 4px 0px #000B26' }}
-        >
-          <div className="min-w-0 flex-1 flex flex-col justify-between">
-            <div className="flex items-center">
-              <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#011A53] text-white border border-white font-headline font-black text-[10pt] uppercase tracking-[0.04em] leading-none px-[1.8mm] py-[0.75mm]">
-                {FLYER_CONTENT.front.dock.badgeLabel}
-              </span>
+        {/* Bottom Row: Reduced-width Website & Ticket QR Red Box + BSUK Logo */}
+        <div className="flex items-center gap-[2.4mm]">
+          <div
+            className="flex-1 min-w-0 border-2 border-white bg-[#C8102E] text-white p-[1.8mm] flex items-center justify-between gap-[1.6mm]"
+            style={{ boxShadow: '4px 4px 0px #000B26' }}
+          >
+            <div className="min-w-0 flex-1 flex flex-col justify-between">
+              <div className="flex items-center">
+                <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#011A53] text-white border border-white font-headline font-black text-[10pt] uppercase tracking-[0.04em] leading-none px-[1.8mm] py-[0.75mm]">
+                  {FLYER_CONTENT.front.dock.badgeLabel}
+                </span>
+              </div>
+              <div className="font-headline font-black text-[12.2pt] uppercase tracking-tight leading-tight mt-[1mm] text-white whitespace-nowrap">
+                {config.websiteUrl}
+              </div>
+              <div className="font-body text-[10pt] font-semibold leading-[1.15] mt-[0.7mm] text-white">
+                {config.stallsNotice}{' '}
+                <span className="font-bold underline decoration-white/80">{config.contactEmail}</span>
+              </div>
             </div>
-            <div className="font-headline font-black text-[12.2pt] uppercase tracking-tight leading-tight mt-[1mm] text-white whitespace-nowrap">
-              {config.websiteUrl}
-            </div>
-            <div className="font-body text-[10pt] font-semibold leading-[1.15] mt-[0.7mm] text-white">
-              {config.stallsNotice}{' '}
-              <span className="font-bold underline decoration-white/80">{config.contactEmail}</span>
+
+            <div className="w-[21mm] h-[21mm] bg-white p-[0.8mm] border-2 border-[#011A53] shrink-0">
+              <QrSvg value={config.ticketUrl} darkColor="#011A53" lightColor="#FFFFFF" />
             </div>
           </div>
 
-          <div className="w-[21mm] h-[21mm] bg-white p-[0.8mm] border-2 border-[#011A53] shrink-0">
-            <QrSvg value={config.ticketUrl} darkColor="#011A53" lightColor="#FFFFFF" />
+          <div className="w-[26mm] h-[26mm] shrink-0 flex items-center justify-center">
+            <img
+              src="/assets/aistudio/bsuk-logo_af350b62.png"
+              alt="British Security UK"
+              className={`w-full h-full object-contain ${
+                isWhite
+                  ? 'drop-shadow-[0_2px_6px_rgba(1,26,83,0.3)]'
+                  : 'drop-shadow-[0_3px_8px_rgba(0,11,38,0.8)]'
+              }`}
+            />
           </div>
         </div>
       </div>

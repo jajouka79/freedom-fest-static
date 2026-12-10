@@ -19,9 +19,7 @@ export interface FlyerConfig {
   heroLine2: string;
   heroLine3: string;
   tickerDates: string;
-  tickerVenue: string;
   tickerTagline: string;
-  heroIntro: string;
 
   // Front 4 pillars
   pillars: FlyerPillar[];
