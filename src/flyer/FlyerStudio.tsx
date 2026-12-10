@@ -1,6 +1,6 @@
 import { CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Download, Loader2, Printer, RotateCcw } from 'lucide-react';
-import { EVENT_CONTENT } from '../data/eventContent';
+import { FLYER_CONTENT } from './flyerContent';
 import { FlyerSheet } from './FlyerSheet';
 import { exportFlyerPagesToPdf } from './pdfExport';
 import { getFlyerPdfSpec } from './pdfSpec';
@@ -175,7 +175,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
             |
           </span>
           <span className="font-headline text-sm font-black uppercase tracking-wider text-white whitespace-nowrap shrink-0">
-            {EVENT_CONTENT.brand.name} {EVENT_CONTENT.brand.year} · A5 Print Flyer
+            {FLYER_CONTENT.brand.name} {FLYER_CONTENT.brand.year} · A5 Print Flyer
           </span>
         </div>
 

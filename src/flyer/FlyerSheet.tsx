@@ -1,8 +1,8 @@
 import { Laugh, Mic, Music, Tent } from 'lucide-react';
 import glampingBellTentsImg from '../assets/images/glamping_bell_tents_1796793436990.jpg';
 import { FestivalLogo, StGeorgeCrossSvg } from '../components/BritishFlags';
-import { EVENT_CONTENT } from '../data/eventContent';
 import { getFlyerRosterLayout } from './configMerge';
+import { FLYER_CONTENT } from './flyerContent';
 import { PUBLISHED_ARTISTS, PUBLISHED_SPEAKERS } from './presets';
 import { QrSvg } from './QrSvg';
 import { FlyerConfig } from './types';
@@ -58,7 +58,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
   const renderFront = () => (
     <div className="relative h-full w-full flex flex-col justify-between">
       {/* Main Front Content */}
-      <div className="flex-1 flex flex-col justify-between px-[5.5mm] py-[3mm] gap-[1.5mm]">
+      <div className="flex-1 flex flex-col justify-between px-[4.8mm] py-[3.2mm] gap-[1.8mm]">
         {/* Hero Centerpiece: BIG CENTRAL LOGO + Hero Slogan */}
         <div className="flex flex-col items-center text-center">
           <div
@@ -96,45 +96,34 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
           </h1>
         </div>
 
-        {/* Signature Red Date & Venue Ribbon matching MarqueeRibbon.tsx */}
-        <div className="bg-[#C8102E] border-2 border-white shadow-[4px_4px_0px_#000B26] px-[3mm] py-[2mm] text-center">
+        {/* Festival Dates Red Box */}
+        <div className="bg-[#C8102E] border-2 border-white shadow-[4px_4px_0px_#000B26] px-[3mm] py-[1.6mm] text-center">
           <div className="font-headline font-black text-[14.5pt] tracking-wider uppercase text-white leading-none">
             {config.tickerDates}
-          </div>
-          <div className="mt-[1mm] font-mono text-[7.3pt] font-bold uppercase tracking-[0.04em] text-white leading-tight">
-            {config.tickerVenue} <span className="mx-[0.8mm]">■</span> {config.tickerTagline}
           </div>
         </div>
 
         {/* Festival Intro Copy */}
-        <div className="flex flex-col items-center text-center">
-          <p
-            className={`font-body text-[10pt] leading-[1.24] w-full font-semibold ${
-              isWhite ? 'text-[#011A53]' : 'text-white'
-            }`}
-          >
-            {config.heroIntro}
-          </p>
-
-          {config.backIntro && (
+        {config.backIntro && (
+          <div className="flex flex-col items-center text-center">
             <p
-              className={`mt-[1mm] font-body text-[10pt] leading-[1.24] w-full font-medium ${
-                isWhite ? 'text-slate-700' : 'text-slate-100'
+              className={`font-body text-[12pt] leading-[1.18] w-full font-semibold ${
+                isWhite ? 'text-[#011A53]' : 'text-white'
               }`}
             >
               {config.backIntro}
             </p>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* 4 Pillars 2x2 Grid matching PillarsSection.tsx */}
-        <div className="grid grid-cols-2 gap-[1.7mm]">
+        <div className="grid grid-cols-2 gap-[1.6mm]">
           {config.pillars.slice(0, 4).map((pillar, idx) => {
             const isRed = pillar.accent === 'red';
             return (
               <div
                 key={`${pillar.title}-${idx}`}
-                className={`p-[1.8mm] border-2 flex items-start gap-[1.8mm] ${
+                className={`p-[1.6mm] border-2 flex items-start gap-[1.6mm] ${
                   isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
                 }`}
                 style={{
@@ -142,7 +131,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 }}
               >
                 <div
-                  className={`w-[6mm] h-[6mm] shrink-0 flex items-center justify-center border ${
+                  className={`w-[5.6mm] h-[5.6mm] shrink-0 flex items-center justify-center border ${
                     isRed
                       ? 'bg-[#C8102E] text-white border-white'
                       : isWhite
@@ -154,14 +143,14 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 </div>
                 <div className="min-w-0">
                   <div
-                    className={`font-headline text-[9pt] font-black uppercase tracking-wide leading-tight ${
+                    className={`font-headline text-[10pt] font-black uppercase tracking-tight leading-[1.1] ${
                       isWhite ? 'text-[#011A53]' : 'text-white'
                     }`}
                   >
                     {pillar.title}
                   </div>
                   <p
-                    className={`font-body text-[7.7pt] leading-[1.28] mt-[0.5mm] ${
+                    className={`font-body text-[10pt] leading-[1.16] mt-[0.5mm] ${
                       isWhite ? 'text-slate-700' : 'text-slate-200'
                     }`}
                   >
@@ -174,20 +163,20 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
         </div>
 
         {/* Tickets & Glamping 3-Card Row matching TicketsSection.tsx */}
-        <div className="grid grid-cols-3 gap-[1.8mm] items-stretch">
+        <div className="grid grid-cols-3 gap-[1.6mm] items-stretch">
           {/* Card 1: Early Bird Weekend */}
           <div
-            className="border-2 border-[#C8102E] bg-[#011A53] text-white p-[1.9mm] flex flex-col justify-between"
+            className="border-2 border-[#C8102E] bg-[#011A53] text-white p-[1.7mm] flex flex-col justify-between"
             style={{ boxShadow: '3px 3px 0px #C8102E' }}
           >
             <div>
-              <div className="font-headline font-black text-[8.6pt] uppercase text-white leading-tight">
+              <div className="font-headline font-black text-[10pt] uppercase text-white leading-[1.08]">
                 {config.earlyBirdTitle}
               </div>
               <div className="font-headline font-black text-[17.5pt] text-[#ff2a4b] leading-none my-[0.7mm] tabular-nums">
                 {config.earlyBirdPrice}
               </div>
-              <p className="font-body text-[7.5pt] text-slate-100 leading-[1.24]">
+              <p className="font-body text-[10pt] text-slate-100 leading-[1.16]">
                 {config.earlyBirdDetails}
               </p>
             </div>
@@ -195,7 +184,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
 
           {/* Card 2: Day Tickets */}
           <div
-            className={`border-2 p-[1.9mm] flex flex-col justify-between ${
+            className={`border-2 p-[1.7mm] flex flex-col justify-between ${
               isWhite
                 ? 'bg-white border-[#011A53] text-[#011A53]'
                 : 'bg-[#011A53] border-white/85 text-white'
@@ -203,7 +192,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             style={{ boxShadow: '3px 3px 0px #000B26' }}
           >
             <div>
-              <div className="font-headline font-black text-[8.6pt] uppercase leading-tight">
+              <div className="font-headline font-black text-[10pt] uppercase leading-[1.08]">
                 {config.dayTicketsTitle}
               </div>
               <div
@@ -214,7 +203,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 {config.dayTicketsPrice}
               </div>
               <p
-                className={`font-body text-[7.5pt] leading-[1.24] ${
+                className={`font-body text-[10pt] leading-[1.16] ${
                   isWhite ? 'text-slate-700' : 'text-slate-200'
                 }`}
               >
@@ -233,7 +222,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             style={{ boxShadow: '3px 3px 0px #000B26' }}
           >
             {config.showGlampingPhoto && (
-              <div className="relative h-[9.2mm] w-full overflow-hidden border-b border-[#1a3b8b] bg-[#000B26] shrink-0">
+              <div className="relative h-[8mm] w-full overflow-hidden border-b border-[#1a3b8b] bg-[#000B26] shrink-0">
                 <img
                   src={glampingBellTentsImg}
                   alt="Canvas bell tents in a Leicestershire meadow"
@@ -242,10 +231,10 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                 />
               </div>
             )}
-            <div className="p-[1.8mm] flex-1 flex flex-col justify-between">
+            <div className="p-[1.6mm] flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-baseline justify-between gap-1">
-                  <span className="font-headline font-black text-[8.4pt] uppercase leading-tight">
+                  <span className="font-headline font-black text-[10pt] uppercase leading-[1.08]">
                     {config.glampingTitle}
                   </span>
                   <span
@@ -257,7 +246,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                   </span>
                 </div>
                 <p
-                  className={`font-body text-[7.4pt] leading-[1.26] mt-[0.7mm] ${
+                  className={`font-body text-[10pt] leading-[1.16] mt-[0.6mm] ${
                     isWhite ? 'text-slate-700' : 'text-slate-200'
                   }`}
                 >
@@ -268,60 +257,28 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
           </div>
         </div>
 
-        {/* Prominent Website & Ticket QR Dock */}
+        {/* Prominent Website & Ticket QR Dock (Red Box) */}
         <div
-          className={`border-2 p-[2.5mm] flex items-center justify-between gap-[2.5mm] ${
-            isWhite
-              ? 'bg-[#011A53] border-[#011A53] text-white'
-              : 'bg-white border-white text-[#011A53]'
-          }`}
-          style={{ boxShadow: '4px 4px 0px #C8102E' }}
+          className="border-2 border-white bg-[#C8102E] text-white p-[2mm] flex items-center justify-between gap-[1.8mm]"
+          style={{ boxShadow: '4px 4px 0px #000B26' }}
         >
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-[1.8mm]">
-              <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[7.4pt] uppercase tracking-[0.1em] leading-none px-[1.8mm] py-[0.75mm]">
-                TICKETS &amp; INFO
-              </span>
-              <span
-                className={`font-mono text-[7.4pt] font-bold uppercase tracking-wide whitespace-nowrap ${
-                  isWhite ? 'text-slate-200' : 'text-[#011A53]'
-                }`}
-              >
-                {config.earlyBirdPrice} EARLY BIRD WEEKEND
+          <div className="min-w-0 flex-1 flex flex-col justify-between">
+            <div className="flex items-center">
+              <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#011A53] text-white border border-white font-headline font-black text-[10pt] uppercase tracking-[0.04em] leading-none px-[1.8mm] py-[0.75mm]">
+                {FLYER_CONTENT.front.dock.badgeLabel}
               </span>
             </div>
-            <div
-              className={`font-headline font-black text-[12.2pt] uppercase tracking-tight leading-tight mt-[1mm] whitespace-nowrap ${
-                isWhite ? 'text-white' : 'text-[#011A53]'
-              }`}
-            >
+            <div className="font-headline font-black text-[12.2pt] uppercase tracking-tight leading-tight mt-[1mm] text-white whitespace-nowrap">
               {config.websiteUrl}
             </div>
-            <div
-              className={`font-mono text-[7.3pt] font-bold mt-[0.6mm] whitespace-nowrap ${
-                isWhite ? 'text-slate-200' : 'text-slate-700'
-              }`}
-            >
-              {config.stallsNotice} <span className="text-[#C8102E]">{config.contactEmail}</span>
+            <div className="font-body text-[10pt] font-semibold leading-[1.15] mt-[0.7mm] text-white">
+              {config.stallsNotice}{' '}
+              <span className="font-bold underline decoration-white/80">{config.contactEmail}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-[1.8mm] shrink-0">
-            <div className="text-right">
-              <div className="font-headline font-black text-[7.5pt] uppercase tracking-wide text-[#C8102E] leading-tight whitespace-nowrap">
-                {config.qrCaption}
-              </div>
-              <div
-                className={`font-mono text-[7pt] font-bold uppercase mt-[0.4mm] whitespace-nowrap ${
-                  isWhite ? 'text-slate-300' : 'text-slate-700'
-                }`}
-              >
-                BILLETTO UK
-              </div>
-            </div>
-            <div className="w-[15.5mm] h-[15.5mm] bg-white p-[0.6mm] border-2 border-[#011A53] shrink-0">
-              <QrSvg value={config.ticketUrl} darkColor="#011A53" lightColor="#FFFFFF" />
-            </div>
+          <div className="w-[21mm] h-[21mm] bg-white p-[0.8mm] border-2 border-[#011A53] shrink-0">
+            <QrSvg value={config.ticketUrl} darkColor="#011A53" lightColor="#FFFFFF" />
           </div>
         </div>
       </div>
@@ -388,7 +345,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             <div className="flex items-center justify-between gap-2 mb-[1.6mm]">
               <div className="flex items-center gap-[2mm] shrink-0">
                 <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.12em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
-                  {EVENT_CONTENT.brand.name} {EVENT_CONTENT.brand.year}
+                  {FLYER_CONTENT.brand.name} {FLYER_CONTENT.brand.year}
                 </span>
                 <div className="w-[9mm] h-[4.4mm] border border-white overflow-hidden shrink-0">
                   <StGeorgeCrossSvg />
@@ -424,7 +381,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             <div className={`flex items-center justify-between gap-2 ${sectionHeaderMb}`}>
               <div className="flex items-center gap-[2mm] min-w-0">
                 <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.1em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
-                  LIVE ARTISTS
+                  {FLYER_CONTENT.back.artistsBadge}
                 </span>
                 <span
                   className={`font-headline font-black text-[11.5pt] uppercase tracking-tight whitespace-nowrap ${
@@ -439,7 +396,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                   isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                 }`}
               >
-                + MORE TO COME
+                {FLYER_CONTENT.back.moreToComeLabel}
               </span>
             </div>
 
@@ -517,7 +474,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
             <div className={`flex items-center justify-between gap-2 ${sectionHeaderMb}`}>
               <div className="flex items-center gap-[2mm] min-w-0">
                 <span className="inline-flex items-center whitespace-nowrap shrink-0 bg-[#C8102E] text-white font-headline font-black text-[8pt] uppercase tracking-[0.1em] leading-none px-[2.2mm] py-[0.8mm] border border-white">
-                  GUEST SPEAKERS
+                  {FLYER_CONTENT.back.speakersBadge}
                 </span>
                 <span
                   className={`font-headline font-black text-[11.5pt] uppercase tracking-tight whitespace-nowrap ${
@@ -532,7 +489,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                   isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                 }`}
               >
-                + MORE TO COME
+                {FLYER_CONTENT.back.moreToComeLabel}
               </span>
             </div>
 
@@ -608,7 +565,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
       className={`a5-print-page relative overflow-hidden select-none shadow-[0_24px_60px_rgba(0,0,0,0.55)] ${sheetDimClass} ${
         isWhite ? 'bg-white text-[#011A53]' : 'bg-[#0b2875] text-white'
       }`}
-      aria-label={`${EVENT_CONTENT.brand.name} ${EVENT_CONTENT.brand.year} A5 Flyer ${side === 'front' ? 'Front' : 'Back'}`}
+      aria-label={`${FLYER_CONTENT.brand.name} ${FLYER_CONTENT.brand.year} A5 Flyer ${side === 'front' ? 'Front' : 'Back'}`}
     >
       {/* Authentic Website Background Layers */}
       {!isWhite && side === 'front' && (

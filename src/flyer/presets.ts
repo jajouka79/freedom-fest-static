@@ -1,7 +1,6 @@
 import { ARTISTS } from '../data/artists';
-import { EVENT_CONTENT } from '../data/eventContent';
-import { PILLARS } from '../data/pillars';
 import { SPEAKERS } from '../data/speakers';
+import { FLYER_CONTENT } from './flyerContent';
 import { FlyerConfig } from './types';
 
 export const PUBLISHED_ARTISTS = ARTISTS.filter((a) => a.publish);
@@ -12,50 +11,50 @@ export const DEFAULT_FREEDOM_FEST_FLYER: FlyerConfig = {
   sideMode: 'double-sided',
 
   logoScale: 100,
-  topBannerLeft: EVENT_CONTENT.brand.kicker,
-  topBannerRight: EVENT_CONTENT.brand.editionLabel,
-  heroLine1: EVENT_CONTENT.hero.line1,
-  heroLine2: EVENT_CONTENT.hero.line2,
-  heroLine3: EVENT_CONTENT.hero.line3,
-  tickerDates: EVENT_CONTENT.dates.displayRange,
-  tickerVenue: EVENT_CONTENT.venue.shortLine,
-  tickerTagline: EVENT_CONTENT.dates.includedSummary.toUpperCase(),
-  heroIntro: EVENT_CONTENT.manifesto.shortIntro,
+  topBannerLeft: FLYER_CONTENT.brand.kicker,
+  topBannerRight: FLYER_CONTENT.brand.editionLabel,
+  heroLine1: FLYER_CONTENT.front.heroLine1,
+  heroLine2: FLYER_CONTENT.front.heroLine2,
+  heroLine3: FLYER_CONTENT.front.heroLine3,
+  tickerDates: FLYER_CONTENT.front.dates,
+  tickerVenue: FLYER_CONTENT.front.venue,
+  tickerTagline: FLYER_CONTENT.front.tagline,
+  heroIntro: FLYER_CONTENT.front.introSummary,
 
-  pillars: PILLARS.map((p) => ({
+  pillars: FLYER_CONTENT.front.pillars.map((p) => ({
     title: p.title,
     description: p.description,
     accent: p.accent,
   })),
 
-  earlyBirdTitle: EVENT_CONTENT.tickets.earlyBird.shortTitle,
-  earlyBirdPrice: EVENT_CONTENT.tickets.earlyBird.priceFormatted,
-  earlyBirdDetails: EVENT_CONTENT.tickets.earlyBird.flyerSummary,
-  dayTicketsTitle: EVENT_CONTENT.tickets.dayTickets.title,
-  dayTicketsPrice: EVENT_CONTENT.tickets.dayTickets.priceLabel,
-  dayTicketsDetails: EVENT_CONTENT.tickets.dayTickets.flyerSummary,
-  glampingTitle: EVENT_CONTENT.tickets.glamping.title,
-  glampingPrice: EVENT_CONTENT.tickets.glamping.priceLabel,
-  glampingDetails: EVENT_CONTENT.tickets.glamping.flyerSummary,
+  earlyBirdTitle: FLYER_CONTENT.front.tickets.earlyBirdTitle,
+  earlyBirdPrice: FLYER_CONTENT.front.tickets.earlyBirdPrice,
+  earlyBirdDetails: FLYER_CONTENT.front.tickets.earlyBirdDetails,
+  dayTicketsTitle: FLYER_CONTENT.front.tickets.dayTicketsTitle,
+  dayTicketsPrice: FLYER_CONTENT.front.tickets.dayTicketsPrice,
+  dayTicketsDetails: FLYER_CONTENT.front.tickets.dayTicketsDetails,
+  glampingTitle: FLYER_CONTENT.front.tickets.glampingTitle,
+  glampingPrice: FLYER_CONTENT.front.tickets.glampingPrice,
+  glampingDetails: FLYER_CONTENT.front.tickets.glampingDetails,
   showGlampingPhoto: true,
 
-  backHeadlinePrefix: EVENT_CONTENT.manifesto.prefix.toUpperCase(),
-  backHeadlineHighlight: EVENT_CONTENT.manifesto.highlight.toUpperCase(),
-  backHeadlineSuffix: EVENT_CONTENT.manifesto.suffix.toUpperCase(),
-  backHeadlineOutline: EVENT_CONTENT.manifesto.outline.toUpperCase(),
-  backIntro: EVENT_CONTENT.hero.paragraph1,
+  backHeadlinePrefix: FLYER_CONTENT.back.headlinePrefix,
+  backHeadlineHighlight: FLYER_CONTENT.back.headlineHighlight,
+  backHeadlineSuffix: FLYER_CONTENT.back.headlineSuffix,
+  backHeadlineOutline: FLYER_CONTENT.back.headlineOutline,
+  backIntro: FLYER_CONTENT.front.description,
   showPortraits: true,
-  artistsHeading: 'LIVE MUSIC & COMEDY',
+  artistsHeading: FLYER_CONTENT.back.artistsHeading,
   artistNames: PUBLISHED_ARTISTS.map((a) => (a.alias ? `${a.title} — ${a.alias}` : a.title)),
-  speakersHeading: 'SPEAKERS & CONVERSATIONS',
+  speakersHeading: FLYER_CONTENT.back.speakersHeading,
   speakerNames: PUBLISHED_SPEAKERS.map((s) => (s.alias ? `${s.title} (${s.alias})` : s.title)),
 
-  websiteUrl: EVENT_CONTENT.brand.websiteUrl,
-  ticketUrl: EVENT_CONTENT.tickets.checkoutUrl,
-  qrCaption: 'SCAN FOR TICKETS',
-  stallsNotice: EVENT_CONTENT.brand.stallsNotice,
-  contactEmail: EVENT_CONTENT.brand.contactEmail,
-  footerCopyright: EVENT_CONTENT.brand.copyright.replace(/\.$/, ''),
+  websiteUrl: FLYER_CONTENT.front.dock.websiteUrl,
+  ticketUrl: FLYER_CONTENT.front.dock.ticketUrl,
+  qrCaption: FLYER_CONTENT.front.dock.qrCaption,
+  stallsNotice: FLYER_CONTENT.front.dock.stallsNotice,
+  contactEmail: FLYER_CONTENT.front.dock.contactEmail,
+  footerCopyright: FLYER_CONTENT.brand.copyright,
 
   includeBleed: false,
   showCropMarks: true,
