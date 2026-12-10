@@ -32,6 +32,8 @@ import {
   FlyerThemeId,
 } from './types';
 
+declare const __HAS_FLYER_FILE_SYNC__: boolean;
+
 const OVERRIDES_STORAGE_KEY = 'ff_a5_flyer_overrides_v1';
 
 type EditorTab = 'front' | 'back' | 'print';
@@ -147,19 +149,21 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     next: Partial<FlyerConfig>,
     keepalive = false
   ): Promise<void> => {
-    try {
-      const res = await fetch('/api/flyer/overrides', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(next),
-        keepalive,
-      });
-      if (res.ok) {
-        clearLocalStorageOverrides();
-        return;
+    if (typeof __HAS_FLYER_FILE_SYNC__ !== 'undefined' && __HAS_FLYER_FILE_SYNC__) {
+      try {
+        const res = await fetch('/api/flyer/overrides', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(next),
+          keepalive,
+        });
+        if (res.ok) {
+          clearLocalStorageOverrides();
+          return;
+        }
+      } catch {
+        // Fallback to localStorage if dev backend is unavailable
       }
-    } catch {
-      // Static build without Express backend — fall back to localStorage
     }
     saveLocalStorageOverrides(next);
   };
@@ -167,25 +171,27 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   useEffect(() => {
     let cancelled = false;
     const loadFromWorkspace = async () => {
-      try {
-        const res = await fetch('/api/flyer/overrides', { cache: 'no-store' });
-        if (res.ok) {
-          const payload = (await res.json()) as {
-            overrides?: Partial<FlyerConfig> | null;
-            source?: string;
-          };
-          if (!cancelled && !hasUserEditsRef.current && payload.source === 'file' && payload.overrides) {
-            overridesRef.current = payload.overrides;
-            setOverrides(payload.overrides);
-            clearLocalStorageOverrides();
-            return;
+      if (typeof __HAS_FLYER_FILE_SYNC__ !== 'undefined' && __HAS_FLYER_FILE_SYNC__) {
+        try {
+          const res = await fetch('/api/flyer/overrides', { cache: 'no-store' });
+          if (res.ok) {
+            const payload = (await res.json()) as {
+              overrides?: Partial<FlyerConfig> | null;
+              source?: string;
+            };
+            if (!cancelled && !hasUserEditsRef.current && payload.source === 'file' && payload.overrides) {
+              overridesRef.current = payload.overrides;
+              setOverrides(payload.overrides);
+              clearLocalStorageOverrides();
+              return;
+            }
+            if (payload.source === 'file') {
+              return;
+            }
           }
-          if (payload.source === 'file') {
-            return;
-          }
+        } catch {
+          // Fallback to bundled + localStorage overrides
         }
-      } catch {
-        // Static build fallback
       }
 
       if (!cancelled && !hasUserEditsRef.current) {

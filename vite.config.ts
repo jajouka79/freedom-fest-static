@@ -4,9 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   return {
     base: './',
+    define: {
+      __HAS_FLYER_FILE_SYNC__: JSON.stringify(command === 'serve'),
+    },
     plugins: [
       react(),
       tailwindcss(),
