@@ -17,37 +17,39 @@
     {
       "id": "catherine-blaicklock",
       "title": "Catherine Blaicklock",
-      "subtitle": "",
+      "subtitle": "brext party founder, hidden halal",
       "imageUrl": "/src/assets/images/speaker_catherine_blaicklock.jpg",
       "imagePositionClass": "object-top"
     },
     {
       "id": "graham-moore",
       "title": "Graham Moore",
-      "subtitle": "A.K.A Daddy Dragon",
+      "subtitle": "A.K.A Daddy Dragon, english constitution",
       "imageUrl": "/src/assets/images/speaker_graham_moore.jpg",
       "imagePositionClass": "object-top"
     },
     {
       "id": "kamyar-fayaz",
       "title": "Kamyar Fayaz",
-      "subtitle": "",
+      "subtitle": "kampersian, religious extremism",
       "imageUrl": "/src/assets/images/speaker_kamyar_fayaz.jpg",
       "imagePositionClass": "object-top"
     },
     {
       "id": "richard-donaldson",
       "title": "Richard Donaldson",
-      "subtitle": "",
+      "subtitle": "frontline alliance, community organisation",
       "imageUrl": "/src/assets/images/speaker_richard_donaldson.jpg",
       "imagePositionClass": "object-top"
     },
     {
       "id": "will-coleshill",
       "title": "Will Coleshill",
-      "subtitle": "",
+      "subtitle": "journalism, free speech, civil liberties",
       "imageUrl": "/src/assets/images/speaker_will_coleshill.jpg",
       "imagePositionClass": "object-top"
     }
-  ]
+  ],
+  "includeBleed": true,
+  "showSafeGuides": true
 }
