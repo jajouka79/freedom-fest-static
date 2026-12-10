@@ -36,6 +36,7 @@ import {
 declare const __HAS_FLYER_FILE_SYNC__: boolean;
 
 const OVERRIDES_STORAGE_KEY = 'ff_a5_flyer_overrides_v1';
+const BUNDLED_SIGNATURE_KEY = 'ff_a5_flyer_bundled_sig_v1';
 
 type EditorTab = 'front' | 'back' | 'print';
 type ZoomLevel = '0.68' | '0.8' | '0.92' | '1';
@@ -70,8 +71,11 @@ function loadLocalStorageOverrides(): Partial<FlyerConfig> {
   return {};
 }
 
-function saveLocalStorageOverrides(next: Partial<FlyerConfig>) {
+function saveLocalStorageOverrides(next: Partial<FlyerConfig>, baseSignature?: string) {
   try {
+    if (baseSignature !== undefined) {
+      window.localStorage.setItem(BUNDLED_SIGNATURE_KEY, baseSignature);
+    }
     if (Object.keys(next).length === 0) {
       window.localStorage.removeItem(OVERRIDES_STORAGE_KEY);
     } else {
@@ -87,6 +91,22 @@ function clearLocalStorageOverrides() {
     window.localStorage.removeItem(OVERRIDES_STORAGE_KEY);
   } catch {
     // Ignore storage errors
+  }
+}
+
+function readStoredBundledSignature(): string | null {
+  try {
+    return window.localStorage.getItem(BUNDLED_SIGNATURE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredBundledSignature(signature: string) {
+  try {
+    window.localStorage.setItem(BUNDLED_SIGNATURE_KEY, signature);
+  } catch {
+    // Ignore storage quota errors
   }
 }
 
@@ -131,6 +151,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const exportStageRef = useRef<HTMLDivElement | null>(null);
   const overridesRef = useRef<Partial<FlyerConfig>>(overrides);
+  const baseSignatureRef = useRef<string>(JSON.stringify(getBundledOverrides()));
   const saveTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const hasPendingSaveRef = useRef(false);
@@ -151,7 +172,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
   const overrideCount = useMemo(() => Object.keys(overrides).length, [overrides]);
 
   const persistOverridesToWorkspace = async (next: Partial<FlyerConfig>): Promise<void> => {
-    saveLocalStorageOverrides(next);
+    saveLocalStorageOverrides(next, baseSignatureRef.current);
     if (typeof __HAS_FLYER_FILE_SYNC__ !== 'undefined' && __HAS_FLYER_FILE_SYNC__) {
       try {
         await fetch('/api/flyer/overrides', {
@@ -190,9 +211,20 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
 
       if (!cancelled && !hasUserEditsRef.current) {
         const base = fileOverrides ?? getBundledOverrides();
-        const merged = Object.keys(local).length > 0 ? { ...base, ...local } : base;
-        overridesRef.current = merged;
-        setOverrides(merged);
+        const baseSig = JSON.stringify(base);
+        baseSignatureRef.current = baseSig;
+        const storedSig = readStoredBundledSignature();
+
+        let next = base;
+        if (storedSig !== baseSig) {
+          clearLocalStorageOverrides();
+          writeStoredBundledSignature(baseSig);
+        } else if (Object.keys(local).length > 0) {
+          next = { ...base, ...local };
+        }
+
+        overridesRef.current = next;
+        setOverrides(next);
       }
     };
 
@@ -210,7 +242,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
         saveTimerRef.current = null;
       }
       hasPendingSaveRef.current = false;
-      saveLocalStorageOverrides(overridesRef.current);
+      saveLocalStorageOverrides(overridesRef.current, baseSignatureRef.current);
     };
 
     window.addEventListener('pagehide', flushPendingSave);
@@ -293,7 +325,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     overridesRef.current = next;
     hasUserEditsRef.current = true;
     setOverrides(next);
-    saveLocalStorageOverrides(next);
+    saveLocalStorageOverrides(next, baseSignatureRef.current);
 
     if (saveTimerRef.current !== null) {
       window.clearTimeout(saveTimerRef.current);
