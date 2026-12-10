@@ -1,5 +1,18 @@
 import { CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, Download, Loader2, Printer, RotateCcw } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowUp,
+  Check,
+  Download,
+  ImagePlus,
+  Loader2,
+  Plus,
+  Printer,
+  RotateCcw,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { FLYER_CONTENT } from './flyerContent';
 import { FlyerSheet } from './FlyerSheet';
 import { exportFlyerPagesToPdf } from './pdfExport';
@@ -9,7 +22,14 @@ import {
   mergeFlyerConfig,
   updateFlyerOverride,
 } from './presets';
-import { FlyerConfig, FlyerSideMode, FlyerThemeId } from './types';
+import {
+  FlyerConfig,
+  FlyerPillar,
+  FlyerPillarIcon,
+  FlyerRosterCard,
+  FlyerSideMode,
+  FlyerThemeId,
+} from './types';
 
 const OVERRIDES_STORAGE_KEY = 'ff_a5_flyer_overrides_v1';
 
@@ -33,6 +53,34 @@ function loadInitialOverrides(): Partial<FlyerConfig> {
     // Ignore storage read errors
   }
   return {};
+}
+
+async function readResizedImageDataUrl(file: File): Promise<string> {
+  const rawUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ''));
+    reader.onerror = () => reject(new Error('Failed to read image file'));
+    reader.readAsDataURL(file);
+  });
+
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error('Invalid image file'));
+    el.src = rawUrl;
+  });
+
+  const maxSide = 420;
+  const scale = Math.min(1, maxSide / Math.max(img.width, img.height, 1));
+  const w = Math.max(1, Math.round(img.width * scale));
+  const h = Math.max(1, Math.round(img.height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return rawUrl;
+  ctx.drawImage(img, 0, 0, w, h);
+  return canvas.toDataURL('image/jpeg', 0.85);
 }
 
 export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
@@ -135,6 +183,68 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
 
   const updateField = <K extends keyof FlyerConfig>(key: K, value: FlyerConfig[K]) => {
     setOverrides((prev) => updateFlyerOverride(prev, DEFAULT_FREEDOM_FEST_FLYER, key, value));
+  };
+
+  const updatePillar = (index: number, patch: Partial<FlyerPillar>) => {
+    const next = config.pillars.map((pillar, i) => (i === index ? { ...pillar, ...patch } : pillar));
+    updateField('pillars', next);
+  };
+
+  const updateRosterCard = (
+    listKey: 'artistCards' | 'speakerCards',
+    index: number,
+    patch: Partial<FlyerRosterCard>
+  ) => {
+    const next = config[listKey].map((card, i) => (i === index ? { ...card, ...patch } : card));
+    updateField(listKey, next);
+  };
+
+  const moveRosterCard = (
+    listKey: 'artistCards' | 'speakerCards',
+    index: number,
+    direction: -1 | 1
+  ) => {
+    const target = index + direction;
+    const list = config[listKey];
+    if (target < 0 || target >= list.length) return;
+    const next = [...list];
+    [next[index], next[target]] = [next[target], next[index]];
+    updateField(listKey, next);
+  };
+
+  const removeRosterCard = (listKey: 'artistCards' | 'speakerCards', index: number) => {
+    updateField(
+      listKey,
+      config[listKey].filter((_, i) => i !== index)
+    );
+  };
+
+  const addRosterCard = (listKey: 'artistCards' | 'speakerCards') => {
+    const isArtist = listKey === 'artistCards';
+    const nextCard: FlyerRosterCard = {
+      id: `${isArtist ? 'artist' : 'speaker'}-${Date.now()}`,
+      title: isArtist ? 'NEW ARTIST' : 'New Speaker',
+      subtitle: isArtist ? 'LIVE SET' : '',
+    };
+    updateField(listKey, [...config[listKey], nextCard]);
+  };
+
+  const handleRosterImageUpload = async (
+    listKey: 'artistCards' | 'speakerCards',
+    index: number,
+    file: File | undefined
+  ) => {
+    if (!file) return;
+    try {
+      const dataUrl = await readResizedImageDataUrl(file);
+      updateRosterCard(listKey, index, {
+        imageUrl: dataUrl,
+        imageFitClass: 'object-cover',
+        imagePositionClass: listKey === 'speakerCards' ? 'object-top' : 'object-center',
+      });
+    } catch {
+      // Ignore unreadable image upload
+    }
   };
 
   const handleExportPdf = () => {
@@ -364,6 +474,80 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
 
                 <div className="border-t border-[#1a3b8b] pt-5 space-y-3">
                   <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
+                    Feature Boxes (4)
+                  </h2>
+
+                  <div className="space-y-2.5">
+                    {config.pillars.slice(0, 4).map((pillar, idx) => {
+                      const currentIcon: FlyerPillarIcon =
+                        pillar.icon ??
+                        (idx === 0 ? 'mic' : idx === 1 ? 'music' : idx === 2 ? 'laugh' : 'tent');
+                      return (
+                        <div
+                          key={`pillar-${idx}`}
+                          className="bg-[#000B26] border border-[#1a3b8b] p-2.5 space-y-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[11px] text-slate-300 font-bold">
+                              Box #{idx + 1}
+                            </span>
+
+                            <div className="flex items-center gap-1.5">
+                              <select
+                                aria-label={`Feature box ${idx + 1} icon`}
+                                value={currentIcon}
+                                onChange={(e) =>
+                                  updatePillar(idx, { icon: e.target.value as FlyerPillarIcon })
+                                }
+                                className="bg-[#011A53] border border-[#1a3b8b] focus:border-white px-1.5 py-0.5 text-[10px] text-slate-200 focus:outline-none cursor-pointer"
+                              >
+                                <option value="mic">Talks (Mic)</option>
+                                <option value="music">Music</option>
+                                <option value="laugh">Comedy</option>
+                                <option value="tent">Festival (Tent)</option>
+                              </select>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updatePillar(idx, {
+                                    accent: pillar.accent === 'red' ? 'white' : 'red',
+                                  })
+                                }
+                                aria-label={`Toggle feature box ${idx + 1} accent`}
+                                className={`px-2 py-0.5 text-[10px] font-headline font-bold uppercase border cursor-pointer ${
+                                  pillar.accent === 'red'
+                                    ? 'bg-[#C8102E] text-white border-white'
+                                    : 'bg-white text-[#011A53] border-[#1a3b8b]'
+                                }`}
+                              >
+                                {pillar.accent === 'red' ? 'Red' : 'White'}
+                              </button>
+                            </div>
+                          </div>
+
+                          <input
+                            type="text"
+                            aria-label={`Feature box ${idx + 1} title`}
+                            value={pillar.title}
+                            onChange={(e) => updatePillar(idx, { title: e.target.value })}
+                            className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-white focus:outline-none"
+                          />
+                          <textarea
+                            rows={2}
+                            aria-label={`Feature box ${idx + 1} description`}
+                            value={pillar.description}
+                            onChange={(e) => updatePillar(idx, { description: e.target.value })}
+                            className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-slate-200 focus:outline-none resize-none leading-snug"
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="border-t border-[#1a3b8b] pt-5 space-y-3">
+                  <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
                     Tickets &amp; Glamping
                   </h2>
 
@@ -473,7 +657,7 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
               <>
                 <div className="space-y-3">
                   <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
-                    Back Manifesto &amp; Roster
+                    Back Manifesto &amp; Banner
                   </h2>
 
                   <div>
@@ -491,12 +675,33 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                       className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none"
                     />
                   </div>
+                </div>
+
+                {/* Artists Studio Controls */}
+                <div className="border-t border-[#1a3b8b] pt-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
+                      Artists ({config.artistCards.length})
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => addRosterCard('artistCards')}
+                      className="inline-flex items-center gap-1 bg-[#C8102E] hover:bg-[#ff2a4b] text-white font-headline text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 border border-white cursor-pointer"
+                    >
+                      <Plus className="w-3 h-3" />
+                      <span>Add Artist</span>
+                    </button>
+                  </div>
 
                   <div>
-                    <label className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="flyer-artists-heading"
+                      className="block text-xs text-slate-300 mb-1"
+                    >
                       Artists Heading
                     </label>
                     <input
+                      id="flyer-artists-heading"
                       type="text"
                       value={config.artistsHeading}
                       onChange={(e) => updateField('artistsHeading', e.target.value)}
@@ -504,11 +709,146 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                     />
                   </div>
 
+                  <div className="space-y-2">
+                      {config.artistCards.map((artist, idx) => (
+                        <div
+                          key={artist.id}
+                          className="bg-[#000B26] border border-[#1a3b8b] p-2.5 space-y-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              {artist.imageUrl ? (
+                                <img
+                                  src={artist.imageUrl}
+                                  alt={artist.title}
+                                  className="w-7 h-7 object-cover border border-white/30 shrink-0 filter grayscale"
+                                />
+                              ) : (
+                                <span className="w-7 h-7 flex items-center justify-center border border-[#1a3b8b] bg-[#011A53] text-[9px] font-mono text-slate-300 shrink-0">
+                                  TXT
+                                </span>
+                              )}
+                              <span className="font-mono text-[11px] text-slate-300 font-bold">
+                                #{idx + 1}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-1 shrink-0">
+                              <label
+                                className="inline-flex items-center gap-1 px-1.5 py-1 text-[10px] font-headline font-bold uppercase bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] text-slate-200 cursor-pointer"
+                                title="Upload photo"
+                              >
+                                <ImagePlus className="w-3 h-3" />
+                                <span>{artist.imageUrl ? 'Photo' : '+ Photo'}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  aria-label={`Upload photo for artist ${idx + 1}`}
+                                  onChange={(e) => {
+                                    void handleRosterImageUpload(
+                                      'artistCards',
+                                      idx,
+                                      e.target.files?.[0]
+                                    );
+                                    e.target.value = '';
+                                  }}
+                                  className="sr-only"
+                                />
+                              </label>
+                              {artist.imageUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateRosterCard('artistCards', idx, { imageUrl: undefined })
+                                  }
+                                  aria-label={`Remove photo for artist ${idx + 1}`}
+                                  title="Text-only box (remove photo)"
+                                  className="p-1 text-slate-300 hover:text-white border border-[#1a3b8b] bg-[#011A53] cursor-pointer"
+                                >
+                                  <X className="w-3 h-3" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => moveRosterCard('artistCards', idx, -1)}
+                                disabled={idx === 0}
+                                aria-label={`Move artist ${idx + 1} up`}
+                                className="p-1 text-slate-300 hover:text-white disabled:opacity-35 border border-[#1a3b8b] bg-[#011A53] cursor-pointer disabled:cursor-default"
+                              >
+                                <ArrowUp className="w-3 h-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => moveRosterCard('artistCards', idx, 1)}
+                                disabled={idx === config.artistCards.length - 1}
+                                aria-label={`Move artist ${idx + 1} down`}
+                                className="p-1 text-slate-300 hover:text-white disabled:opacity-35 border border-[#1a3b8b] bg-[#011A53] cursor-pointer disabled:cursor-default"
+                              >
+                                <ArrowDown className="w-3 h-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => removeRosterCard('artistCards', idx)}
+                                aria-label={`Delete artist ${idx + 1}`}
+                                className="p-1 text-slate-300 hover:text-[#ff2a4b] border border-[#1a3b8b] bg-[#011A53] cursor-pointer"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <input
+                              type="text"
+                              value={artist.title}
+                              aria-label={`Artist ${idx + 1} title`}
+                              placeholder="Artist name or heading"
+                              onChange={(e) =>
+                                updateRosterCard('artistCards', idx, { title: e.target.value })
+                              }
+                              className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-white focus:outline-none"
+                            />
+                            <input
+                              type="text"
+                              value={artist.subtitle ?? ''}
+                              aria-label={`Artist ${idx + 1} subtitle`}
+                              placeholder="Tagline / subtitle"
+                              onChange={(e) =>
+                                updateRosterCard('artistCards', idx, { subtitle: e.target.value })
+                              }
+                              className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-slate-200 focus:outline-none"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Speakers Studio Controls */}
+                <div className="border-t border-[#1a3b8b] pt-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-headline text-xs font-black uppercase tracking-widest text-[#ff2a4b]">
+                      Speakers ({config.speakerCards.length})
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => addRosterCard('speakerCards')}
+                      className="inline-flex items-center gap-1 bg-[#C8102E] hover:bg-[#ff2a4b] text-white font-headline text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 border border-white cursor-pointer"
+                    >
+                      <Plus className="w-3 h-3" />
+                      <span>Add Speaker</span>
+                    </button>
+                  </div>
+
                   <div>
-                    <label className="block text-xs text-slate-300 mb-1">
+                    <label
+                      htmlFor="flyer-speakers-heading"
+                      className="block text-xs text-slate-300 mb-1"
+                    >
                       Speakers Heading
                     </label>
                     <input
+                      id="flyer-speakers-heading"
                       type="text"
                       value={config.speakersHeading}
                       onChange={(e) => updateField('speakersHeading', e.target.value)}
@@ -516,52 +856,119 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                     />
                   </div>
 
-                  <label className="flex items-center justify-between text-xs text-slate-200 bg-[#000B26] border border-[#1a3b8b] p-3 cursor-pointer">
-                    <span>Show Artist &amp; Speaker Portraits</span>
-                    <input
-                      type="checkbox"
-                      checked={config.showPortraits}
-                      onChange={(e) => updateField('showPortraits', e.target.checked)}
-                      className="h-4 w-4 accent-[#C8102E] cursor-pointer"
-                    />
-                  </label>
+                  <div className="space-y-2">
+                      {config.speakerCards.map((speaker, idx) => (
+                        <div
+                          key={speaker.id}
+                          className="bg-[#000B26] border border-[#1a3b8b] p-2.5 space-y-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              {speaker.imageUrl ? (
+                                <img
+                                  src={speaker.imageUrl}
+                                  alt={speaker.title}
+                                  className="w-7 h-7 object-cover object-top border border-white/30 shrink-0 filter grayscale"
+                                />
+                              ) : (
+                                <span className="w-7 h-7 flex items-center justify-center border border-[#1a3b8b] bg-[#011A53] text-[9px] font-mono text-slate-300 shrink-0">
+                                  TXT
+                                </span>
+                              )}
+                              <span className="font-mono text-[11px] text-slate-300 font-bold">
+                                #{idx + 1}
+                              </span>
+                            </div>
 
-                  {!config.showPortraits && (
-                    <>
-                      <div>
-                        <label className="block text-xs text-slate-300 mb-1">
-                          Artists List (one per line)
-                        </label>
-                        <textarea
-                          rows={5}
-                          value={config.artistNames.join('\n')}
-                          onChange={(e) =>
-                            updateField(
-                              'artistNames',
-                              e.target.value.split('\n').filter((l) => l.trim().length > 0)
-                            )
-                          }
-                          className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none leading-relaxed"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs text-slate-300 mb-1">
-                          Speakers List (one per line)
-                        </label>
-                        <textarea
-                          rows={6}
-                          value={config.speakerNames.join('\n')}
-                          onChange={(e) =>
-                            updateField(
-                              'speakerNames',
-                              e.target.value.split('\n').filter((l) => l.trim().length > 0)
-                            )
-                          }
-                          className="w-full bg-[#000B26] border border-[#1a3b8b] focus:border-white px-3 py-1.5 text-xs text-white focus:outline-none leading-relaxed"
-                        />
-                      </div>
-                    </>
-                  )}
+                            <div className="flex items-center gap-1 shrink-0">
+                              <label
+                                className="inline-flex items-center gap-1 px-1.5 py-1 text-[10px] font-headline font-bold uppercase bg-[#011A53] hover:bg-[#082d8c] border border-[#1a3b8b] text-slate-200 cursor-pointer"
+                                title="Upload photo"
+                              >
+                                <ImagePlus className="w-3 h-3" />
+                                <span>{speaker.imageUrl ? 'Photo' : '+ Photo'}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  aria-label={`Upload photo for speaker ${idx + 1}`}
+                                  onChange={(e) => {
+                                    void handleRosterImageUpload(
+                                      'speakerCards',
+                                      idx,
+                                      e.target.files?.[0]
+                                    );
+                                    e.target.value = '';
+                                  }}
+                                  className="sr-only"
+                                />
+                              </label>
+                              {speaker.imageUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateRosterCard('speakerCards', idx, { imageUrl: undefined })
+                                  }
+                                  aria-label={`Remove photo for speaker ${idx + 1}`}
+                                  title="Text-only box (remove photo)"
+                                  className="p-1 text-slate-300 hover:text-white border border-[#1a3b8b] bg-[#011A53] cursor-pointer"
+                                >
+                                  <X className="w-3 h-3" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => moveRosterCard('speakerCards', idx, -1)}
+                                disabled={idx === 0}
+                                aria-label={`Move speaker ${idx + 1} up`}
+                                className="p-1 text-slate-300 hover:text-white disabled:opacity-35 border border-[#1a3b8b] bg-[#011A53] cursor-pointer disabled:cursor-default"
+                              >
+                                <ArrowUp className="w-3 h-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => moveRosterCard('speakerCards', idx, 1)}
+                                disabled={idx === config.speakerCards.length - 1}
+                                aria-label={`Move speaker ${idx + 1} down`}
+                                className="p-1 text-slate-300 hover:text-white disabled:opacity-35 border border-[#1a3b8b] bg-[#011A53] cursor-pointer disabled:cursor-default"
+                              >
+                                <ArrowDown className="w-3 h-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => removeRosterCard('speakerCards', idx)}
+                                aria-label={`Delete speaker ${idx + 1}`}
+                                className="p-1 text-slate-300 hover:text-[#ff2a4b] border border-[#1a3b8b] bg-[#011A53] cursor-pointer"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <input
+                              type="text"
+                              value={speaker.title}
+                              aria-label={`Speaker ${idx + 1} name`}
+                              placeholder="Speaker name"
+                              onChange={(e) =>
+                                updateRosterCard('speakerCards', idx, { title: e.target.value })
+                              }
+                              className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-white focus:outline-none"
+                            />
+                            <input
+                              type="text"
+                              value={speaker.subtitle ?? ''}
+                              aria-label={`Speaker ${idx + 1} subtitle`}
+                              placeholder="Alias or subtitle (optional)"
+                              onChange={(e) =>
+                                updateRosterCard('speakerCards', idx, { subtitle: e.target.value })
+                              }
+                              className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-slate-200 focus:outline-none"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                  </div>
                 </div>
               </>
             )}

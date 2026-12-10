@@ -8,6 +8,8 @@ export function mergeFlyerConfig(
     ...defaults,
     ...overrides,
     pillars: overrides.pillars ?? defaults.pillars,
+    artistCards: overrides.artistCards ?? defaults.artistCards,
+    speakerCards: overrides.speakerCards ?? defaults.speakerCards,
     artistNames: overrides.artistNames ?? defaults.artistNames,
     speakerNames: overrides.speakerNames ?? defaults.speakerNames,
   };

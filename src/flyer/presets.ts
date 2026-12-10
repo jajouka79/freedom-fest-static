@@ -44,8 +44,30 @@ export const DEFAULT_FREEDOM_FEST_FLYER: FlyerConfig = {
   backIntro: FLYER_CONTENT.front.description,
   showPortraits: true,
   artistsHeading: FLYER_CONTENT.back.artistsHeading,
+  artistCards: [
+    ...PUBLISHED_ARTISTS.map((a) => ({
+      id: a.id,
+      title: a.title,
+      subtitle: a.alias ?? a.roleTag,
+      imageUrl: a.imageUrl,
+      imageFitClass: a.imageFitClass,
+      imagePositionClass: a.imagePositionClass,
+    })),
+    {
+      id: 'send-to-note',
+      title: FLYER_CONTENT.back.extraArtistBoxPrefix,
+      subtitle: FLYER_CONTENT.back.extraArtistBoxText,
+    },
+  ],
   artistNames: PUBLISHED_ARTISTS.map((a) => (a.alias ? `${a.title} — ${a.alias}` : a.title)),
   speakersHeading: FLYER_CONTENT.back.speakersHeading,
+  speakerCards: PUBLISHED_SPEAKERS.map((s) => ({
+    id: s.id,
+    title: s.title,
+    subtitle: s.alias ?? '',
+    imageUrl: s.imageUrl,
+    imagePositionClass: s.imagePositionClass ?? 'object-top',
+  })),
   speakerNames: PUBLISHED_SPEAKERS.map((s) => (s.alias ? `${s.title} (${s.alias})` : s.title)),
 
   websiteUrl: FLYER_CONTENT.front.dock.websiteUrl,

@@ -1,10 +1,22 @@
 export type FlyerThemeId = 'website-royal' | 'print-white';
 export type FlyerSideMode = 'double-sided' | 'front-only';
 
+export type FlyerPillarIcon = 'mic' | 'music' | 'laugh' | 'tent';
+
 export interface FlyerPillar {
   title: string;
   description: string;
   accent: 'red' | 'white';
+  icon?: FlyerPillarIcon;
+}
+
+export interface FlyerRosterCard {
+  id: string;
+  title: string;
+  subtitle?: string;
+  imageUrl?: string;
+  imageFitClass?: string;
+  imagePositionClass?: string;
 }
 
 export interface FlyerConfig {
@@ -45,8 +57,10 @@ export interface FlyerConfig {
   backIntro: string;
   showPortraits: boolean;
   artistsHeading: string;
+  artistCards: FlyerRosterCard[];
   artistNames: string[];
   speakersHeading: string;
+  speakerCards: FlyerRosterCard[];
   speakerNames: string[];
 
   // Prominent website, QR & footer

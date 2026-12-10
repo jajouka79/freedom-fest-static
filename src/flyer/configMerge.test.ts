@@ -38,8 +38,10 @@ function makeSampleDefaults(): FlyerConfig {
     backIntro: FLYER_CONTENT.front.description,
     showPortraits: true,
     artistsHeading: FLYER_CONTENT.back.artistsHeading,
+    artistCards: [{ id: 'artist-a', title: 'Artist A', subtitle: 'Live' }],
     artistNames: ['Artist A'],
     speakersHeading: FLYER_CONTENT.back.speakersHeading,
+    speakerCards: [{ id: 'speaker-a', title: 'Speaker A', subtitle: '' }],
     speakerNames: ['Speaker A'],
     websiteUrl: FLYER_CONTENT.front.dock.websiteUrl,
     ticketUrl: FLYER_CONTENT.front.dock.ticketUrl,
@@ -57,6 +59,8 @@ test('flyer content has its own dedicated source independent of website EVENT_CO
   assert.ok(FLYER_CONTENT.front.description.includes('freedom of speech'));
   assert.ok(EVENT_CONTENT.hero.paragraph1.includes('freedom of thought'));
   assert.equal(FLYER_CONTENT.front.dock.badgeLabel, 'TICKETS AND MORE INFO');
+  assert.equal(FLYER_CONTENT.front.dock.ticketUrl, 'https://www.freedomfestleicester.co.uk');
+  assert.ok(FLYER_CONTENT.back.extraArtistBoxText.includes('Andrew Lawrence'));
   assert.equal(FLYER_CONTENT.front.pillars.length, 4);
 });
 

@@ -57,7 +57,7 @@ export const FLYER_CONTENT = {
     dock: {
       badgeLabel: 'TICKETS AND MORE INFO',
       websiteUrl: 'www.freedomfestleicester.co.uk',
-      ticketUrl: 'https://billetto.co.uk/e/freedom-fest-tickets-2101567/select',
+      ticketUrl: 'https://www.freedomfestleicester.co.uk',
       qrCaption: 'SCAN FOR TICKETS',
       stallsNotice: 'WANT A STALL OR TO PERFORM?',
       contactEmail: 'frpromotions@protonmail.com',
@@ -75,5 +75,7 @@ export const FLYER_CONTENT = {
     speakersBadge: 'GUEST SPEAKERS',
     speakersHeading: 'SPEAKERS & CONVERSATIONS',
     moreToComeLabel: '+ MORE TO COME',
+    extraArtistBoxPrefix: 'Please send to',
+    extraArtistBoxText: 'Andrew Lawrence, Katie Hopkins, Leo Kearse, Nicholas De Santo',
   },
 } as const;

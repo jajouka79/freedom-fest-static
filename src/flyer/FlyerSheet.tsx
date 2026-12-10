@@ -3,20 +3,21 @@ import glampingBellTentsImg from '../assets/images/glamping_bell_tents_179679343
 import { FestivalLogo, StGeorgeCrossSvg } from '../components/BritishFlags';
 import { getFlyerRosterLayout } from './configMerge';
 import { FLYER_CONTENT } from './flyerContent';
-import { PUBLISHED_ARTISTS, PUBLISHED_SPEAKERS } from './presets';
 import { QrSvg } from './QrSvg';
-import { FlyerConfig } from './types';
+import { FlyerConfig, FlyerPillarIcon } from './types';
 
 interface FlyerSheetProps {
   config: FlyerConfig;
   side: 'front' | 'back';
 }
 
-function PillarIconSvg({ index }: { index: number }) {
+function PillarIconSvg({ icon, index }: { icon?: FlyerPillarIcon; index: number }) {
   const cls = 'w-[5.8mm] h-[5.8mm]';
-  if (index === 0) return <Mic className={cls} strokeWidth={2.2} aria-hidden="true" />;
-  if (index === 1) return <Music className={cls} strokeWidth={2.2} aria-hidden="true" />;
-  if (index === 2) return <Laugh className={cls} strokeWidth={2.2} aria-hidden="true" />;
+  const resolved: FlyerPillarIcon =
+    icon ?? (index === 0 ? 'mic' : index === 1 ? 'music' : index === 2 ? 'laugh' : 'tent');
+  if (resolved === 'mic') return <Mic className={cls} strokeWidth={2.2} aria-hidden="true" />;
+  if (resolved === 'music') return <Music className={cls} strokeWidth={2.2} aria-hidden="true" />;
+  if (resolved === 'laugh') return <Laugh className={cls} strokeWidth={2.2} aria-hidden="true" />;
   return <Tent className={cls} strokeWidth={2.2} aria-hidden="true" />;
 }
 
@@ -143,7 +144,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                       : 'bg-white text-[#011A53] border-[#C8102E]'
                   }`}
                 >
-                  <PillarIconSvg index={idx} />
+                  <PillarIconSvg icon={pillar.icon} index={idx} />
                 </div>
                 <div className="min-w-0">
                   <div
@@ -305,8 +306,8 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
 
   const renderBack = () => {
     const rosterLayout = getFlyerRosterLayout(
-      PUBLISHED_ARTISTS.length,
-      PUBLISHED_SPEAKERS.length
+      config.artistCards.length,
+      config.speakerCards.length
     );
     const gridColsClass = rosterLayout.columns === 4 ? 'grid-cols-4' : 'grid-cols-3';
     const isNormal = rosterLayout.density === 'normal';
@@ -321,10 +322,10 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
     const sectionHeaderMb = isNormal ? 'mb-[2mm]' : isBalanced ? 'mb-[1.6mm]' : 'mb-[1.4mm]';
     const cardGridGap = isNormal ? 'gap-[2mm]' : isBalanced ? 'gap-[1.7mm]' : 'gap-[1.5mm]';
     const cardPad = isNormal
-      ? 'gap-[1.8mm] p-[1.5mm]'
+      ? 'gap-[1.8mm] px-[1.5mm] py-[1.5mm]'
       : isBalanced
-      ? 'gap-[1.6mm] p-[1.4mm]'
-      : 'gap-[1.3mm] p-[1.2mm]';
+      ? 'gap-[1.6mm] px-[1.4mm] py-[1.4mm]'
+      : 'gap-[1.3mm] px-[1.2mm] py-[1.2mm]';
     const artistThumbClass = isNormal
       ? 'w-[22mm] h-[22mm]'
       : isBalanced
@@ -360,7 +361,11 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               isWhite ? 'border-[#011A53]/25' : 'border-[#1a3b8b]'
             }`}
           >
-            <div className="flex items-center justify-between gap-[2mm] mb-[1.8mm]">
+            <div
+              className={`flex items-center justify-between gap-[2mm] ${
+                isNormal ? 'mb-[3mm]' : isBalanced ? 'mb-[2.7mm]' : 'mb-[2.2mm]'
+              }`}
+            >
               <div
                 className={`w-[11.5mm] h-[5.8mm] border overflow-hidden shrink-0 ${
                   isWhite ? 'border-[#011A53]' : 'border-white'
@@ -422,9 +427,9 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               </span>
             </div>
 
-            {config.showPortraits ? (
-              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
-                {PUBLISHED_ARTISTS.map((artist, idx) => (
+            <div className={`grid ${gridColsClass} ${cardGridGap}`}>
+              {config.artistCards.map((artist, idx) =>
+                artist.imageUrl ? (
                   <div
                     key={artist.id}
                     className={`border-2 flex items-center ${cardPad} ${
@@ -456,39 +461,55 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                       >
                         {artist.title}
                       </div>
+                      {artist.subtitle && (
+                        <div
+                          className={`font-mono ${subtitleTextClass} font-bold uppercase tracking-tight leading-[1.12] mt-[0.5mm] ${
+                            isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
+                          }`}
+                        >
+                          {artist.subtitle}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    key={artist.id}
+                    className={`border-2 flex flex-col items-center justify-center text-center ${cardPad} ${
+                      isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
+                    }`}
+                    style={{
+                      boxShadow: idx % 2 === 0 ? '3px 3px 0px #C8102E' : '3px 3px 0px #000B26',
+                    }}
+                  >
+                    {artist.title && (
                       <div
-                        className={`font-mono ${subtitleTextClass} font-bold uppercase tracking-tight leading-[1.12] mt-[0.5mm] ${
-                          artist.alias
+                        className={`font-mono text-[9pt] font-bold uppercase tracking-tight leading-[1.15] ${
+                          artist.subtitle
                             ? isWhite
                               ? 'text-[#C8102E]'
                               : 'text-[#ff2a4b]'
                             : isWhite
-                            ? 'text-slate-700'
-                            : 'text-slate-200'
+                            ? 'text-[#011A53]'
+                            : 'text-white'
                         }`}
                       >
-                        {artist.alias ?? artist.roleTag}
+                        {artist.title}
                       </div>
-                    </div>
+                    )}
+                    {artist.subtitle && (
+                      <div
+                        className={`font-headline font-black text-[9pt] uppercase leading-[1.18] ${
+                          artist.title ? 'mt-[0.6mm]' : ''
+                        } ${isWhite ? 'text-[#011A53]' : 'text-white'}`}
+                      >
+                        {artist.subtitle}
+                      </div>
+                    )}
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
-                {config.artistNames.map((name, idx) => (
-                  <div
-                    key={`${name}-${idx}`}
-                    className={`font-headline font-bold text-[9pt] uppercase border-b pb-[1.2mm] ${
-                      isWhite
-                        ? 'text-[#011A53] border-slate-300'
-                        : 'text-white border-[#1a3b8b]'
-                    }`}
-                  >
-                    {name}
-                  </div>
-                ))}
-              </div>
-            )}
+                )
+              )}
+            </div>
           </div>
 
           {/* Speakers & Conversations Section — All Published Speakers */}
@@ -515,9 +536,9 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
               </span>
             </div>
 
-            {config.showPortraits ? (
-              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
-                {PUBLISHED_SPEAKERS.map((speaker, idx) => (
+            <div className={`grid ${gridColsClass} ${cardGridGap}`}>
+              {config.speakerCards.map((speaker, idx) =>
+                speaker.imageUrl ? (
                   <div
                     key={speaker.id}
                     className={`border-2 flex items-center ${cardPad} ${
@@ -547,35 +568,49 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                       >
                         {speaker.title}
                       </div>
-                      {speaker.alias && (
+                      {speaker.subtitle && (
                         <div
                           className={`font-mono ${subtitleTextClass} font-bold uppercase tracking-tight leading-[1.12] mt-[0.5mm] ${
                             isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'
                           }`}
                         >
-                          {speaker.alias}
+                          {speaker.subtitle}
                         </div>
                       )}
                     </div>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className={`grid ${gridColsClass} ${cardGridGap}`}>
-                {config.speakerNames.map((name, idx) => (
+                ) : (
                   <div
-                    key={`${name}-${idx}`}
-                    className={`font-headline font-bold text-[9pt] uppercase border-b pb-[1.2mm] ${
-                      isWhite
-                        ? 'text-[#011A53] border-slate-300'
-                        : 'text-white border-[#1a3b8b]'
+                    key={speaker.id}
+                    className={`border-2 flex flex-col items-center justify-center text-center ${cardPad} ${
+                      isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
                     }`}
+                    style={{
+                      boxShadow: idx % 2 === 0 ? '3px 3px 0px #C8102E' : '3px 3px 0px #000B26',
+                    }}
                   >
-                    {name}
+                    {speaker.title && (
+                      <div
+                        className={`font-headline font-black ${speakerTitleClass} uppercase leading-[1.15] ${
+                          isWhite ? 'text-[#011A53]' : 'text-white'
+                        }`}
+                      >
+                        {speaker.title}
+                      </div>
+                    )}
+                    {speaker.subtitle && (
+                      <div
+                        className={`font-mono ${subtitleTextClass} font-bold uppercase tracking-tight leading-[1.15] ${
+                          speaker.title ? 'mt-[0.6mm]' : ''
+                        } ${isWhite ? 'text-[#C8102E]' : 'text-[#ff2a4b]'}`}
+                      >
+                        {speaker.subtitle}
+                      </div>
+                    )}
                   </div>
-                ))}
-              </div>
-            )}
+                )
+              )}
+            </div>
           </div>
         </div>
       </div>
