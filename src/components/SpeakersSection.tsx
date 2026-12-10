@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { APP_CONFIG } from '../config';
 import { EVENT_CONTENT } from '../data/eventContent';
 import { SPEAKERS, Speaker } from '../data/speakers';
 import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
+import { getProfilePath } from './ProfileDetailPage';
 
 interface SpeakersSectionProps {
   onSelectSpeaker: (profile: ArtistDetailProfile) => void;
@@ -76,17 +76,21 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {publishedSpeakers.map((speaker, idx) => {
             const isRedShadow = idx % 2 === 0;
+            const profileHref = getProfilePath(speaker);
             return (
-              <article
+              <a
                 key={speaker.id}
-                onClick={APP_CONFIG.speaker_popup ? () => onSelectSpeaker(speaker) : undefined}
+                href={profileHref}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onSelectSpeaker(speaker);
+                }}
                 className={`bg-brand-navy border-4 border-white ${
                   isRedShadow
                     ? 'shadow-[10px_10px_0px_0px_#C8102E]'
                     : 'shadow-[10px_10px_0px_0px_#012169]'
-                } relative overflow-hidden group ${
-                  APP_CONFIG.speaker_popup ? 'cursor-pointer' : ''
-                } flex flex-col`}
+                } relative overflow-hidden group cursor-pointer flex flex-col transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
               >
                 <div className="relative aspect-square overflow-hidden bg-slate-900">
                   <SpeakerImage speaker={speaker} />
@@ -95,13 +99,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3
-                      className={`font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight ${
-                        APP_CONFIG.speaker_popup
-                          ? 'group-hover:text-brand-crimsonBright transition-colors'
-                          : ''
-                      }`}
-                    >
+                    <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight group-hover:text-brand-crimsonBright transition-colors">
                       {speaker.title}
                     </h3>
                     {speaker.alias && (
@@ -116,12 +114,12 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
 
                   <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between text-xs font-mono tabular-nums">
                     <span className="text-slate-400">{speaker.scheduleLabel}</span>
-                    <span className="text-emerald-400 font-black uppercase">
-                      {APP_CONFIG.speaker_popup ? 'SEE MORE →' : speaker.statusLabel}
+                    <span className="text-emerald-400 font-black uppercase group-hover:text-white transition-colors">
+                      VIEW DETAILS →
                     </span>
                   </div>
                 </div>
-              </article>
+              </a>
             );
           })}
 

@@ -353,7 +353,7 @@ async function startServer() {
     'heroLine3',
     'tickerDates',
     'tickerTagline',
-    'pillars',
+    'featureBoxes',
     'earlyBirdTitle',
     'earlyBirdPrice',
     'earlyBirdDetails',

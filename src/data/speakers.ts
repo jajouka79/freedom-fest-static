@@ -43,6 +43,26 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      { platform: 'website', label: 'Website', url: 'https://abridgen.uk/' },
+      { platform: 'x', label: 'X', url: 'https://x.com/ABridgen' },
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/andrew_bridgen/',
+      },
+      {
+        platform: 'facebook',
+        label: 'Facebook',
+        url: 'https://www.facebook.com/AndrewBridgenMP',
+      },
+      {
+        platform: 'youtube',
+        label: 'YouTube',
+        url: 'https://www.youtube.com/channel/UCVPIiuqRi7a6Ox0zzjq-ELA',
+      },
+      { platform: 'telegram', label: 'Telegram', url: 'https://t.me/ABridgen' },
+    ],
   },
   {
     id: 'john-olooney',
@@ -73,6 +93,20 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      { platform: 'x', label: 'X', url: 'https://x.com/OlooneyJohn' },
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/johno_looney/',
+      },
+      {
+        platform: 'telegram',
+        label: 'Telegram',
+        url: 'https://t.me/joinchat/h8xGbIUKBrs1Y2U0',
+      },
+      { platform: 'website', label: 'Business Website', url: 'https://www.mkffs.co.uk/' },
+    ],
   },
   {
     id: 'catherine-blaicklock',
@@ -103,6 +137,14 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      { platform: 'x', label: 'X', url: 'https://x.com/blaiklockBP' },
+      {
+        platform: 'linkedin',
+        label: 'LinkedIn',
+        url: 'https://uk.linkedin.com/in/catherineblaiklock',
+      },
+    ],
   },
   {
     id: 'graham-moore',
@@ -134,6 +176,32 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      { platform: 'website', label: 'Daddy Dragon', url: 'https://daddydragon.co.uk/' },
+      {
+        platform: 'website',
+        label: 'English Constitution Party',
+        url: 'https://englishconstitutionparty.com/',
+      },
+      {
+        platform: 'website',
+        label: 'English Constitution Society',
+        url: 'https://englishconstitutionsociety.co.uk/',
+      },
+      { platform: 'x', label: 'X', url: 'https://x.com/englishexit' },
+      { platform: 'rumble', label: 'Rumble', url: 'https://rumble.com/c/DaddyDragonChannel' },
+      {
+        platform: 'bitchute',
+        label: 'BitChute',
+        url: 'https://old.bitchute.com/channel/TheEnglishConstitution/',
+      },
+      {
+        platform: 'youtube',
+        label: 'YouTube',
+        url: 'https://www.youtube.com/@daddydragon2383',
+      },
+      { platform: 'substack', label: 'Substack', url: 'https://grahammoore.substack.com/' },
+    ],
   },
   {
     id: 'kamyar-fayaz',
@@ -164,6 +232,14 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/kamxpersian/',
+      },
+      { platform: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@kamxpersian' },
+    ],
   },
   {
     id: 'richard-donaldson',
@@ -194,6 +270,69 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      {
+        platform: 'website',
+        label: 'Personal Website',
+        url: 'https://www.richarddonaldson.uk/',
+      },
+      {
+        platform: 'website',
+        label: 'Frontline Alliance',
+        url: 'https://frontlinealliance.org.uk/',
+      },
+      {
+        platform: 'facebook',
+        label: 'Facebook',
+        url: 'https://www.facebook.com/share/1EP4WAc5cq/',
+      },
+      {
+        platform: 'facebook',
+        label: 'Facebook — Frontline Alliance',
+        url: 'https://www.facebook.com/profile.php?id=61592029851107',
+      },
+      {
+        platform: 'facebook',
+        label: 'Facebook — Great British National Strike',
+        url: 'https://www.facebook.com/GBNStrike',
+      },
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/richard__donaldson/',
+      },
+      { platform: 'x', label: 'X (@rdonaldson91)', url: 'https://x.com/rdonaldson91' },
+      {
+        platform: 'x',
+        label: 'X — Frontline Alliance',
+        url: 'https://x.com/FrontlineAllian',
+      },
+      {
+        platform: 'tiktok',
+        label: 'TikTok (@rdonaldson91)',
+        url: 'https://www.tiktok.com/@rdonaldson91',
+      },
+      {
+        platform: 'tiktok',
+        label: 'TikTok — The Richard Donaldson Show',
+        url: 'https://www.tiktok.com/@thericharddonaldsonshow',
+      },
+      {
+        platform: 'youtube',
+        label: 'YouTube — The Richard Donaldson Show',
+        url: 'https://www.youtube.com/@RichardDonaldsonShow',
+      },
+      {
+        platform: 'podcast',
+        label: 'Apple Podcasts',
+        url: 'https://podcasts.apple.com/gb/podcast/the-richard-donaldson-show/id1892689316',
+      },
+      {
+        platform: 'podcast',
+        label: 'Spreaker Podcast',
+        url: 'https://www.spreaker.com/podcast/the-richard-donaldson-show--6930803',
+      },
+    ],
   },
   {
     id: 'will-coleshill',
@@ -224,5 +363,39 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    links: [
+      { platform: 'website', label: 'Resistance GB', url: 'https://www.resistancegb.org/' },
+      { platform: 'linktree', label: 'Linktree', url: 'https://linktr.ee/ResistanceGB' },
+      { platform: 'x', label: 'X (@WillColeshill)', url: 'https://x.com/WillColeshill' },
+      { platform: 'x', label: 'X (@GBResistance)', url: 'https://x.com/GBResistance' },
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/resistance_gb/',
+      },
+      {
+        platform: 'youtube',
+        label: 'YouTube (Personal)',
+        url: 'https://www.youtube.com/channel/UC2NDdKAmxKRgS2hJmn7rPdg',
+      },
+      {
+        platform: 'youtube',
+        label: 'YouTube (Resistance GB)',
+        url: 'https://www.youtube.com/c/ResistanceGB',
+      },
+      { platform: 'telegram', label: 'Telegram', url: 'https://t.me/ResistanceGB' },
+      { platform: 'odysee', label: 'Odysee', url: 'https://odysee.com/@ResistanceGB' },
+      {
+        platform: 'bitchute',
+        label: 'BitChute',
+        url: 'https://www.bitchute.com/channel/resistancegb/',
+      },
+      { platform: 'patreon', label: 'Patreon', url: 'https://www.patreon.com/c/rgbpodcast' },
+      {
+        platform: 'buymeacoffee',
+        label: 'Buy Me a Coffee',
+        url: 'https://www.buymeacoffee.com/ResistanceGB',
+      },
+    ],
   },
 ];

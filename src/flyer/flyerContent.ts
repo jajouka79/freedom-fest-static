@@ -1,4 +1,4 @@
-import { FlyerPillar } from './types';
+import { FlyerFeatureBox } from './types';
 
 /**
  * Dedicated copy source for the A5 Print Flyer.
@@ -21,7 +21,7 @@ export const FLYER_CONTENT = {
     tagline: 'CAMPING, LICENSED BAR & FREE PARKING',
     description:
       "Freedom Fest is an independent festival in the heart of Leicestershire, celebrating Britain's heritage as a cradle of freedom and individual liberty. Now entering its fifth year, it brings together people who value truth, integrity, freedom of speech and individual sovereignty.",
-    pillars: [
+    featureBoxes: [
       {
         title: 'TALKS & DISCUSSION',
         description: 'Inspiring speakers, fresh perspectives and meaningful conversations.',
@@ -42,7 +42,7 @@ export const FLYER_CONTENT = {
         description: 'Licensed bar, workshops, crafts, independent stalls & activities.',
         accent: 'white',
       },
-    ] as FlyerPillar[],
+    ] as FlyerFeatureBox[],
     tickets: {
       earlyBirdTitle: 'EARLY BIRD WEEKEND',
       earlyBirdPrice: '£64',

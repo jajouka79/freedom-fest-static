@@ -80,6 +80,28 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      { platform: 'website', label: 'Website', url: 'https://outofkarma.com/' },
+      { platform: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/outofkarma' },
+      { platform: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/outofkarma/' },
+      {
+        platform: 'youtube',
+        label: 'YouTube',
+        url: 'https://www.youtube.com/channel/UCTbCbum-btIEu_dlM0nF-tA',
+      },
+      {
+        platform: 'spotify',
+        label: 'Spotify',
+        url: 'https://open.spotify.com/artist/4bB4ymbK2uxzLOGcrc8EvJ',
+      },
+      {
+        platform: 'apple-music',
+        label: 'Apple Music',
+        url: 'https://music.apple.com/gb/artist/out-of-karma/482258324',
+      },
+      { platform: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/outofkarma' },
+      { platform: 'vimeo', label: 'Vimeo', url: 'https://vimeo.com/outofkarma' },
+    ],
   },
   {
     id: 'the-mutineers',
@@ -111,6 +133,14 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      { platform: 'linktree', label: 'Linktree', url: 'https://linktr.ee/themutineers' },
+      {
+        platform: 'facebook',
+        label: 'Facebook',
+        url: 'https://www.facebook.com/profile.php?id=61556260712971',
+      },
+    ],
   },
   {
     id: 'dark-edge',
@@ -142,6 +172,38 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      {
+        platform: 'distrokid',
+        label: 'DistroKid — The Lost Battalion',
+        url: 'https://distrokid.com/hyperfollow/darkedge/the-lost-battalion',
+      },
+      {
+        platform: 'distrokid',
+        label: 'DistroKid — Running with the Ghosts',
+        url: 'https://distrokid.com/hyperfollow/darkedge/running-with-the-ghosts',
+      },
+      {
+        platform: 'spotify',
+        label: 'Spotify',
+        url: 'https://open.spotify.com/artist/5lshi02naa6AEI7uDhJv3U',
+      },
+      {
+        platform: 'spotify',
+        label: 'Spotify — Running with the Ghosts',
+        url: 'https://open.spotify.com/album/4zpAGmnCvktxDIl4wXfubT',
+      },
+      {
+        platform: 'apple-music',
+        label: 'Apple Music',
+        url: 'https://music.apple.com/us/artist/dark-edge/1645335326',
+      },
+      {
+        platform: 'amazon-music',
+        label: 'Amazon Music',
+        url: 'https://music.amazon.com/artists/B07F45G37F/dark-edge',
+      },
+    ],
   },
   {
     id: 'slic-pickles',
@@ -175,6 +237,27 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      { platform: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/share/1ADHtAdnK7/' },
+      { platform: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/slicpickles/' },
+      { platform: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@Slicpickles' },
+      { platform: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/slicpickles' },
+      {
+        platform: 'spotify',
+        label: 'Spotify',
+        url: 'https://open.spotify.com/artist/3kXfQbYwKJxzINiaotMRvy',
+      },
+      {
+        platform: 'apple-music',
+        label: 'Apple Music',
+        url: 'https://music.apple.com/gb/artist/slic-pickles/1676267479',
+      },
+      {
+        platform: 'amazon-music',
+        label: 'Amazon Music',
+        url: 'https://music.amazon.com.au/artists/B0BXVCCPTC/slic-pickles',
+      },
+    ],
   },
   {
     id: 'ben-white',
@@ -207,6 +290,18 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/ben_white_vocalist/',
+      },
+      {
+        platform: 'facebook',
+        label: 'Facebook',
+        url: 'https://www.facebook.com/profile.php?id=100085688931757',
+      },
+    ],
   },
   {
     id: 'dj-iam-iam-wendy-j',
@@ -239,6 +334,13 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      {
+        platform: 'website',
+        label: 'Festival Artist Listing',
+        url: 'https://www.soundsbeautiful.uk/the-music',
+      },
+    ],
   },
   {
     id: 'jake-henry',
@@ -271,6 +373,18 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      {
+        platform: 'website',
+        label: 'Booking Profile',
+        url: 'https://www.apostrophemusic.co.uk/jake-henry',
+      },
+      {
+        platform: 'website',
+        label: 'Festival Artist Listing',
+        url: 'https://www.birminghamjazzfestival.com/artists',
+      },
+    ],
   },
   {
     id: 'charlotte-akenhead',
@@ -304,5 +418,32 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    links: [
+      {
+        platform: 'facebook',
+        label: 'Facebook',
+        url: 'https://www.facebook.com/soprano.charlotte',
+      },
+      {
+        platform: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/charlotte_akenhead/',
+      },
+      {
+        platform: 'youtube',
+        label: 'YouTube',
+        url: 'https://www.youtube.com/@charlotte__soprano',
+      },
+      {
+        platform: 'website',
+        label: 'Artist Profile',
+        url: 'https://auditionoracle.com/singer/charlotte_akenhead/',
+      },
+      {
+        platform: 'linkedin',
+        label: 'LinkedIn',
+        url: 'https://uk.linkedin.com/in/charlottesoprano',
+      },
+    ],
   },
 ];

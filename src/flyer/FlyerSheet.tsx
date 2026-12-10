@@ -4,7 +4,7 @@ import { FestivalLogo, StGeorgeCrossSvg } from '../components/BritishFlags';
 import { getFlyerRosterLayout } from './configMerge';
 import { FLYER_CONTENT } from './flyerContent';
 import { QrSvg } from './QrSvg';
-import { FlyerConfig, FlyerCrossStyle, FlyerPillarIcon } from './types';
+import { FlyerConfig, FlyerCrossStyle, FlyerFeatureIcon } from './types';
 
 interface FlyerSheetProps {
   config: FlyerConfig;
@@ -21,9 +21,9 @@ export const FLYER_CROSS_OPTIONS: { id: FlyerCrossStyle; label: string }[] = [
   { id: 'stencil', label: 'Stencil Cut' },
 ];
 
-function PillarIconSvg({ icon, index }: { icon?: FlyerPillarIcon; index: number }) {
+function FeatureBoxIconSvg({ icon, index }: { icon?: FlyerFeatureIcon; index: number }) {
   const cls = 'w-[5.8mm] h-[5.8mm]';
-  const resolved: FlyerPillarIcon =
+  const resolved: FlyerFeatureIcon =
     icon ?? (index === 0 ? 'mic' : index === 1 ? 'music' : index === 2 ? 'laugh' : 'tent');
   if (resolved === 'mic') return <Mic className={cls} strokeWidth={2.2} aria-hidden="true" />;
   if (resolved === 'music') return <Music className={cls} strokeWidth={2.2} aria-hidden="true" />;
@@ -301,13 +301,13 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
           </div>
         )}
 
-        {/* 4 Pillars 2x2 Grid matching PillarsSection.tsx */}
+        {/* 4 Feature Boxes 2x2 Grid matching FeaturesSection.tsx */}
         <div className="grid grid-cols-2 gap-[1.6mm]">
-          {config.pillars.slice(0, 4).map((pillar, idx) => {
-            const isRed = pillar.accent === 'red';
+          {config.featureBoxes.slice(0, 4).map((featureBox, idx) => {
+            const isRed = featureBox.accent === 'red';
             return (
               <div
-                key={`${pillar.title}-${idx}`}
+                key={`${featureBox.title}-${idx}`}
                 className={`p-[1.6mm] border-2 flex items-start gap-[1.8mm] ${
                   isWhite ? 'bg-white border-[#011A53]' : 'bg-[#011A53] border-white'
                 }`}
@@ -324,7 +324,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                       : 'bg-white text-[#011A53] border-[#C8102E]'
                   }`}
                 >
-                  <PillarIconSvg icon={pillar.icon} index={idx} />
+                  <FeatureBoxIconSvg icon={featureBox.icon} index={idx} />
                 </div>
                 <div className="min-w-0">
                   <div
@@ -332,14 +332,14 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
                       isWhite ? 'text-[#011A53]' : 'text-white'
                     }`}
                   >
-                    {pillar.title}
+                    {featureBox.title}
                   </div>
                   <p
                     className={`font-body text-[10pt] leading-[1.16] mt-[0.5mm] ${
                       isWhite ? 'text-slate-700' : 'text-slate-200'
                     }`}
                   >
-                    {pillar.description}
+                    {featureBox.description}
                   </p>
                 </div>
               </div>
@@ -535,7 +535,7 @@ export function FlyerSheet({ config, side }: FlyerSheetProps) {
     return (
       <div className="relative h-full w-full flex flex-col justify-between">
         <div className={`flex-1 flex flex-col justify-between ${backContainerPad}`}>
-          {/* Manifesto Header matching PillarsSection.tsx */}
+          {/* Manifesto Header matching FeaturesSection.tsx */}
           <div
             className={`${headerPad} border-b-2 ${
               isWhite ? 'border-[#011A53]/25' : 'border-[#1a3b8b]'

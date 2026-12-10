@@ -53,8 +53,8 @@ import {
 } from './presets';
 import {
   FlyerConfig,
-  FlyerPillar,
-  FlyerPillarIcon,
+  FlyerFeatureBox,
+  FlyerFeatureIcon,
   FlyerRosterCard,
   FlyerSideMode,
   FlyerThemeId,
@@ -525,9 +525,11 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
     commitOverrides((prev) => updateFlyerOverride(prev, DEFAULT_FREEDOM_FEST_FLYER, key, value));
   };
 
-  const updatePillar = (index: number, patch: Partial<FlyerPillar>) => {
-    const next = config.pillars.map((pillar, i) => (i === index ? { ...pillar, ...patch } : pillar));
-    updateField('pillars', next);
+  const updateFeatureBox = (index: number, patch: Partial<FlyerFeatureBox>) => {
+    const next = config.featureBoxes.map((featureBox, i) =>
+      i === index ? { ...featureBox, ...patch } : featureBox
+    );
+    updateField('featureBoxes', next);
   };
 
   const updateRosterCard = (
@@ -1184,13 +1186,13 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                   </h2>
 
                   <div className="space-y-2.5">
-                    {config.pillars.slice(0, 4).map((pillar, idx) => {
-                      const currentIcon: FlyerPillarIcon =
-                        pillar.icon ??
+                    {config.featureBoxes.slice(0, 4).map((featureBox, idx) => {
+                      const currentIcon: FlyerFeatureIcon =
+                        featureBox.icon ??
                         (idx === 0 ? 'mic' : idx === 1 ? 'music' : idx === 2 ? 'laugh' : 'tent');
                       return (
                         <div
-                          key={`pillar-${idx}`}
+                          key={`feature-box-${idx}`}
                           className="bg-[#000B26] border border-[#1a3b8b] p-2.5 space-y-2"
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -1203,7 +1205,9 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                                 aria-label={`Feature box ${idx + 1} icon`}
                                 value={currentIcon}
                                 onChange={(e) =>
-                                  updatePillar(idx, { icon: e.target.value as FlyerPillarIcon })
+                                  updateFeatureBox(idx, {
+                                    icon: e.target.value as FlyerFeatureIcon,
+                                  })
                                 }
                                 className="bg-[#011A53] border border-[#1a3b8b] focus:border-white px-1.5 py-0.5 text-[10px] text-slate-200 focus:outline-none cursor-pointer"
                               >
@@ -1216,18 +1220,18 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                               <button
                                 type="button"
                                 onClick={() =>
-                                  updatePillar(idx, {
-                                    accent: pillar.accent === 'red' ? 'white' : 'red',
+                                  updateFeatureBox(idx, {
+                                    accent: featureBox.accent === 'red' ? 'white' : 'red',
                                   })
                                 }
                                 aria-label={`Toggle feature box ${idx + 1} accent`}
                                 className={`px-2 py-0.5 text-[10px] font-headline font-bold uppercase border cursor-pointer ${
-                                  pillar.accent === 'red'
+                                  featureBox.accent === 'red'
                                     ? 'bg-[#C8102E] text-white border-white'
                                     : 'bg-white text-[#011A53] border-[#1a3b8b]'
                                 }`}
                               >
-                                {pillar.accent === 'red' ? 'Red' : 'White'}
+                                {featureBox.accent === 'red' ? 'Red' : 'White'}
                               </button>
                             </div>
                           </div>
@@ -1235,15 +1239,15 @@ export function FlyerStudio({ onOpenFestivalSite }: FlyerStudioProps) {
                           <input
                             type="text"
                             aria-label={`Feature box ${idx + 1} title`}
-                            value={pillar.title}
-                            onChange={(e) => updatePillar(idx, { title: e.target.value })}
+                            value={featureBox.title}
+                            onChange={(e) => updateFeatureBox(idx, { title: e.target.value })}
                             className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-white focus:outline-none"
                           />
                           <textarea
                             rows={2}
                             aria-label={`Feature box ${idx + 1} description`}
-                            value={pillar.description}
-                            onChange={(e) => updatePillar(idx, { description: e.target.value })}
+                            value={featureBox.description}
+                            onChange={(e) => updateFeatureBox(idx, { description: e.target.value })}
                             className="w-full bg-[#011A53] border border-[#1a3b8b] focus:border-white px-2.5 py-1 text-xs text-slate-200 focus:outline-none resize-none leading-snug"
                           />
                         </div>

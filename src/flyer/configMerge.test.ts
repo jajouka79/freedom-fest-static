@@ -19,7 +19,7 @@ function makeSampleDefaults(): FlyerConfig {
     heroLine3: FLYER_CONTENT.front.heroLine3,
     tickerDates: FLYER_CONTENT.front.dates,
     tickerTagline: FLYER_CONTENT.front.tagline,
-    pillars: [{ title: 'TALKS', description: 'Live talks', accent: 'red' }],
+    featureBoxes: [{ title: 'TALKS', description: 'Live talks', accent: 'red' }],
     earlyBirdTitle: FLYER_CONTENT.front.tickets.earlyBirdTitle,
     earlyBirdPrice: FLYER_CONTENT.front.tickets.earlyBirdPrice,
     earlyBirdDetails: FLYER_CONTENT.front.tickets.earlyBirdDetails,
@@ -66,7 +66,7 @@ test('flyer content has its own dedicated source independent of website EVENT_CO
   assert.equal(FLYER_CONTENT.front.dock.badgeLabel, 'TICKETS AND MORE INFO');
   assert.equal(FLYER_CONTENT.front.dock.ticketUrl, 'https://www.freedomfestleicester.co.uk');
   assert.ok(FLYER_CONTENT.back.extraArtistBoxText.includes('Andrew Lawrence'));
-  assert.equal(FLYER_CONTENT.front.pillars.length, 4);
+  assert.equal(FLYER_CONTENT.front.featureBoxes.length, 4);
 });
 
 test('website data stores derive dates and contact email from EVENT_CONTENT', () => {

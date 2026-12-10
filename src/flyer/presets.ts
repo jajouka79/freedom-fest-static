@@ -19,10 +19,10 @@ export const DEFAULT_FREEDOM_FEST_FLYER: FlyerConfig = {
   tickerDates: FLYER_CONTENT.front.dates,
   tickerTagline: FLYER_CONTENT.front.tagline,
 
-  pillars: FLYER_CONTENT.front.pillars.map((p) => ({
-    title: p.title,
-    description: p.description,
-    accent: p.accent,
+  featureBoxes: FLYER_CONTENT.front.featureBoxes.map((box) => ({
+    title: box.title,
+    description: box.description,
+    accent: box.accent,
   })),
 
   earlyBirdTitle: FLYER_CONTENT.front.tickets.earlyBirdTitle,

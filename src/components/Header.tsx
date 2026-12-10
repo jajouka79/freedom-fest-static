@@ -1,7 +1,21 @@
 import { EVENT_CONTENT } from '../data/eventContent';
 import { FestivalLogo } from './BritishFlags';
 
-export function Header() {
+interface HeaderProps {
+  onNavigateHome?: (sectionId?: string) => void;
+}
+
+export function Header({ onNavigateHome }: HeaderProps) {
+  const handleHomeLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId?: string
+  ) => {
+    if (!onNavigateHome) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigateHome(sectionId);
+  };
+
   return (
     <header
       className="relative lg:sticky top-0 z-40 backdrop-blur-md border-b-4 border-brand-red bg-brand-deepBlue/85 overflow-visible"
@@ -11,7 +25,8 @@ export function Header() {
         <div className="hidden lg:flex items-center justify-start lg:order-1">
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
-            href="#newsletter"
+            href="/#newsletter"
+            onClick={(e) => handleHomeLinkClick(e, 'newsletter')}
           >
             SIGN UP
           </a>
@@ -20,7 +35,8 @@ export function Header() {
         <div className="w-full lg:w-auto flex justify-center items-center lg:items-start py-0.5 order-1 lg:order-2 lg:relative lg:z-50 lg:shrink-0 overflow-visible">
           <a
             className="w-full lg:w-auto flex justify-center items-center py-0.5 lg:-mb-[72px] relative z-50"
-            href="#top"
+            href="/"
+            onClick={(e) => handleHomeLinkClick(e)}
           >
             <FestivalLogo className="w-full h-auto max-h-[264px] sm:max-h-[312px] lg:w-auto lg:h-[216px] lg:max-h-none lg:max-w-none object-contain mx-auto lg:drop-shadow-[0_6px_14px_rgba(0,11,38,0.65)]" />
           </a>
@@ -38,7 +54,8 @@ export function Header() {
         <div className="flex lg:hidden items-center justify-center gap-8 pt-1 order-2 font-headline font-black text-sm tracking-widest uppercase">
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap"
-            href="#newsletter"
+            href="/#newsletter"
+            onClick={(e) => handleHomeLinkClick(e, 'newsletter')}
           >
             SIGN UP
           </a>

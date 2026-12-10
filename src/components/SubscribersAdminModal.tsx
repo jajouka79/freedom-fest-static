@@ -9,7 +9,6 @@ import {
   signOutOrganiser,
   subscribeOrganiserAuth,
 } from '../firebase';
-import { StGeorgeCrossSvg } from './BritishFlags';
 
 interface SubscribersAdminModalProps {
   isOpen: boolean;
@@ -153,10 +152,6 @@ export function SubscribersAdminModal({ isOpen, onClose }: SubscribersAdminModal
       }}
     >
       <div className="bg-brand-navy border-4 border-white shadow-[12px_12px_0px_0px_#C8102E] w-full max-w-3xl relative my-8">
-        <div className="h-2.5 w-full bg-white overflow-hidden">
-          <StGeorgeCrossSvg thin />
-        </div>
-
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4 pb-5 border-b-2 border-brand-borderMuted">
             <div>

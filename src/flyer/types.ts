@@ -1,7 +1,7 @@
 export type FlyerThemeId = 'website-royal' | 'print-white';
 export type FlyerSideMode = 'double-sided' | 'front-only';
 
-export type FlyerPillarIcon = 'mic' | 'music' | 'laugh' | 'tent';
+export type FlyerFeatureIcon = 'mic' | 'music' | 'laugh' | 'tent';
 export type FlyerCrossStyle =
   | 'st-james'
   | 'gothic'
@@ -11,11 +11,11 @@ export type FlyerCrossStyle =
   | 'celtic'
   | 'stencil';
 
-export interface FlyerPillar {
+export interface FlyerFeatureBox {
   title: string;
   description: string;
   accent: 'red' | 'white';
-  icon?: FlyerPillarIcon;
+  icon?: FlyerFeatureIcon;
 }
 
 export interface FlyerRosterCard {
@@ -41,8 +41,8 @@ export interface FlyerConfig {
   tickerDates: string;
   tickerTagline: string;
 
-  // Front 4 pillars
-  pillars: FlyerPillar[];
+  // Front 4 feature boxes
+  featureBoxes: FlyerFeatureBox[];
 
   // Front ticket & accommodation options
   earlyBirdTitle: string;

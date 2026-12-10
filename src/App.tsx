@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ACCESS_STORAGE_KEY, AccessGate } from './components/AccessGate';
-import { ArtistDetailModal } from './components/ArtistDetailModal';
 import { CoordinatesModal } from './components/CoordinatesModal';
+import { FeaturesSection } from './components/FeaturesSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -9,32 +9,63 @@ import { LineupSection } from './components/LineupSection';
 import { LocationSection } from './components/LocationSection';
 import { MarqueeRibbon } from './components/MarqueeRibbon';
 import { NewsletterSection } from './components/NewsletterSection';
-import { PillarsSection } from './components/PillarsSection';
+import { ProfileDetailPage, getProfilePath } from './components/ProfileDetailPage';
 import { ProtocolModal } from './components/ProtocolModal';
-import { RosterDossierModal } from './components/RosterDossierModal';
 import { SpeakersSection } from './components/SpeakersSection';
 import { SubscribersAdminModal } from './components/SubscribersAdminModal';
 import { TicketsSection } from './components/TicketsSection';
 import { TopNoticeBar } from './components/TopNoticeBar';
-import { APP_CONFIG } from './config';
-import { ArtistDetailProfile } from './data/types';
+import { ARTISTS } from './data/artists';
 import { ProtocolDocument } from './data/protocols';
+import { SPEAKERS } from './data/speakers';
+import { ArtistDetailProfile } from './data/types';
 import { FlyerStudio } from './flyer/FlyerStudio';
 
-function isFlyerRoute(): boolean {
+type AppRoute =
+  | { view: 'flyer' }
+  | { view: 'site' }
+  | { view: 'profile'; kind: 'Artist' | 'Speaker'; id: string };
+
+const PUBLISHED_ARTISTS: ArtistDetailProfile[] = ARTISTS.filter((a) => a.publish);
+const PUBLISHED_SPEAKERS: ArtistDetailProfile[] = SPEAKERS.filter((s) => s.publish);
+
+function resolveRouteFromLocation(): AppRoute {
   try {
     const params = new URLSearchParams(window.location.search);
-    const cleanPath = window.location.pathname.replace(/\/+$/, '');
-    return params.get('view') === 'flyer' || cleanPath === '/flyer';
+    const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+
+    if (params.get('view') === 'flyer' || cleanPath === '/flyer') {
+      return { view: 'flyer' };
+    }
+
+    const artistMatch = cleanPath.match(/^\/artists\/([^/]+)$/);
+    if (artistMatch) {
+      return { view: 'profile', kind: 'Artist', id: decodeURIComponent(artistMatch[1]) };
+    }
+
+    const speakerMatch = cleanPath.match(/^\/speakers\/([^/]+)$/);
+    if (speakerMatch) {
+      return { view: 'profile', kind: 'Speaker', id: decodeURIComponent(speakerMatch[1]) };
+    }
+
+    const artistParam = params.get('artist');
+    if (artistParam) {
+      return { view: 'profile', kind: 'Artist', id: artistParam };
+    }
+
+    const speakerParam = params.get('speaker');
+    if (speakerParam) {
+      return { view: 'profile', kind: 'Speaker', id: speakerParam };
+    }
+
+    return { view: 'site' };
   } catch {
-    return false;
+    return { view: 'site' };
   }
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'flyer' | 'site'>(() =>
-    isFlyerRoute() ? 'flyer' : 'site'
-  );
+  const [route, setRoute] = useState<AppRoute>(() => resolveRouteFromLocation());
   const [unlocked, setUnlocked] = useState<boolean>(() => {
     try {
       return window.sessionStorage.getItem(ACCESS_STORAGE_KEY) === '1';
@@ -42,19 +73,12 @@ export default function App() {
       return false;
     }
   });
-  const [rosterOpen, setRosterOpen] = useState(false);
-  const [selectedArtist, setSelectedArtist] = useState<ArtistDetailProfile | null>(null);
   const [coordsOpen, setCoordsOpen] = useState(false);
   const [subscribersAdminOpen, setSubscribersAdminOpen] = useState(false);
   const [protocolDocId, setProtocolDocId] = useState<ProtocolDocument['id'] | null>(null);
 
   const anyModalOpen =
-    unlocked &&
-    (rosterOpen ||
-      selectedArtist !== null ||
-      coordsOpen ||
-      subscribersAdminOpen ||
-      protocolDocId !== null);
+    unlocked && (coordsOpen || subscribersAdminOpen || protocolDocId !== null);
 
   useEffect(() => {
     if (!anyModalOpen) return;
@@ -79,84 +103,106 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setActiveView(isFlyerRoute() ? 'flyer' : 'site');
+      setRoute(resolveRouteFromLocation());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleOpenFestivalSite = () => {
+  const pushPath = (pathname: string, hash = '') => {
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('view');
-      if (url.pathname.replace(/\/+$/, '') === '/flyer') {
-        url.pathname = '/';
-      }
-      window.history.pushState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      window.history.pushState(null, '', `${pathname}${hash}`);
     } catch {
       // Ignore history API errors
     }
-    setActiveView('site');
   };
 
-  if (activeView === 'flyer') {
-    return <FlyerStudio onOpenFestivalSite={handleOpenFestivalSite} />;
-  }
+  const navigateHome = (sectionId?: string) => {
+    const hash = sectionId ? `#${sectionId}` : '';
+    pushPath('/', hash);
+    setRoute({ view: 'site' });
 
-  if (!unlocked) {
-    return <AccessGate onUnlock={() => setUnlocked(true)} />;
-  }
+    window.setTimeout(() => {
+      if (sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 30);
+  };
+
+  const navigateToProfile = (profile: ArtistDetailProfile) => {
+    pushPath(getProfilePath(profile));
+    setRoute({ view: 'profile', kind: profile.kind, id: profile.id });
+  };
 
   const handleTicketsClick = () => {
+    if (route.view !== 'site') {
+      navigateHome('tickets');
+      return;
+    }
     const el = document.getElementById('tickets');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  return (
-    <div className="min-h-screen bg-brand-royalBright text-white font-body antialiased selection:bg-brand-red selection:text-white">
-      <TopNoticeBar />
-      <Header />
+  const activeProfileContext = useMemo(() => {
+    if (route.view !== 'profile') return null;
+    const pool = route.kind === 'Artist' ? PUBLISHED_ARTISTS : PUBLISHED_SPEAKERS;
+    const idx = pool.findIndex((item) => item.id === route.id);
+    if (idx < 0) return null;
+    const profile = pool[idx];
+    const prevProfile = pool.length > 1 ? pool[(idx - 1 + pool.length) % pool.length] : null;
+    const nextProfile = pool.length > 1 ? pool[(idx + 1) % pool.length] : null;
+    return { profile, prevProfile, nextProfile };
+  }, [route]);
 
-      <main>
-        <HeroSection onTicketsClick={handleTicketsClick} />
-        <MarqueeRibbon />
-        <PillarsSection />
-        <LineupSection
-          onSelectArtist={(artist) => {
-            if (APP_CONFIG.artist_popup) setSelectedArtist(artist);
-          }}
-        />
-        <SpeakersSection
-          onSelectSpeaker={(speaker) => {
-            if (APP_CONFIG.speaker_popup) setSelectedArtist(speaker);
-          }}
-        />
-        <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
-        <TicketsSection />
-        <NewsletterSection />
+  if (route.view === 'flyer') {
+    return <FlyerStudio onOpenFestivalSite={() => navigateHome()} />;
+  }
+
+  if (!unlocked) {
+    return <AccessGate onUnlock={() => setUnlocked(true)} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-brand-royalBright text-white font-body antialiased selection:bg-brand-red selection:text-white flex flex-col">
+      <TopNoticeBar />
+      <Header onNavigateHome={navigateHome} />
+
+      <main className="flex-1">
+        {activeProfileContext ? (
+          <ProfileDetailPage
+            profile={activeProfileContext.profile}
+            links={activeProfileContext.profile.links ?? []}
+            prevProfile={activeProfileContext.prevProfile}
+            nextProfile={activeProfileContext.nextProfile}
+            onNavigateProfile={navigateToProfile}
+            onBackToSection={(sectionId) => navigateHome(sectionId)}
+            onBookPass={handleTicketsClick}
+          />
+        ) : (
+          <>
+            <HeroSection onTicketsClick={handleTicketsClick} />
+            <MarqueeRibbon />
+            <FeaturesSection />
+            <LineupSection onSelectArtist={navigateToProfile} />
+            <SpeakersSection onSelectSpeaker={navigateToProfile} />
+            <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
+            <TicketsSection />
+            <NewsletterSection />
+          </>
+        )}
       </main>
 
       <Footer
         onOpenProtocol={(docId) => setProtocolDocId(docId)}
         onOpenOrganiserList={() => setSubscribersAdminOpen(true)}
       />
-
-      <RosterDossierModal
-        isOpen={rosterOpen}
-        initialFilter="ALL"
-        onClose={() => setRosterOpen(false)}
-      />
-
-      {(APP_CONFIG.artist_popup || APP_CONFIG.speaker_popup) && (
-        <ArtistDetailModal
-          profile={selectedArtist}
-          onSelectProfile={setSelectedArtist}
-          onClose={() => setSelectedArtist(null)}
-          onBookPass={handleTicketsClick}
-        />
-      )}
 
       <CoordinatesModal isOpen={coordsOpen} onClose={() => setCoordsOpen(false)} />
 

@@ -1,8 +1,8 @@
 import { Laugh, Mic, Music, Tent } from 'lucide-react';
 import { EVENT_CONTENT } from '../data/eventContent';
-import { PILLARS, PillarIcon } from '../data/pillars';
+import { FEATURE_BOXES, FeatureBoxIcon } from '../data/featureBoxes';
 
-function renderPillarIcon(icon: PillarIcon) {
+function renderFeatureIcon(icon: FeatureBoxIcon) {
   const iconClass = 'w-5 h-5';
   switch (icon) {
     case 'talks':
@@ -16,12 +16,12 @@ function renderPillarIcon(icon: PillarIcon) {
   }
 }
 
-export function PillarsSection() {
+export function FeaturesSection() {
   return (
     <section
       className="py-24 bg-gradient-to-b from-brand-royalDeep via-brand-royalBright to-brand-royalMid diagonal-bg relative"
-      data-purpose="four-pillars-manifesto"
-      id="pillars"
+      data-purpose="festival-features"
+      id="features"
     >
       <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b-2 border-brand-borderMuted">
@@ -41,8 +41,8 @@ export function PillarsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {PILLARS.map((pillar) => {
-            const isRed = pillar.accent === 'red';
+          {FEATURE_BOXES.map((featureBox) => {
+            const isRed = featureBox.accent === 'red';
             const cardShadowClass = isRed
               ? 'shadow-[8px_8px_0px_0px_#C8102E]'
               : 'shadow-[8px_8px_0px_0px_#012169]';
@@ -52,19 +52,19 @@ export function PillarsSection() {
 
             return (
               <div
-                key={pillar.id}
+                key={featureBox.id}
                 className={`bg-brand-navy border-2 border-white ${cardShadowClass} p-6 relative group transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 flex flex-col`}
               >
                 <div className={`w-10 h-10 flex items-center justify-center mb-4 ${badgeClass}`}>
-                  {renderPillarIcon(pillar.icon)}
+                  {renderFeatureIcon(featureBox.icon)}
                 </div>
 
                 <div>
                   <h3 className="font-headline text-xl font-bold tracking-wide uppercase text-white group-hover:text-brand-crimsonBright transition-colors mb-2">
-                    {pillar.title}
+                    {featureBox.title}
                   </h3>
                   <p className="font-body text-sm text-slate-200 leading-relaxed">
-                    {pillar.description}
+                    {featureBox.description}
                   </p>
                 </div>
               </div>

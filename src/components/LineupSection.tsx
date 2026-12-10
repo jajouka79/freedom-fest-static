@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { APP_CONFIG } from '../config';
 import { ARTISTS, ArtistCard } from '../data/artists';
 import { EVENT_CONTENT } from '../data/eventContent';
 import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
+import { getProfilePath } from './ProfileDetailPage';
 
 interface LineupSectionProps {
   onSelectArtist: (profile: ArtistDetailProfile) => void;
@@ -82,14 +82,18 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
               card.shadowAccent === 'royal'
                 ? 'shadow-[10px_10px_0px_0px_#012169]'
                 : 'shadow-[10px_10px_0px_0px_#C8102E]';
+            const profileHref = getProfilePath(card);
 
             return (
-              <article
+              <a
                 key={card.id}
-                onClick={APP_CONFIG.artist_popup ? () => onSelectArtist(card) : undefined}
-                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden group ${
-                  APP_CONFIG.artist_popup ? 'cursor-pointer' : ''
-                } flex flex-col`}
+                href={profileHref}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onSelectArtist(card);
+                }}
+                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden group cursor-pointer flex flex-col transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
               >
                 <div className="relative aspect-square overflow-hidden bg-slate-950">
                   <ArtistImage card={card} />
@@ -108,13 +112,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                         {card.roleTag}
                       </span>
                     </div>
-                    <h3
-                      className={`font-headline text-3xl font-black text-white uppercase tracking-tight ${
-                        APP_CONFIG.artist_popup
-                          ? 'group-hover:text-brand-crimsonBright transition-colors'
-                          : ''
-                      }`}
-                    >
+                    <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight group-hover:text-brand-crimsonBright transition-colors">
                       {card.title}
                     </h3>
                     {card.alias && (
@@ -128,18 +126,12 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                   </div>
                   <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
                     <span className="text-slate-400">{card.timeLabel}</span>
-                    <span
-                      className={
-                        card.statusHighlight
-                          ? 'text-brand-crimsonBright font-black uppercase'
-                          : 'text-white font-black uppercase'
-                      }
-                    >
-                      {APP_CONFIG.artist_popup ? 'SEE MORE →' : card.statusLabel}
+                    <span className="text-brand-crimsonBright font-black uppercase group-hover:text-white transition-colors">
+                      VIEW DETAILS →
                     </span>
                   </div>
                 </div>
-              </article>
+              </a>
             );
           })}
 

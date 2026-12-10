@@ -1,3 +1,35 @@
+export type ProfileLinkPlatform =
+  | 'website'
+  | 'instagram'
+  | 'facebook'
+  | 'x'
+  | 'youtube'
+  | 'tiktok'
+  | 'spotify'
+  | 'apple-music'
+  | 'amazon-music'
+  | 'soundcloud'
+  | 'distrokid'
+  | 'bandcamp'
+  | 'vimeo'
+  | 'linkedin'
+  | 'substack'
+  | 'rumble'
+  | 'bitchute'
+  | 'odysee'
+  | 'telegram'
+  | 'podcast'
+  | 'patreon'
+  | 'buymeacoffee'
+  | 'linktree'
+  | 'other';
+
+export interface ProfileLink {
+  platform: ProfileLinkPlatform;
+  label: string;
+  url: string;
+}
+
 export interface ArtistDetailProfile {
   id: string;
   publish: boolean;
@@ -18,4 +50,5 @@ export interface ArtistDetailProfile {
   highlights: string[];
   scheduleLabel: string;
   statusLabel: string;
+  links?: ProfileLink[];
 }

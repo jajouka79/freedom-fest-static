@@ -35,10 +35,11 @@ export default defineConfig(({ command }) => {
             const flyerDir = path.resolve(distDir, 'flyer');
             fs.mkdirSync(flyerDir, {recursive: true});
             const rootHtml = fs.readFileSync(rootHtmlPath, 'utf8');
-            const flyerHtml = rootHtml
+            const rootAnchoredHtml = rootHtml
               .replace('<head>', '<head>\n    <base href="/" />')
               .replace(/(src|href)="\.\/([^"]+)"/g, '$1="/$2"');
-            fs.writeFileSync(path.resolve(flyerDir, 'index.html'), flyerHtml, 'utf8');
+            fs.writeFileSync(path.resolve(flyerDir, 'index.html'), rootAnchoredHtml, 'utf8');
+            fs.writeFileSync(path.resolve(distDir, '404.html'), rootAnchoredHtml, 'utf8');
           }
         },
       },

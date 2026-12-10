@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Eye, EyeOff, Lock } from 'lucide-react';
-import { FestivalLogo, StGeorgeCrossSvg } from './BritishFlags';
+import { FestivalLogo } from './BritishFlags';
 
 const DEFAULT_ACCESS_HASH = 321508407;
 export const ACCESS_STORAGE_KEY = 'ff24_access_unlocked_v2';
@@ -55,10 +55,6 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
       <div className="absolute bottom-0 right-0 w-[420px] h-[420px] bg-brand-royalVibrant/50 blur-[160px] rounded-full pointer-events-none" />
 
       <div className="w-full max-w-md bg-brand-navy border-4 border-white shadow-[12px_12px_0px_0px_#C8102E] relative z-10">
-        <div className="h-2.5 w-full bg-white overflow-hidden">
-          <StGeorgeCrossSvg thin />
-        </div>
-
         <div className="p-8 sm:p-10">
           <div className="flex justify-center mb-6">
             <FestivalLogo className="w-auto object-contain h-24 sm:h-28" />

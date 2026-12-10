@@ -1,14 +1,14 @@
-export type PillarIcon = 'talks' | 'music' | 'comedy' | 'festival';
+export type FeatureBoxIcon = 'talks' | 'music' | 'comedy' | 'festival';
 
-export interface Pillar {
+export interface FeatureBox {
   id: string;
   title: string;
   description: string;
-  icon: PillarIcon;
+  icon: FeatureBoxIcon;
   accent: 'red' | 'white';
 }
 
-export const PILLARS: Pillar[] = [
+export const FEATURE_BOXES: FeatureBox[] = [
   {
     id: 'talks-discussion',
     title: 'TALKS & DISCUSSION',
@@ -19,21 +19,21 @@ export const PILLARS: Pillar[] = [
   {
     id: 'live-music',
     title: 'LIVE MUSIC',
-    description: 'Independent artists, original music and live bands across three days.',
+    description: 'Independent artists, varied music, live bands.',
     icon: 'music',
     accent: 'white',
   },
   {
     id: 'comedy-entertainment',
     title: 'COMEDY',
-    description: 'British wit, fearless satire and plenty of laughter.',
+    description: 'British wit, fearless satire, uncensored observations and plenty of laughter.',
     icon: 'comedy',
     accent: 'red',
   },
   {
     id: 'festival-life',
     title: 'FESTIVAL LIFE',
-    description: 'Explore workshops, crafts, independent stalls and activities.',
+    description: 'Licensed bar, workshops, crafts, independent stalls & activities.',
     icon: 'festival',
     accent: 'white',
   },

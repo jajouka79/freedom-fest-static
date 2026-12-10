@@ -4,10 +4,11 @@ export function mergeFlyerConfig(
   defaults: FlyerConfig,
   overrides: Partial<FlyerConfig>
 ): FlyerConfig {
+  const legacyFeatureBoxes = (overrides as { pillars?: FlyerConfig['featureBoxes'] }).pillars;
   return {
     ...defaults,
     ...overrides,
-    pillars: overrides.pillars ?? defaults.pillars,
+    featureBoxes: overrides.featureBoxes ?? legacyFeatureBoxes ?? defaults.featureBoxes,
     artistCards: overrides.artistCards ?? defaults.artistCards,
     speakerCards: overrides.speakerCards ?? defaults.speakerCards,
     artistNames: overrides.artistNames ?? defaults.artistNames,
