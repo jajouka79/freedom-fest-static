@@ -43,6 +43,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'andrewbridgen',
+    promoQrUrl: '/assets/aistudio/andrewbridgen_c7d7a189.png',
     links: [
       { platform: 'website', label: 'Website', url: 'https://abridgen.uk/' },
       { platform: 'x', label: 'X', url: 'https://x.com/ABridgen' },
@@ -93,6 +95,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'johnolooney',
+    promoQrUrl: '/assets/aistudio/johnolooney_c7a018cd.png',
     links: [
       { platform: 'x', label: 'X', url: 'https://x.com/OlooneyJohn' },
       {
@@ -137,6 +141,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'catherineblaicklock',
+    promoQrUrl: '/assets/aistudio/catherineblaicklock_09f6fa4e.png',
     links: [
       { platform: 'x', label: 'X', url: 'https://x.com/blaiklockBP' },
       {
@@ -176,6 +182,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'grahammoore',
+    promoQrUrl: '/assets/aistudio/grahammoore_29cf50e5.png',
     links: [
       { platform: 'website', label: 'Daddy Dragon', url: 'https://daddydragon.co.uk/' },
       {
@@ -232,6 +240,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'kamyarfayaz',
+    promoQrUrl: '/assets/aistudio/kamyarfayaz_3b25d477.png',
     links: [
       {
         platform: 'instagram',
@@ -270,6 +280,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'richarddonaldson',
+    promoQrUrl: '/assets/aistudio/richarddonaldson_ee65af0c.png',
     links: [
       {
         platform: 'website',
@@ -363,6 +375,8 @@ export const SPEAKERS: Speaker[] = [
     scheduleLabel: 'DATE & TIME TBA',
     statusLabel: 'BOOKED',
     status: 'BOOKED',
+    promoCode: 'willcoleshill',
+    promoQrUrl: '/assets/aistudio/willcoleshill_d7a3b32b.png',
     links: [
       { platform: 'website', label: 'Resistance GB', url: 'https://www.resistancegb.org/' },
       { platform: 'linktree', label: 'Linktree', url: 'https://linktr.ee/ResistanceGB' },

@@ -47,6 +47,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'silebysound',
+    promoQrUrl: '/assets/aistudio/silebysound_ffa6d487.png',
   },
   {
     id: 'out-of-karma',
@@ -80,6 +82,7 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'outofkarma',
     links: [
       { platform: 'website', label: 'Website', url: 'https://outofkarma.com/' },
       { platform: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/outofkarma' },
@@ -133,6 +136,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'themutineers',
+    promoQrUrl: '/assets/aistudio/themutineers_be950261.png',
     links: [
       { platform: 'linktree', label: 'Linktree', url: 'https://linktr.ee/themutineers' },
       {
@@ -172,6 +177,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'darkedge',
+    promoQrUrl: '/assets/aistudio/darkedge_e5df43c4.png',
     links: [
       {
         platform: 'distrokid',
@@ -237,6 +244,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'slicpickles',
+    promoQrUrl: '/assets/aistudio/slicpickles_fd3e18a9.png',
     links: [
       { platform: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/share/1ADHtAdnK7/' },
       { platform: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/slicpickles/' },
@@ -290,6 +299,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'benwhite',
+    promoQrUrl: '/assets/aistudio/benwhite_b9fd2642.png',
     links: [
       {
         platform: 'instagram',
@@ -334,6 +345,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'djiamiam',
+    promoQrUrl: '/assets/aistudio/djiamiam_5e700ee9.png',
     links: [
       {
         platform: 'website',
@@ -373,6 +386,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'jakehenry',
+    promoQrUrl: '/assets/aistudio/jakehenry_897891b5.png',
     links: [
       {
         platform: 'website',
@@ -418,6 +433,8 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
+    promoCode: 'charlotteakenhead',
+    promoQrUrl: '/assets/aistudio/charlotteakenhead_86f2173a.png',
     links: [
       {
         platform: 'facebook',

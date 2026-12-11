@@ -33,12 +33,15 @@ export default defineConfig(({ command }) => {
           const rootHtmlPath = path.resolve(distDir, 'index.html');
           if (fs.existsSync(rootHtmlPath)) {
             const flyerDir = path.resolve(distDir, 'flyer');
+            const promoDir = path.resolve(distDir, 'promo');
             fs.mkdirSync(flyerDir, {recursive: true});
+            fs.mkdirSync(promoDir, {recursive: true});
             const rootHtml = fs.readFileSync(rootHtmlPath, 'utf8');
             const rootAnchoredHtml = rootHtml
               .replace('<head>', '<head>\n    <base href="/" />')
               .replace(/(src|href)="\.\/([^"]+)"/g, '$1="/$2"');
             fs.writeFileSync(path.resolve(flyerDir, 'index.html'), rootAnchoredHtml, 'utf8');
+            fs.writeFileSync(path.resolve(promoDir, 'index.html'), rootAnchoredHtml, 'utf8');
             fs.writeFileSync(path.resolve(distDir, '404.html'), rootAnchoredHtml, 'utf8');
           }
         },

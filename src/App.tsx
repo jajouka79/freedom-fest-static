@@ -10,6 +10,7 @@ import { LocationSection } from './components/LocationSection';
 import { MarqueeRibbon } from './components/MarqueeRibbon';
 import { NewsletterSection } from './components/NewsletterSection';
 import { ProfileDetailPage, getProfilePath } from './components/ProfileDetailPage';
+import { PromoPage } from './components/PromoPage';
 import { ProtocolModal } from './components/ProtocolModal';
 import { SpeakersSection } from './components/SpeakersSection';
 import { SubscribersAdminModal } from './components/SubscribersAdminModal';
@@ -23,6 +24,7 @@ import { FlyerStudio } from './flyer/FlyerStudio';
 
 type AppRoute =
   | { view: 'flyer' }
+  | { view: 'promo' }
   | { view: 'site' }
   | { view: 'profile'; kind: 'Artist' | 'Speaker'; id: string };
 
@@ -36,6 +38,10 @@ function resolveRouteFromLocation(): AppRoute {
 
     if (params.get('view') === 'flyer' || cleanPath === '/flyer') {
       return { view: 'flyer' };
+    }
+
+    if (params.get('view') === 'promo' || cleanPath === '/promo') {
+      return { view: 'promo' };
     }
 
     const artistMatch = cleanPath.match(/^\/artists\/([^/]+)$/);
@@ -118,8 +124,7 @@ export default function App() {
   };
 
   const navigateHome = (sectionId?: string) => {
-    const hash = sectionId ? `#${sectionId}` : '';
-    pushPath('/', hash);
+    pushPath('/');
     setRoute({ view: 'site' });
 
     window.setTimeout(() => {
@@ -132,6 +137,11 @@ export default function App() {
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 30);
+  };
+
+  const navigateToPromo = () => {
+    pushPath('/promo');
+    setRoute({ view: 'promo' });
   };
 
   const navigateToProfile = (profile: ArtistDetailProfile) => {
@@ -172,10 +182,21 @@ export default function App() {
   return (
     <div className="min-h-screen bg-brand-royalBright text-white font-body antialiased selection:bg-brand-red selection:text-white flex flex-col">
       <TopNoticeBar />
-      <Header onNavigateHome={navigateHome} />
+      <Header
+        onNavigateHome={navigateHome}
+        onNavigatePromo={navigateToPromo}
+        isPromoActive={route.view === 'promo'}
+      />
 
       <main className="flex-1">
-        {activeProfileContext ? (
+        {route.view === 'promo' ? (
+          <PromoPage
+            artists={PUBLISHED_ARTISTS}
+            speakers={PUBLISHED_SPEAKERS}
+            onBackHome={() => navigateHome()}
+            onNavigateProfile={navigateToProfile}
+          />
+        ) : activeProfileContext ? (
           <ProfileDetailPage
             profile={activeProfileContext.profile}
             links={activeProfileContext.profile.links ?? []}

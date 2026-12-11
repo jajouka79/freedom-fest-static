@@ -60,19 +60,29 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
             <FestivalLogo className="w-auto object-contain h-24 sm:h-28" />
           </div>
 
-          <div className="flex items-center justify-center gap-2 text-brand-crimsonBright font-mono text-xs font-black tracking-widest uppercase mb-2">
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>PRIVATE PREVIEW GATE</span>
+          <div className="text-center">
+            <p className="font-mono text-xs font-black tracking-widest uppercase text-brand-crimsonBright mb-2">
+              WEBSITE UNDER DEVELOPMENT · COMING SOON
+            </p>
+            <h1 className="font-headline text-3xl sm:text-4xl font-black uppercase tracking-tight text-white leading-none [text-wrap:balance]">
+              LAUNCHING SOON
+            </h1>
+            <p className="font-body text-sm text-slate-200 mt-3 leading-relaxed">
+              Our new Freedom Fest 2027 website is currently under development. Please check back
+              soon for full festival details, lineup announcements, and tickets.
+            </p>
           </div>
 
-          <h1 className="font-headline text-2xl sm:text-3xl font-black uppercase tracking-tight text-white text-center">
-            ENTER ACCESS CODE
-          </h1>
-          <p className="font-body text-xs text-slate-300 text-center mt-2 leading-relaxed">
-            This site is currently restricted. Enter your access code to view Freedom Fest 2027.
-          </p>
+          <div className="mt-7 pt-6 border-t-2 border-brand-borderMuted">
+            <div className="flex items-center justify-center gap-2 text-slate-300 font-mono text-xs font-bold tracking-widest uppercase">
+              <Lock className="w-3.5 h-3.5 text-brand-crimsonBright" aria-hidden="true" />
+              <span>PREVIEW ACCESS CODE</span>
+            </div>
+            <p className="font-body text-xs text-slate-400 text-center mt-1.5">
+              Have an access code? Enter it below to preview the site.
+            </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
             <div>
               <label htmlFor="site-access-code" className="sr-only">
                 Access Code
@@ -120,6 +130,7 @@ export function AccessGate({ onUnlock }: AccessGateProps) {
               UNLOCK SITE
             </button>
           </form>
+          </div>
         </div>
       </div>
     </div>

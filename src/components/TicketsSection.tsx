@@ -263,12 +263,15 @@ export function TicketsSection() {
               </ul>
             </div>
 
-            <a
-              href="#newsletter"
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })
+              }
               className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
             >
               <span>NOTIFY ME WHEN RELEASED</span>
-            </a>
+            </button>
           </div>
 
           <div className="bg-brand-navy border-4 border-brand-borderMuted flex flex-col justify-between shadow-xl overflow-hidden md:col-span-2 lg:col-span-1">
@@ -326,12 +329,15 @@ export function TicketsSection() {
             </div>
 
             <div className="p-8 pt-0">
-              <a
-                href="#newsletter"
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' })
+                }
                 className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
               >
                 <span>NOTIFY ME WHEN RELEASED</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
