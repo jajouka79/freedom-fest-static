@@ -1,8 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Ticket, Check, Sparkles, ExternalLink, Tent } from 'lucide-react';
 import glampingBellTentsImg from '../assets/images/glamping_bell_tents_1796793436990.jpg';
 import { EVENT_CONTENT } from '../data/eventContent';
 
-export interface BillettoTicketItem {
+export interface TicketTailorItem {
   id: string;
   name: string;
   price: number;
@@ -16,9 +17,9 @@ export interface BillettoTicketItem {
   checkoutUrl: string;
 }
 
-const DEFAULT_BILLETTO_CHECKOUT_URL = EVENT_CONTENT.tickets.checkoutUrl;
+const DEFAULT_TICKET_TAILOR_CHECKOUT_URL = EVENT_CONTENT.tickets.checkoutUrl;
 
-const BILLETTO_TICKETS: BillettoTicketItem[] = [
+const DEFAULT_TICKET_TAILOR_TICKETS: TicketTailorItem[] = [
   {
     id: EVENT_CONTENT.tickets.earlyBird.id,
     name: EVENT_CONTENT.tickets.earlyBird.name,
@@ -27,7 +28,7 @@ const BILLETTO_TICKETS: BillettoTicketItem[] = [
     available: true,
     description: EVENT_CONTENT.tickets.earlyBird.description,
     badgeText: EVENT_CONTENT.tickets.earlyBird.badgeText,
-    checkoutUrl: DEFAULT_BILLETTO_CHECKOUT_URL,
+    checkoutUrl: DEFAULT_TICKET_TAILOR_CHECKOUT_URL,
   },
 ];
 
@@ -50,6 +51,31 @@ function getTierPerks(name: string, description?: string): string[] {
 }
 
 export function TicketsSection() {
+  const [tickets, setTickets] = useState<TicketTailorItem[]>(DEFAULT_TICKET_TAILOR_TICKETS);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/tickettailor/tickets')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (!active || !payload || !Array.isArray(payload.tiers) || payload.tiers.length === 0) {
+          return;
+        }
+        setTickets(payload.tiers);
+      })
+      .catch(() => {
+        // Keep static fallback tickets if backend endpoint is unavailable
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const scrollToUpdates = () => {
+    document.getElementById('updates')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       className="py-24 bg-gradient-to-b from-brand-royalDeep via-brand-royalMid to-brand-deepBlue border-t-4 border-white relative"
@@ -68,20 +94,20 @@ export function TicketsSection() {
             BUY YOUR TICKETS
           </h2>
           <p className="font-body text-sm sm:text-base text-slate-200 mt-3 font-medium">
-            Official tickets available via Billetto UK. Every pass includes grounds entry, guest
+            Official tickets available via Ticket Tailor. Every pass includes grounds entry, guest
             talks, live music arenas, and Sovereign Guild village access.
           </p>
         </div>
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-          {BILLETTO_TICKETS.map((ticket, index) => {
+          {tickets.map((ticket, index) => {
             const isFeatured =
               ticket.name.toLowerCase().includes('weekend') ||
               ticket.name.toLowerCase().includes('rebel') ||
               index === 1;
             const perks = getTierPerks(ticket.name, ticket.description);
             const isSoldOut = !ticket.available;
-            const checkoutHref = ticket.checkoutUrl || DEFAULT_BILLETTO_CHECKOUT_URL;
+            const checkoutHref = ticket.checkoutUrl || DEFAULT_TICKET_TAILOR_CHECKOUT_URL;
 
             if (isFeatured) {
               return (
@@ -141,7 +167,7 @@ export function TicketsSection() {
                       <Ticket className="w-4 h-4" />
                       <span>SOLD OUT</span>
                     </button>
-                  ) : (
+                  ) : checkoutHref ? (
                     <a
                       href={checkoutHref}
                       target="_blank"
@@ -149,9 +175,18 @@ export function TicketsSection() {
                       className="w-full text-center py-4 font-headline font-black text-base uppercase tracking-widest transition shadow-lg border-2 border-white flex items-center justify-center gap-2 cursor-pointer bg-brand-red hover:bg-brand-crimsonBright text-white shadow-[0_0_20px_rgba(200,16,46,0.6)]"
                     >
                       <Ticket className="w-4 h-4" />
-                      <span>BUY TICKET NOW</span>
+                      <span>BUY ON TICKET TAILOR</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={scrollToUpdates}
+                      className="w-full text-center py-4 font-headline font-black text-base uppercase tracking-widest transition shadow-lg border-2 border-white flex items-center justify-center gap-2 cursor-pointer bg-brand-red hover:bg-brand-crimsonBright text-white shadow-[0_0_20px_rgba(200,16,46,0.6)]"
+                    >
+                      <Ticket className="w-4 h-4" />
+                      <span>TICKET TAILOR LINK COMING SOON</span>
+                    </button>
                   )}
                 </div>
               );
@@ -209,7 +244,7 @@ export function TicketsSection() {
                     <Ticket className="w-4 h-4" />
                     <span>SOLD OUT</span>
                   </button>
-                ) : (
+                ) : checkoutHref ? (
                   <a
                     href={checkoutHref}
                     target="_blank"
@@ -217,9 +252,18 @@ export function TicketsSection() {
                     className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
                   >
                     <Ticket className="w-4 h-4" />
-                    <span>BUY TICKET NOW</span>
+                    <span>BUY ON TICKET TAILOR</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={scrollToUpdates}
+                    className="w-full text-center py-4 border-2 font-headline font-black text-sm uppercase tracking-widest transition flex items-center justify-center gap-2 cursor-pointer bg-brand-deepBlue hover:bg-white hover:text-brand-navy border-brand-borderMuted text-white"
+                  >
+                    <Ticket className="w-4 h-4" />
+                    <span>TICKET TAILOR LINK COMING SOON</span>
+                  </button>
                 )}
               </div>
             );

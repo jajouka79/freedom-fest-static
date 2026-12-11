@@ -72,15 +72,20 @@ export const EVENT_CONTENT = {
   },
 
   tickets: {
-    checkoutUrl: 'https://billetto.co.uk/e/freedom-fest-tickets-2101567/select',
+    checkoutUrl: (() => {
+      const envUrl = (import.meta.env.VITE_TICKET_TAILOR_CHECKOUT_URL || '').trim();
+      return /^https?:\/\/.+\..+/i.test(envUrl)
+        ? envUrl
+        : 'https://www.tickettailor.com/checkout/view-event/id/9647421/chk/c7a42ff9d02357d51c990fc6a1a3ee5a/';
+    })(),
     earlyBird: {
-      id: 'billetto-early-bird',
+      id: 'tickettailor-early-bird',
       name: 'EARLY BIRD WEEKEND TICKET',
       shortTitle: 'EARLY BIRD WEEKEND',
       priceNumber: 64,
       priceFormatted: '£64',
       currency: 'GBP',
-      badgeText: 'LIVE ON BILLETTO // EARLY BIRD',
+      badgeText: 'LIVE ON TICKET TAILOR // EARLY BIRD',
       description:
         'Full weekend festival grounds pass with meadow camping at the special early-bird rate.',
       flyerSummary:

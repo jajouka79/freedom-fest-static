@@ -224,11 +224,25 @@ export function PromoPage({
 }: PromoPageProps) {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [checkoutUrl, setCheckoutUrl] = useState<string>(EVENT_CONTENT.tickets.checkoutUrl);
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    let active = true;
+    fetch('/api/tickettailor/tickets')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        const liveUrl = payload?.eventUrl || payload?.tiers?.[0]?.checkoutUrl;
+        if (active && typeof liveUrl === 'string' && /^https?:\/\/.+\..+/i.test(liveUrl)) {
+          setCheckoutUrl(liveUrl);
+        }
+      })
+      .catch(() => {
+        // Keep default Ticket Tailor checkoutUrl fallback
+      });
     return () => {
+      active = false;
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
@@ -285,7 +299,7 @@ export function PromoPage({
           </h1>
           <p className="font-body text-base text-slate-200 mt-4 leading-relaxed">
             Download the official Freedom Fest 2027 Early Bird Flyer to print or share online, and
-            use an artist or speaker support code on Billetto when booking your tickets.
+            use an artist or speaker support code on Ticket Tailor when booking your tickets.
           </p>
         </div>
 
@@ -450,22 +464,33 @@ export function PromoPage({
                 </p>
                 <p className="font-body text-sm sm:text-base text-white font-medium leading-relaxed">
                   How to use: Scan your chosen artist or speaker&apos;s QR code directly, or click{' '}
-                  <span className="font-bold">Copy Code</span>, head to our official Billetto ticket
-                  page, and paste the code into the promo / access code box on the Billetto checkout
-                  screen before completing your order.
+                  <span className="font-bold">Copy Code</span>, head to our official Ticket Tailor
+                  ticket page, and enter the code into the promo / voucher code box on the Ticket
+                  Tailor checkout screen before completing your order.
                 </p>
               </div>
 
-              <a
-                href={EVENT_CONTENT.tickets.checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-xs tracking-widest px-6 py-3.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-colors whitespace-nowrap shrink-0"
-              >
-                <Ticket className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Go to Billetto Checkout</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              </a>
+              {checkoutUrl ? (
+                <a
+                  href={checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-xs tracking-widest px-6 py-3.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Ticket className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Go to Ticket Tailor Checkout</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onBackHome}
+                  className="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black text-xs tracking-widest px-6 py-3.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Ticket className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Ticket Tailor Checkout Coming Soon</span>
+                </button>
+              )}
             </div>
 
             {/* Guest Speakers Codes */}
