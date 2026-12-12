@@ -2,10 +2,10 @@ import { EVENT_CONTENT } from '../data/eventContent';
 import { LOGISTICS_CARDS } from '../data/logistics';
 
 interface LocationSectionProps {
-  onRegisterCoordinates: () => void;
+  onRegisterCoordinates?: () => void;
 }
 
-export function LocationSection({ onRegisterCoordinates }: LocationSectionProps) {
+export function LocationSection(_props: LocationSectionProps) {
   return (
     <section
       className="py-24 bg-brand-royalBright border-t-4 border-brand-red relative"
@@ -68,18 +68,6 @@ export function LocationSection({ onRegisterCoordinates }: LocationSectionProps)
               <p className="font-mono text-xs text-slate-400 mt-4 leading-relaxed">
                 {EVENT_CONTENT.venue.accessNote}
               </p>
-              <div className="mt-8 space-y-3">
-                <button
-                  type="button"
-                  onClick={onRegisterCoordinates}
-                  className="w-full inline-block bg-brand-red hover:bg-brand-crimsonBright text-white font-headline font-black py-4 uppercase tracking-widest text-sm border-2 border-white transition shadow-md cursor-pointer"
-                >
-                  REGISTER FOR ARRIVAL DETAILS
-                </button>
-                <span className="block font-label text-[10px] font-black uppercase tracking-[0.25em] text-slate-300">
-                  {EVENT_CONTENT.venue.dispatchNote}
-                </span>
-              </div>
             </div>
           </div>
         </div>

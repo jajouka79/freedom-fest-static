@@ -55,7 +55,7 @@ export function NewsletterSection() {
               STAY IN THE LOOP
             </h3>
             <p className="font-body text-sm text-white/90 mt-2 max-w-md font-medium">
-              Receive lineup announcements, arrival details, and community stories straight to your
+              Receive lineup announcements, arrival details, and other festival news straight to your
               inbox.
             </p>
           </div>

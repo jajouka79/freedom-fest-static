@@ -213,8 +213,8 @@ export default function App() {
             <HeroSection onTicketsClick={handleTicketsClick} />
             <MarqueeRibbon />
             <FeaturesSection />
-            <LineupSection onSelectArtist={navigateToProfile} />
             <SpeakersSection onSelectSpeaker={navigateToProfile} />
+            <LineupSection onSelectArtist={navigateToProfile} />
             <LocationSection onRegisterCoordinates={() => setCoordsOpen(true)} />
             <TicketsSection />
             <NewsletterSection />

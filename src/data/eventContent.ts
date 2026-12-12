@@ -25,7 +25,7 @@ export const EVENT_CONTENT = {
     name: 'FREEDOM FEST',
     year: 2027,
     editionLabel: '5TH YEAR · 3-DAY WEEKEND',
-    kicker: 'FESTIVAL OF TALK & MUSIC // LEICESTERSHIRE',
+    kicker: 'WEEKEND FESTIVAL OF TALKS & MUSIC // LEICESTERSHIRE',
     websiteUrl: 'www.freedomfestleicester.co.uk',
     contactEmail: 'frpromotions@protonmail.com',
     stallsNotice: 'WANT A STALL OR TO PERFORM?',
@@ -77,14 +77,12 @@ export const EVENT_CONTENT = {
   venue: {
     sectionTitle: 'LEICESTERSHIRE GROUNDS, LE12',
     sectionIntro:
-      'Set across private open countryside in the heart of Leicestershire—easy to reach from every corner of Britain, with spacious meadow camping and proper British hospitality all weekend.',
+      'Set across private open countryside in the heart of Leicestershire - easy to reach from every corner of Britain. Festival camping in spacious meadows in the Leicestershire countryside.',
     name: 'Leicestershire Grounds',
     addressLine: 'TBA, LEICESTERSHIRE',
     postcode: 'TBA',
     shortLine: 'L ocation TBA',
-    accessNote:
-      'EASY ACCESS VIA M1 & LOUGHBOROUGH STATION // REGULAR FESTIVAL SHUTTLES OPERATING ALL WEEKEND.',
-    dispatchNote: '48-HOUR PRE-EVENT LOCATION DISPATCH',
+    accessNote: 'EASY ACCESS VIA M1 & LOUGHBOROUGH STATION',
   },
 
   tickets: {
@@ -110,7 +108,6 @@ export const EVENT_CONTENT = {
         'Full 3-day festival entry (30 July – 1 August 2027)',
         'All talks, workshops, live music & comedy stages',
         'Weekend meadow camping & free on-site parking',
-        'Licensed bar, independent stalls & festival activities',
       ],
     },
     dayTickets: {
@@ -119,23 +116,20 @@ export const EVENT_CONTENT = {
       statusBadge: 'TO BE ANNOUNCED',
       priceLabel: 'TBA',
       subLabel: 'PRICING & RELEASE DATE TO BE ANNOUNCED',
-      description:
-        'Individual day tickets for Friday, Saturday, and Sunday will be released at a later date.',
       flyerSummary:
         'Friday, Saturday & Sunday single-day access to talks, live music, comedy, crafts & licensed bar.',
       perks: [
-        'Full day access to talks, live music & comedy',
-        'Crafts, independent stalls & licensed bar',
+        'Full single day festival entry (30 July – 1 August 2027)',
+        'All talks, workshops, live music & comedy stages',
+        'Free on-site parking',
       ],
     },
     glamping: {
       kicker: 'BOUTIQUE CAMPING',
       title: 'GLAMPING & BELL TENTS',
       statusBadge: 'TO BE ANNOUNCED',
-      priceLabel: 'TBA',
+      priceLabel: 'TBC',
       subLabel: 'PACKAGES & PRICING TO BE ANNOUNCED',
-      description:
-        'Upgrade your weekend stay with pre-pitched canvas bell tents in our dedicated Leicestershire meadow.',
       flyerSummary:
         'Pre-pitched spacious canvas bell tents in our dedicated Leicestershire meadow.',
       perks: [

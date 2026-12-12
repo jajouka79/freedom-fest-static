@@ -61,7 +61,7 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                 <StGeorgeCrossSvg />
               </div>
               <span className="text-brand-crimsonBright text-xs font-mono font-bold tracking-widest">
-                // TALKS &amp; CONVERSATIONS
+                // TALKS, PRESENTATIONS &amp; CONVERSATIONS
               </span>
             </div>
             <h2 className="font-headline text-5xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">

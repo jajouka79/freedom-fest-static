@@ -80,13 +80,13 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
             onClick={onTicketsClick}
             className="bg-brand-red hover:bg-brand-crimsonBright text-white font-headline text-xs sm:text-sm font-black tracking-widest px-6 sm:px-8 py-2.5 uppercase border-2 border-white shadow-[4px_4px_0px_#000B26] transition-all transform hover:-translate-y-0.5 whitespace-nowrap cursor-pointer text-center"
           >
-            GET TICKETS
+            BUY EARLY BIRD TICKETS
           </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col space-y-6">
-            <h1 className="font-headline tracking-tighter text-5xl sm:text-7xl xl:text-8xl 2xl:text-9xl font-black uppercase leading-[0.88] text-white">
+            <h1 className="font-headline tracking-tighter text-5xl sm:text-6xl xl:text-7xl font-black uppercase leading-[0.92] text-white">
               {EVENT_CONTENT.hero.line1}
               <br />
               <span className="text-brand-crimsonBright drop-shadow-[4px_4px_0px_#ffffff] inline-block">
@@ -115,15 +115,12 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
               </div>
 
               <div className="pb-6 border-b-2 border-brand-borderMuted pt-2">
-                <span className="text-brand-crimsonBright text-xs font-headline font-bold tracking-[0.2em] uppercase block mb-1.5">
-                  {EVENT_CONTENT.dates.weekendLabel}
-                </span>
                 <h3 className="font-headline text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight [text-wrap:balance]">
                   {EVENT_CONTENT.dates.displayRange}
                 </h3>
               </div>
 
-              <div className="grid grid-cols-[1.25fr_1fr_1fr_1fr] gap-2 my-6 text-center tabular-nums">
+              <div className="grid grid-cols-[1.25fr_1fr_1fr_1fr] gap-2 mt-6 text-center tabular-nums">
                 <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-1.5 py-3 min-w-0">
                   <div className="font-headline text-xl sm:text-2xl xl:text-[28px] text-white font-black tracking-tight leading-none">
                     {String(countdown.days).padStart(3, '0')}
@@ -155,28 +152,6 @@ export function HeroSection({ onTicketsClick }: HeroSectionProps) {
                   <div className="text-[10px] font-label text-slate-300 uppercase tracking-widest font-bold mt-1.5">
                     SECS
                   </div>
-                </div>
-              </div>
-
-              <div className="space-y-3 text-sm text-slate-200">
-                <div className="flex items-baseline justify-between py-2 border-b border-brand-borderMuted gap-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-slate-400 shrink-0">
-                    Included
-                  </span>
-                  <span className="font-body font-semibold text-white text-right">
-                    {EVENT_CONTENT.dates.includedSummary}
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between pt-2 gap-4 tabular-nums">
-                  <span className="font-mono text-xs uppercase tracking-wider text-slate-400 shrink-0">
-                    Early Bird
-                  </span>
-                  <span className="font-headline font-black text-lg text-white text-right">
-                    <span className="text-brand-crimsonBright">
-                      {EVENT_CONTENT.tickets.earlyBird.priceFormatted}
-                    </span>{' '}
-                    Weekend Pass
-                  </span>
                 </div>
               </div>
             </div>

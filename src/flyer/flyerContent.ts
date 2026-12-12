@@ -51,7 +51,7 @@ export const FLYER_CONTENT = {
       dayTicketsPrice: 'TBA',
       dayTicketsDetails: 'Friday, Saturday, Sunday single day festival entry.',
       glampingTitle: 'GLAMPING & BELL TENTS',
-      glampingPrice: 'TBA',
+      glampingPrice: 'TBC',
       glampingDetails: 'Pre-pitched spacious bell tents.',
     },
     dock: {

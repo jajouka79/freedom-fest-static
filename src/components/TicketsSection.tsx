@@ -94,8 +94,8 @@ export function TicketsSection() {
             BUY YOUR TICKETS
           </h2>
           <p className="font-body text-sm sm:text-base text-slate-200 mt-3 font-medium">
-            Official tickets available via Ticket Tailor. Every pass includes grounds entry, guest
-            talks, live music arenas, and Sovereign Guild village access.
+            Official tickets available via Ticket Tailor. Every pass includes festival grounds entry,
+            bar and stage access, guest talks, and live music, and free parking.
           </p>
         </div>
 
@@ -293,10 +293,6 @@ export function TicketsSection() {
                 </span>
               </div>
 
-              <p className="font-body text-base text-slate-200 leading-relaxed mb-6">
-                {EVENT_CONTENT.tickets.dayTickets.description}
-              </p>
-
               <ul className="font-body text-base text-slate-200 space-y-3.5 mb-8 leading-snug">
                 {EVENT_CONTENT.tickets.dayTickets.perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-2.5">
@@ -356,10 +352,6 @@ export function TicketsSection() {
                     {EVENT_CONTENT.tickets.glamping.subLabel}
                   </span>
                 </div>
-
-                <p className="font-body text-base text-slate-200 leading-relaxed mb-5">
-                  {EVENT_CONTENT.tickets.glamping.description}
-                </p>
 
                 <ul className="font-body text-base text-slate-200 space-y-3 mb-8 leading-snug">
                   {EVENT_CONTENT.tickets.glamping.perks.map((perk) => (
