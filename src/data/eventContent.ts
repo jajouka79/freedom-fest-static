@@ -1,4 +1,9 @@
 /**
+ * Set to `true` to show the top festival updates ticker bar.
+ */
+export const ENABLE_TOP_NOTICE_BAR = false;
+
+/**
  * Set to `true` to require the preview access code gate before viewing the site.
  */
 export const ENABLE_ACCESS_GATE = false;
@@ -8,6 +13,11 @@ export const ENABLE_ACCESS_GATE = false;
  */
 export const ENABLE_PROFILE_LINKS = false;
 
+/**
+ * Set to `true` to show the footer bottom bar (copyright, charter, privacy, press, organiser list).
+ */
+export const ENABLE_FOOTER_BOTTOM_BAR = false;
+
 const EVENT_DATES_RANGE = '30 JULY – 1 AUGUST 2027';
 
 export const EVENT_CONTENT = {
@@ -15,7 +25,7 @@ export const EVENT_CONTENT = {
     name: 'FREEDOM FEST',
     year: 2027,
     editionLabel: '5TH YEAR · 3-DAY WEEKEND',
-    kicker: 'MUSIC, COMMUNITY & LIBERTY // LEICESTERSHIRE',
+    kicker: 'FESTIVAL OF TALK & MUSIC // LEICESTERSHIRE',
     websiteUrl: 'www.freedomfestleicester.co.uk',
     contactEmail: 'frpromotions@protonmail.com',
     stallsNotice: 'WANT A STALL OR TO PERFORM?',
@@ -62,10 +72,6 @@ export const EVENT_CONTENT = {
     highlight: 'inheritance.',
     suffix: 'Preserving it is our',
     outline: 'responsibility.',
-    shortIntro:
-      'Live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
-    extendedIntro:
-      'Take a weekend to unwind, recharge alongside like-minded people, and stand shoulder to shoulder with a growing community that defends freedom and individual liberty.',
   },
 
   venue: {

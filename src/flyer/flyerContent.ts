@@ -71,7 +71,7 @@ export const FLYER_CONTENT = {
     headlineSuffix: 'PRESERVING IT IS OUR',
     headlineOutline: 'RESPONSIBILITY.',
     artistsBadge: 'LIVE ARTISTS',
-    artistsHeading: 'LIVE MUSIC & COMEDY',
+    artistsHeading: 'LIVE MUSIC',
     speakersBadge: 'GUEST SPEAKERS',
     speakersHeading: 'SPEAKERS & CONVERSATIONS',
     moreToComeLabel: '+ MORE TO COME',

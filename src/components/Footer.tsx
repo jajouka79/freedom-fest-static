@@ -1,4 +1,4 @@
-import { EVENT_CONTENT } from '../data/eventContent';
+import { ENABLE_FOOTER_BOTTOM_BAR, EVENT_CONTENT } from '../data/eventContent';
 import { ProtocolDocument } from '../data/protocols';
 
 interface FooterProps {
@@ -7,6 +7,10 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenProtocol, onOpenOrganiserList }: FooterProps) {
+  if (!ENABLE_FOOTER_BOTTOM_BAR) {
+    return null;
+  }
+
   return (
     <footer
       className="bg-brand-deepBlue text-slate-300 font-body text-xs py-8 border-brand-red border-t-4"

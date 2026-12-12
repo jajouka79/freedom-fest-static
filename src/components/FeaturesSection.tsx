@@ -1,4 +1,4 @@
-import { Laugh, Mic, Music, Tent } from 'lucide-react';
+import { Mic, Music, Tent } from 'lucide-react';
 import { EVENT_CONTENT } from '../data/eventContent';
 import { FEATURE_BOXES, FeatureBoxIcon } from '../data/featureBoxes';
 
@@ -9,8 +9,6 @@ function renderFeatureIcon(icon: FeatureBoxIcon) {
       return <Mic className={iconClass} aria-hidden="true" />;
     case 'music':
       return <Music className={iconClass} aria-hidden="true" />;
-    case 'comedy':
-      return <Laugh className={iconClass} aria-hidden="true" />;
     case 'festival':
       return <Tent className={iconClass} aria-hidden="true" />;
   }
@@ -24,8 +22,8 @@ export function FeaturesSection() {
       id="features"
     >
       <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b-2 border-brand-borderMuted">
-          <div className="max-w-3xl">
+        <div className="mb-16 pb-8 border-b-2 border-brand-borderMuted">
+          <div className="max-w-4xl">
             <h2 className="font-headline text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white leading-[1.08]">
               {EVENT_CONTENT.manifesto.prefix}{' '}
               <span className="bg-brand-red px-3 py-0.5 text-white italic underline decoration-4 decoration-white">
@@ -35,12 +33,9 @@ export function FeaturesSection() {
               <span className="text-outline-white">{EVENT_CONTENT.manifesto.outline}</span>
             </h2>
           </div>
-          <p className="font-body text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed font-medium">
-            {EVENT_CONTENT.manifesto.shortIntro} {EVENT_CONTENT.manifesto.extendedIntro}
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {FEATURE_BOXES.map((featureBox) => {
             const isRed = featureBox.accent === 'red';
             const cardShadowClass = isRed

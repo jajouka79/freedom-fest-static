@@ -68,7 +68,7 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
               </span>
             </div>
             <h2 className="font-headline text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
-              LIVE MUSIC &amp; <span className="text-outline-white">COMEDY</span>
+              LIVE <span className="text-outline-white">MUSIC</span>
             </h2>
           </div>
           <div className="bg-brand-deepBlue border-2 border-brand-borderMuted px-5 py-3 font-mono text-xs flex items-center gap-3 self-start md:self-auto">

@@ -353,9 +353,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Will Coleshill',
     imagePositionClass: 'object-top',
     shortDescription:
-      'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB. A former local councillor who turned to citizen journalism, he became a leading figure in the anti-lockdown protest movement—engaging everyday Britons in public debates on streets across the UK promoting civil liberty, media accountability, and the preservation of British cultural heritage.',
+      'British independent journalist, videographer, and founder of the grassroots media platform Resistance GB. A former local councilor turned citizen journalist, he became a leading figure in the anti-lockdown protest movement. Engaging everyday Britons in public debates on streets across the UK promoting civil liberty, media accountability, and the preservation of British cultural heritage.',
     focus:
-      'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB. A former local councillor who turned to citizen journalism, he became a leading figure in the anti-lockdown protest movement—engaging everyday Britons in public debates on streets across the UK promoting civil liberty, media accountability, and the preservation of British cultural heritage.',
+      'British independent journalist, videographer, and founder of the grassroots media platform Resistance GB. A former local councilor turned citizen journalist, he became a leading figure in the anti-lockdown protest movement. Engaging everyday Britons in public debates on streets across the UK promoting civil liberty, media accountability, and the preservation of British cultural heritage.',
     extendedBio: [
       'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB, as well as a reporter and commentator with UK Column.',
       'A former local councillor who turned to citizen journalism, he is known for on-the-ground street reporting, interviewing everyday Britons, and examining civil liberties, media accountability, and open public debate across the UK.',

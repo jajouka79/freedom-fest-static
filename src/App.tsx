@@ -17,7 +17,7 @@ import { SubscribersAdminModal } from './components/SubscribersAdminModal';
 import { TicketsSection } from './components/TicketsSection';
 import { TopNoticeBar } from './components/TopNoticeBar';
 import { ARTISTS } from './data/artists';
-import { ENABLE_ACCESS_GATE } from './data/eventContent';
+import { ENABLE_ACCESS_GATE, ENABLE_TOP_NOTICE_BAR } from './data/eventContent';
 import { ProtocolDocument } from './data/protocols';
 import { SPEAKERS } from './data/speakers';
 import { ArtistDetailProfile } from './data/types';
@@ -183,7 +183,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-brand-royalBright text-white font-body antialiased selection:bg-brand-red selection:text-white flex flex-col">
-      <TopNoticeBar />
+      {ENABLE_TOP_NOTICE_BAR && <TopNoticeBar />}
       <Header
         onNavigateHome={navigateHome}
         onNavigatePromo={navigateToPromo}

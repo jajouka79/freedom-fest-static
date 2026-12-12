@@ -134,7 +134,7 @@ export function ProfileDetailPage({
 
   const backSection: 'lineup' | 'speakers' = profile.kind === 'Artist' ? 'lineup' : 'speakers';
   const backLabel =
-    profile.kind === 'Artist' ? 'Back to Live Music & Comedy' : 'Back to Guest Speakers';
+    profile.kind === 'Artist' ? 'Back to Live Music' : 'Back to Guest Speakers';
 
   return (
     <section
