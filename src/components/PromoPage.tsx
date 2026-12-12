@@ -339,15 +339,6 @@ export function PromoPage({
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
                   href={EARLY_BIRD_FLYER_ASSETS.pdf.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-brand-navy hover:bg-brand-royalVibrant border-2 border-brand-borderMuted hover:border-white text-white font-headline font-black text-xs uppercase tracking-widest transition-colors whitespace-nowrap shrink-0"
-                >
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Open PDF</span>
-                </a>
-                <a
-                  href={EARLY_BIRD_FLYER_ASSETS.pdf.href}
                   download={EARLY_BIRD_FLYER_ASSETS.pdf.downloadName}
                   target="_blank"
                   rel="noopener noreferrer"

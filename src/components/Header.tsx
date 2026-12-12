@@ -37,11 +37,26 @@ export function Header({
       <div className="container mx-auto px-8 sm:px-12 lg:px-16 xl:px-32 py-3 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 lg:gap-6 overflow-visible">
         <div className="hidden lg:flex items-center justify-start gap-8 lg:order-1">
           <a
-            className="text-white hover:text-brand-crimsonBright transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap shrink-0"
+            className={`transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 whitespace-nowrap shrink-0 ${
+              !isPromoActive
+                ? 'text-brand-crimsonBright border-brand-crimsonBright'
+                : 'text-white hover:text-brand-crimsonBright border-transparent hover:border-brand-crimsonBright'
+            }`}
             href="/"
-            onClick={(e) => handleHomeLinkClick(e, 'updates')}
+            onClick={(e) => handleHomeLinkClick(e)}
           >
-            SIGN UP
+            HOME
+          </a>
+          <a
+            className={`transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 whitespace-nowrap shrink-0 ${
+              isPromoActive
+                ? 'text-brand-crimsonBright border-brand-crimsonBright'
+                : 'text-white hover:text-brand-crimsonBright border-transparent hover:border-brand-crimsonBright'
+            }`}
+            href="/promo"
+            onClick={handlePromoLinkClick}
+          >
+            PROMO
           </a>
         </div>
 
@@ -57,15 +72,11 @@ export function Header({
 
         <div className="hidden lg:flex items-center justify-end gap-8 lg:order-3">
           <a
-            className={`transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 whitespace-nowrap shrink-0 ${
-              isPromoActive
-                ? 'text-brand-crimsonBright border-brand-crimsonBright'
-                : 'text-white hover:text-brand-crimsonBright border-transparent hover:border-brand-crimsonBright'
-            }`}
-            href="/promo"
-            onClick={handlePromoLinkClick}
+            className="text-white hover:text-brand-crimsonBright transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap shrink-0"
+            href="/"
+            onClick={(e) => handleHomeLinkClick(e, 'updates')}
           >
-            PROMO
+            SIGN UP
           </a>
           <a
             className="text-white hover:text-brand-crimsonBright transition-colors duration-150 font-headline font-black text-sm tracking-widest uppercase py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap shrink-0"
@@ -75,13 +86,17 @@ export function Header({
           </a>
         </div>
 
-        <div className="flex lg:hidden items-center justify-center gap-6 pt-1 order-2 font-headline font-black text-sm tracking-widest uppercase">
+        <div className="flex flex-wrap lg:hidden items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2 pt-1 order-2 font-headline font-black text-sm tracking-widest uppercase">
           <a
-            className="text-white hover:text-brand-crimsonBright transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap shrink-0"
+            className={`transition-colors duration-150 py-1 border-b-2 whitespace-nowrap shrink-0 ${
+              !isPromoActive
+                ? 'text-brand-crimsonBright border-brand-crimsonBright'
+                : 'text-white hover:text-brand-crimsonBright border-transparent hover:border-brand-crimsonBright'
+            }`}
             href="/"
-            onClick={(e) => handleHomeLinkClick(e, 'updates')}
+            onClick={(e) => handleHomeLinkClick(e)}
           >
-            SIGN UP
+            HOME
           </a>
           <span className="text-brand-borderMuted" aria-hidden="true">
             ·
@@ -96,6 +111,16 @@ export function Header({
             onClick={handlePromoLinkClick}
           >
             PROMO
+          </a>
+          <span className="text-brand-borderMuted" aria-hidden="true">
+            ·
+          </span>
+          <a
+            className="text-white hover:text-brand-crimsonBright transition-colors duration-150 py-1 border-b-2 border-transparent hover:border-brand-crimsonBright whitespace-nowrap shrink-0"
+            href="/"
+            onClick={(e) => handleHomeLinkClick(e, 'updates')}
+          >
+            SIGN UP
           </a>
           <span className="text-brand-borderMuted" aria-hidden="true">
             ·
