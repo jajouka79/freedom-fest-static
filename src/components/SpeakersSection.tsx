@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { EVENT_CONTENT } from '../data/eventContent';
+import { ENABLE_PROFILE_LINKS, EVENT_CONTENT } from '../data/eventContent';
 import { SPEAKERS, Speaker } from '../data/speakers';
 import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
 import { getProfilePath } from './ProfileDetailPage';
+import { ProfileMainLinks } from './ProfileMainLinks';
 
 interface SpeakersSectionProps {
   onSelectSpeaker: (profile: ArtistDetailProfile) => void;
 }
 
-function SpeakerImage({ speaker }: { speaker: Speaker }) {
+function SpeakerImage({ speaker, interactive }: { speaker: Speaker; interactive: boolean }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -31,7 +32,11 @@ function SpeakerImage({ speaker }: { speaker: Speaker }) {
       alt={speaker.imageAlt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`w-full h-full object-cover ${speaker.imagePositionClass ?? 'object-center'} filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500`}
+      className={`w-full h-full object-cover ${
+        speaker.imagePositionClass ?? 'object-center'
+      } filter grayscale contrast-125${
+        interactive ? ' group-hover:scale-105 transition-transform duration-500' : ''
+      }`}
     />
   );
 }
@@ -77,30 +82,56 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
           {publishedSpeakers.map((speaker, idx) => {
             const isRedShadow = idx % 2 === 0;
             const profileHref = getProfilePath(speaker);
+            const shadowClass = isRedShadow
+              ? 'shadow-[10px_10px_0px_0px_#C8102E]'
+              : 'shadow-[10px_10px_0px_0px_#012169]';
+
             return (
-              <a
+              <article
                 key={speaker.id}
-                href={profileHref}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  e.preventDefault();
-                  onSelectSpeaker(speaker);
-                }}
-                className={`bg-brand-navy border-4 border-white ${
-                  isRedShadow
-                    ? 'shadow-[10px_10px_0px_0px_#C8102E]'
-                    : 'shadow-[10px_10px_0px_0px_#012169]'
-                } relative overflow-hidden group cursor-pointer flex flex-col transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
+                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden flex flex-col${
+                  ENABLE_PROFILE_LINKS
+                    ? ' group cursor-pointer transition-transform duration-200 hover:-translate-y-1'
+                    : ''
+                }`}
               >
                 <div className="relative aspect-square overflow-hidden bg-slate-900">
-                  <SpeakerImage speaker={speaker} />
+                  <SpeakerImage speaker={speaker} interactive={ENABLE_PROFILE_LINKS} />
                   <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent pointer-events-none" />
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight group-hover:text-brand-crimsonBright transition-colors">
-                      {speaker.title}
+                    <h3
+                      className={`font-headline text-3xl font-black text-white uppercase tracking-tight leading-tight${
+                        ENABLE_PROFILE_LINKS
+                          ? ' group-hover:text-brand-crimsonBright transition-colors'
+                          : ''
+                      }`}
+                    >
+                      {ENABLE_PROFILE_LINKS ? (
+                        <a
+                          href={profileHref}
+                          onClick={(e) => {
+                            if (
+                              e.metaKey ||
+                              e.ctrlKey ||
+                              e.shiftKey ||
+                              e.altKey ||
+                              e.button !== 0
+                            ) {
+                              return;
+                            }
+                            e.preventDefault();
+                            onSelectSpeaker(speaker);
+                          }}
+                          className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        >
+                          {speaker.title}
+                        </a>
+                      ) : (
+                        speaker.title
+                      )}
                     </h3>
                     {speaker.alias && (
                       <p className="font-mono text-xs font-black text-brand-crimsonBright uppercase tracking-wider mt-1">
@@ -112,14 +143,23 @@ export function SpeakersSection({ onSelectSpeaker }: SpeakersSectionProps) {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between text-xs font-mono tabular-nums">
-                    <span className="text-slate-400">{speaker.scheduleLabel}</span>
-                    <span className="text-emerald-400 font-black uppercase group-hover:text-white transition-colors">
-                      VIEW DETAILS →
-                    </span>
+                  <div>
+                    <ProfileMainLinks links={speaker.links} />
+                    <div className="mt-5 pt-4 border-t-2 border-brand-borderMuted flex items-center justify-between text-xs font-mono tabular-nums">
+                      <span className="text-slate-400">{speaker.scheduleLabel}</span>
+                      {ENABLE_PROFILE_LINKS ? (
+                        <span className="text-emerald-400 font-black uppercase group-hover:text-white transition-colors">
+                          VIEW DETAILS →
+                        </span>
+                      ) : (
+                        <span className="text-emerald-400 font-black uppercase">
+                          {speaker.statusLabel}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </a>
+              </article>
             );
           })}
 

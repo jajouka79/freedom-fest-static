@@ -39,7 +39,7 @@ function formatLinkDisplayHost(url: string): string {
   }
 }
 
-function PlatformIcon({ platform }: { platform: ProfileLinkPlatform }) {
+export function PlatformIcon({ platform }: { platform: ProfileLinkPlatform }) {
   const cls = 'w-4 h-4 shrink-0';
   switch (platform) {
     case 'website':

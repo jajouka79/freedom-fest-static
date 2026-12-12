@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { ARTISTS, ArtistCard } from '../data/artists';
-import { EVENT_CONTENT } from '../data/eventContent';
+import { ENABLE_PROFILE_LINKS, EVENT_CONTENT } from '../data/eventContent';
 import { ArtistDetailProfile } from '../data/types';
 import { StGeorgeCrossSvg } from './BritishFlags';
 import { getProfilePath } from './ProfileDetailPage';
+import { ProfileMainLinks } from './ProfileMainLinks';
 
 interface LineupSectionProps {
   onSelectArtist: (profile: ArtistDetailProfile) => void;
 }
 
-function ArtistImage({ card }: { card: ArtistCard }) {
+function ArtistImage({ card, interactive }: { card: ArtistCard; interactive: boolean }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -34,7 +35,9 @@ function ArtistImage({ card }: { card: ArtistCard }) {
       onError={() => setFailed(true)}
       className={`w-full h-full ${card.imageFitClass ?? 'object-cover'} ${
         card.imagePositionClass ?? 'object-center'
-      } filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500`}
+      } filter grayscale contrast-125${
+        interactive ? ' group-hover:scale-105 transition-transform duration-500' : ''
+      }`}
     />
   );
 }
@@ -85,18 +88,16 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
             const profileHref = getProfilePath(card);
 
             return (
-              <a
+              <article
                 key={card.id}
-                href={profileHref}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  e.preventDefault();
-                  onSelectArtist(card);
-                }}
-                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden group cursor-pointer flex flex-col transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
+                className={`bg-brand-navy border-4 border-white ${shadowClass} relative overflow-hidden flex flex-col${
+                  ENABLE_PROFILE_LINKS
+                    ? ' group cursor-pointer transition-transform duration-200 hover:-translate-y-1'
+                    : ''
+                }`}
               >
                 <div className="relative aspect-square overflow-hidden bg-slate-950">
-                  <ArtistImage card={card} />
+                  <ArtistImage card={card} interactive={ENABLE_PROFILE_LINKS} />
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
@@ -112,8 +113,36 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                         {card.roleTag}
                       </span>
                     </div>
-                    <h3 className="font-headline text-3xl font-black text-white uppercase tracking-tight group-hover:text-brand-crimsonBright transition-colors">
-                      {card.title}
+                    <h3
+                      className={`font-headline text-3xl font-black text-white uppercase tracking-tight${
+                        ENABLE_PROFILE_LINKS
+                          ? ' group-hover:text-brand-crimsonBright transition-colors'
+                          : ''
+                      }`}
+                    >
+                      {ENABLE_PROFILE_LINKS ? (
+                        <a
+                          href={profileHref}
+                          onClick={(e) => {
+                            if (
+                              e.metaKey ||
+                              e.ctrlKey ||
+                              e.shiftKey ||
+                              e.altKey ||
+                              e.button !== 0
+                            ) {
+                              return;
+                            }
+                            e.preventDefault();
+                            onSelectArtist(card);
+                          }}
+                          className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        >
+                          {card.title}
+                        </a>
+                      ) : (
+                        card.title
+                      )}
                     </h3>
                     {card.alias && (
                       <p className="font-mono text-xs font-black text-brand-crimsonBright uppercase tracking-wider mt-1">
@@ -124,14 +153,24 @@ export function LineupSection({ onSelectArtist }: LineupSectionProps) {
                       {card.shortDescription}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
-                    <span className="text-slate-400">{card.timeLabel}</span>
-                    <span className="text-brand-crimsonBright font-black uppercase group-hover:text-white transition-colors">
-                      VIEW DETAILS →
-                    </span>
+
+                  <div>
+                    <ProfileMainLinks links={card.links} />
+                    <div className="mt-5 pt-4 border-t-2 border-brand-borderMuted flex justify-between items-center text-xs font-mono">
+                      <span className="text-slate-400">{card.timeLabel}</span>
+                      {ENABLE_PROFILE_LINKS ? (
+                        <span className="text-brand-crimsonBright font-black uppercase group-hover:text-white transition-colors">
+                          VIEW DETAILS →
+                        </span>
+                      ) : (
+                        <span className="text-brand-crimsonBright font-black uppercase">
+                          {card.statusLabel}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </a>
+              </article>
             );
           })}
 

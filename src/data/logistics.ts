@@ -34,9 +34,9 @@ export const LOGISTICS_CARDS: LogisticsCardItem[] = [
   {
     id: 'trade',
     icon: 'currency_pound',
-    title: 'FLEXIBLE LOCAL TRADE',
+    title: 'VENDORS',
     description:
-      'Food stalls, craft drinks, and independent bookshop tents welcoming cards, physical cash, silver, and Bitcoin.',
+      'Food vans, crafts sellers, independent businesses',
     accent: 'white',
   },
 ];

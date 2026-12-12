@@ -33,12 +33,8 @@ export const ARTISTS: ArtistCard[] = [
     ],
     origin: 'Sileby, Leicestershire',
     sessionTitle: 'Sileby Sound Open Mic Sessions',
-    topics: ['Open Mic', 'Local Talent', 'Acoustic & Live Sets'],
-    highlights: [
-      'Hosted by Leicestershire community music champions Sileby Sound',
-      'Open stage for singer-songwriters, acoustic acts, and festival guests',
-      'Supportive crowd, quality live sound, and spontaneous collaborations',
-    ],
+    topics: [],
+    highlights: [],
     roleTag: 'OPEN MIC STAGE',
     tagOrder: 'red-first',
     shadowAccent: 'royal',
@@ -48,7 +44,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'silebysound',
-    promoQrUrl: '/assets/aistudio/silebysound_ffa6d487.png',
   },
   {
     id: 'out-of-karma',
@@ -115,7 +110,7 @@ export const ARTISTS: ArtistCard[] = [
     imageAlt: 'The Mutineers - Rebel Rock Psychonauts emblem',
     imageUrl: mutineersImg,
     shortDescription:
-      'Rebel rock psychonauts delivering raw, outlaw anthems, driving basslines, and psychedelic riffs.',
+      'Leicestershire Rebel rock psychonauts delivering a set of original material. Groovy outlaw anthems with an early 70s proto-metal sound.',
     extendedBio: [
       'The Mutineers bring a tempest of rebel rock, high-seas maritime folklore, and psychedelic soundscapes to Freedom Fest 2027.',
       'Known as the "Rebel Rock Psychonauts", their blistering live sets combine razor-sharp guitar licks, driving rhythms, and unapologetic anthems celebrating defiance and independence.',
@@ -137,7 +132,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'themutineers',
-    promoQrUrl: '/assets/aistudio/themutineers_be950261.png',
     links: [
       { platform: 'linktree', label: 'Linktree', url: 'https://linktr.ee/themutineers' },
       {
@@ -156,7 +150,7 @@ export const ARTISTS: ArtistCard[] = [
     imageAlt: 'Dark Edge - The Lost Battalion album art and band portrait',
     imageUrl: darkEdgeImg,
     shortDescription:
-      'Heavy-hitting patriotic rock, soaring twin guitars, and anthemic power from The Lost Battalion.',
+      'Heavy-hitting patriotic prog rock forged in British grit and steadfast loyalty. The Lost Battalion story brought to the stage telling tales of dedication, honour to history, and the brotherhood of men.',
     extendedBio: [
       'Dark Edge steps onto the Freedom Fest stage with "The Lost Battalion", a hard-driving, anthemic rock experience forged in the spirit of British grit and steadfast loyalty.',
       'With thunderous percussion, soaring lead guitars, and commanding vocal deliveries, their live appearance is dedicated to honour, history, and unshakeable brotherhood.',
@@ -178,7 +172,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'darkedge',
-    promoQrUrl: '/assets/aistudio/darkedge_e5df43c4.png',
     links: [
       {
         platform: 'distrokid',
@@ -223,10 +216,10 @@ export const ARTISTS: ArtistCard[] = [
     imagePositionClass: 'object-[50%_22%]',
     imageFitClass: 'object-cover',
     shortDescription:
-      'Electrifying live groove, powerhouse lead vocals, and dynamic British rhythm and blues.',
+      "High-energy British rock and soul led by Sophie Rae's powerhouse vocals, rich harmonies, locked-in grooves to make you move!",
     extendedBio: [
       'Slic Pickles bring high-energy musicianship, soulful vocal harmonies, and irresistible rhythm to the Freedom Fest 2027 stage.',
-      'Led by magnetic vocals and locked-in drum and bass grooves, their performance spans uplifting roots rock, blues-funk, and crowd-pleasing live jams crafted for festival crowds.',
+      'Led by powerhouse vocals and locked-in drum and bass grooves, their set turns the field into a full-tilt dancefloor—pulling everyone to their feet and keeping the crowd moving from the first beat to the final encore.',
     ],
     origin: 'Great Britain',
     sessionTitle: 'Live Soul, Rock & Groove Showcase',
@@ -245,7 +238,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'slicpickles',
-    promoQrUrl: '/assets/aistudio/slicpickles_fd3e18a9.png',
     links: [
       { platform: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/share/1ADHtAdnK7/' },
       { platform: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/slicpickles/' },
@@ -278,7 +270,7 @@ export const ARTISTS: ArtistCard[] = [
     imageUrl: benWhiteImg,
     imagePositionClass: 'object-top',
     shortDescription:
-      'Timeless big-band swing, Rat Pack classics, and charismatic live vocals from The King of Swing.',
+      'Singer and entertainer bringing back that vintage British charm. Velvety crooner vocals with that big-band energy—blending golden-era swing, Rat Pack classics, and upbeat rhythm and jive.',
     extendedBio: [
       'Hailed as The King of Swing, Ben White brings vintage British charm, velvety crooner vocals, and irresistible big-band energy to Freedom Fest 2027.',
       'Blending golden-era swing standards, upbeat rhythm and jive favourites, and crowd-rousing showmanship, his live set brings classic sophistication and dancing to the meadow.',
@@ -300,7 +292,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'benwhite',
-    promoQrUrl: '/assets/aistudio/benwhite_b9fd2642.png',
     links: [
       {
         platform: 'instagram',
@@ -346,7 +337,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'djiamiam',
-    promoQrUrl: '/assets/aistudio/djiamiam_5e700ee9.png',
     links: [
       {
         platform: 'website',
@@ -365,7 +355,7 @@ export const ARTISTS: ArtistCard[] = [
     imageUrl: jakeHenryImg,
     imagePositionClass: 'object-top',
     shortDescription:
-      'Birmingham pianist and singer-songwriter Jake Henry blends soul, jazz and blues, drawing inspiration from Stevie Wonder, Ray Charles and Bill Withers, performing timeless classics alongside original material.',
+      'Birmingham pianist and singer-songwriter Jake Henry, fusing soul, jazz and blues, drawing inspiration from Stevie Wonder, Ray Charles and Bill Withers, performing timeless classics alongside original material.',
     extendedBio: [
       'Birmingham pianist and singer-songwriter Jake Henry blends soul, jazz and blues, drawing inspiration from Stevie Wonder, Ray Charles and Bill Withers, performing timeless classics alongside original material.',
       'Combining expressive keyboard playing with rich, soulful vocals, his live set brings timeless groove and heartfelt musicianship to the Freedom Fest 2027 stage.',
@@ -387,7 +377,6 @@ export const ARTISTS: ArtistCard[] = [
     statusHighlight: true,
     category: 'Music',
     promoCode: 'jakehenry',
-    promoQrUrl: '/assets/aistudio/jakehenry_897891b5.png',
     links: [
       {
         platform: 'website',
@@ -412,7 +401,7 @@ export const ARTISTS: ArtistCard[] = [
     imagePositionClass: 'object-center',
     imageFitClass: 'object-cover',
     shortDescription:
-      'British classical soprano and opera singer recently featured on ITV, bringing soaring operatic vocals and timeless classical performance to Freedom Fest.',
+      'British classical soprano and opera singer recently featured on ITV. Soaring operatic vocals and timeless classical performance to Freedom Fest.',
     extendedBio: [
       'Recently featured on ITV, British classical soprano Charlotte Akenhead brings soaring operatic vocals, dramatic presence, and timeless classical artistry to the Freedom Fest 2027 stage.',
       'From intimate candlelit cathedral recitals to open-air festival performances, her powerhouse soprano voice delivers an unforgettable live classical showcase.',
@@ -433,8 +422,7 @@ export const ARTISTS: ArtistCard[] = [
     statusLabel: 'CONFIRMED',
     statusHighlight: true,
     category: 'Music',
-    promoCode: 'charlotteakenhead',
-    promoQrUrl: '/assets/aistudio/charlotteakenhead_86f2173a.png',
+    promoCode: 'charlottesoprano',
     links: [
       {
         platform: 'facebook',
@@ -455,11 +443,6 @@ export const ARTISTS: ArtistCard[] = [
         platform: 'website',
         label: 'Artist Profile',
         url: 'https://auditionoracle.com/singer/charlotte_akenhead/',
-      },
-      {
-        platform: 'linkedin',
-        label: 'LinkedIn',
-        url: 'https://uk.linkedin.com/in/charlottesoprano',
       },
     ],
   },

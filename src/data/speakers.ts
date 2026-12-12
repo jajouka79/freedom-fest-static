@@ -26,8 +26,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Andrew Bridgen',
     imagePositionClass: 'object-top',
     shortDescription:
-      'Parliamentary accountability, informed consent, and defending democratic principles.',
-    focus: 'Parliamentary accountability, informed consent, and defending democratic principles.',
+      'Serving as Member of Parliament for North West Leicestershire from 2010 to 2024, Andrew Bridgen built a reputation for speaking openly on constituent representation, institutional scrutiny, and medical ethics. At Freedom Fest 2027, right in his home county of Leicestershire, he will be sharing observations and reflections from inside Westminster.',
+    focus:
+      'Serving as Member of Parliament for North West Leicestershire from 2010 to 2024, Andrew Bridgen built a reputation for speaking openly on constituent representation, institutional scrutiny, and medical ethics. At Freedom Fest 2027, right in his home county of Leicestershire, he will be sharing observations and reflections from inside Westminster.',
     extendedBio: [
       'Serving as Member of Parliament for North West Leicestershire from 2010 to 2024, Andrew Bridgen built a reputation for speaking openly on constituent representation, institutional scrutiny, and medical ethics.',
       'At Freedom Fest 2027, right in his home county of Leicestershire, he shares reflections from inside Westminster, lessons on civic courage, and why local community engagement remains the cornerstone of British democracy.',
@@ -44,7 +45,6 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'andrewbridgen',
-    promoQrUrl: '/assets/aistudio/andrewbridgen_c7d7a189.png',
     links: [
       { platform: 'website', label: 'Website', url: 'https://abridgen.uk/' },
       { platform: 'x', label: 'X', url: 'https://x.com/ABridgen' },
@@ -78,8 +78,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: "Portrait of John O'Looney",
     imagePositionClass: 'object-top',
     shortDescription:
-      'Personal testimony, public transparency, and building resilient local communities.',
-    focus: 'Personal testimony, public transparency, and building resilient local communities.',
+      "An independent British funeral director based in Milton Keynes, John O'Looney has a brave voice known for candidly sharing his real-world observations in his professional work as an undertaker. A shocking first-person account of the effects of medical practices since Covid in 2020. He calls for an open public inquiry into Covid vaccine damage.",
+    focus:
+      "An independent British funeral director based in Milton Keynes, John O'Looney has a brave voice known for candidly sharing his real-world observations in his professional work as an undertaker. A shocking first-person account of the effects of medical practices since Covid in 2020. He calls for an open public inquiry into Covid vaccine damage.",
     extendedBio: [
       "An independent British funeral director based in Milton Keynes, John O'Looney has become a widely recognised grassroots speaker known for candidly sharing his real-world observations and advocating for open public inquiry.",
       'His talk focuses on integrity in everyday work, standing firm on personal conscience, and practical steps neighbours can take to support families and small businesses locally.',
@@ -96,7 +97,6 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'johnolooney',
-    promoQrUrl: '/assets/aistudio/johnolooney_c7a018cd.png',
     links: [
       { platform: 'x', label: 'X', url: 'https://x.com/OlooneyJohn' },
       {
@@ -124,8 +124,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Catherine Blaicklock',
     imagePositionClass: 'object-top',
     shortDescription:
-      'Constitutional heritage, British independence, and protecting freedom of speech.',
-    focus: 'Constitutional heritage, British independence, and protecting freedom of speech.',
+      'Catherine Blaiklock is an economist and former founder of the Brexit Party who has recently led a legal campaign against non-stun halal slaughter in the UK. Her animal welfare work focuses specifically on challenging the exemption that allows animals to be slaughtered without prior stunning for religious purposes.',
+    focus:
+      'Catherine Blaiklock is an economist and former founder of the Brexit Party who has recently led a legal campaign against non-stun halal slaughter in the UK. Her animal welfare work focuses specifically on challenging the exemption that allows animals to be slaughtered without prior stunning for religious purposes.',
     extendedBio: [
       'Catherine Blaicklock is a British political campaigner, writer, and former party founder known for championing national sovereignty, free speech protections, and straightforward civic participation.',
       'In this session, she traces the enduring value of Britain’s common-law heritage, why open public debate must be protected across generations, and how ordinary citizens can shape public life.',
@@ -142,14 +143,8 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'catherineblaicklock',
-    promoQrUrl: '/assets/aistudio/catherineblaicklock_09f6fa4e.png',
     links: [
       { platform: 'x', label: 'X', url: 'https://x.com/blaiklockBP' },
-      {
-        platform: 'linkedin',
-        label: 'LinkedIn',
-        url: 'https://uk.linkedin.com/in/catherineblaiklock',
-      },
     ],
   },
   {
@@ -165,8 +160,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Graham Moore (Daddy Dragon)',
     imagePositionClass: 'object-top',
     shortDescription:
-      'English constitutional history, common law liberties, and grassroots civic participation.',
-    focus: 'English constitutional history, common law liberties, and grassroots civic participation.',
+      'English nationalist, founded the English Constitution Party (ECP) and runs a podcast called "The Full English" under the pseudonym "Daddy Dragon". A passionate educator on English constitutional history and common law liberties.',
+    focus:
+      'English nationalist, founded the English Constitution Party (ECP) and runs a podcast called "The Full English" under the pseudonym "Daddy Dragon". A passionate educator on English constitutional history and common law liberties.',
     extendedBio: [
       'Known to audiences across the UK as Daddy Dragon, Graham Moore is a lifelong constitutional activist, speaker, and storyteller dedicated to making English legal history lively and practical.',
       'Combining sharp humour with deep knowledge of jury trials, peaceful assembly, and local self-governance, his talk equips listeners with confidence in their historic rights and responsibilities.',
@@ -183,7 +179,6 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'grahammoore',
-    promoQrUrl: '/assets/aistudio/grahammoore_29cf50e5.png',
     links: [
       { platform: 'website', label: 'Daddy Dragon', url: 'https://daddydragon.co.uk/' },
       {
@@ -223,8 +218,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Kamyar Fayaz',
     imagePositionClass: 'object-top',
     shortDescription:
-      'Cultural resilience, sovereign heritage, and freedom across borders.',
-    focus: 'Cultural resilience, sovereign heritage, and freedom across borders.',
+      "Birmingham-based commentator and activist promoting freedom and liberty. He brings a Persian perspective on UK society, speaking out against the increase in religious extremism and the IRGC's persecution of the Iranian people.",
+    focus:
+      "Birmingham-based commentator and activist promoting freedom and liberty. He brings a Persian perspective on UK society, speaking out against the increase in religious extremism and the IRGC's persecution of the Iranian people.",
     extendedBio: [
       'Kamyar Fayaz is a passionate advocate for liberty, sovereignty, and cultural resilience. Bringing a unique perspective on individual rights and national identity, he speaks on standing firm against overreach and championing freedom.',
       'At Freedom Fest 2027, Kamyar shares insights on grassroots unity, standing up for self-determination, and the enduring power of sovereign communities.',
@@ -241,7 +237,6 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'kamyarfayaz',
-    promoQrUrl: '/assets/aistudio/kamyarfayaz_3b25d477.png',
     links: [
       {
         platform: 'instagram',
@@ -263,8 +258,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Richard Donaldson',
     imagePositionClass: 'object-top',
     shortDescription:
-      'Community alliance, grassroots activism, and frontline resilience.',
-    focus: 'Community alliance, grassroots activism, and frontline resilience.',
+      'A British Army veteran with eight years of service, host of "The Richard Donaldson Show" and founder of the Great British National Strike and the Frontline Alliance, a veteran-led organisation building resilient civic structures.',
+    focus:
+      'A British Army veteran with eight years of service, host of "The Richard Donaldson Show" and founder of the Great British National Strike and the Frontline Alliance, a veteran-led organisation building resilient civic structures.',
     extendedBio: [
       'Richard Donaldson serves on the HQ team for the Frontline Alliance, bringing years of dedicated grassroots advocacy, public engagement, and veteran-led community organizing.',
       'At Freedom Fest 2027, Richard discusses the vital importance of local solidarity, standing shoulder-to-shoulder with independent communities, and building resilient civic structures across the UK.',
@@ -281,7 +277,6 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'richarddonaldson',
-    promoQrUrl: '/assets/aistudio/richarddonaldson_ee65af0c.png',
     links: [
       {
         platform: 'website',
@@ -358,8 +353,9 @@ export const SPEAKERS: Speaker[] = [
     imageAlt: 'Portrait of Will Coleshill',
     imagePositionClass: 'object-top',
     shortDescription:
-      'Independent journalism, citizen reporting with Resistance GB, and defending free speech.',
-    focus: 'Independent journalism, citizen reporting with Resistance GB, and defending free speech.',
+      'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB. A former local councillor who turned to citizen journalism, he became a leading figure in the anti-lockdown protest movement—engaging everyday Britons in public debates on streets across the UK promoting civil liberty, media accountability, and the preservation of British cultural heritage.',
+    focus:
+      'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB. A former local councillor who turned to citizen journalism, he became a leading figure in the anti-lockdown protest movement—engaging everyday Britons in public debates on streets across the UK promoting civil liberty, media accountability, and the preservation of British cultural heritage.',
     extendedBio: [
       'Will Coleshill is a British independent journalist, videographer, and founder of the grassroots media platform Resistance GB, as well as a reporter and commentator with UK Column.',
       'A former local councillor who turned to citizen journalism, he is known for on-the-ground street reporting, interviewing everyday Britons, and examining civil liberties, media accountability, and open public debate across the UK.',
@@ -376,7 +372,6 @@ export const SPEAKERS: Speaker[] = [
     statusLabel: 'BOOKED',
     status: 'BOOKED',
     promoCode: 'willcoleshill',
-    promoQrUrl: '/assets/aistudio/willcoleshill_d7a3b32b.png',
     links: [
       { platform: 'website', label: 'Resistance GB', url: 'https://www.resistancegb.org/' },
       { platform: 'linktree', label: 'Linktree', url: 'https://linktr.ee/ResistanceGB' },

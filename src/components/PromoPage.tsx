@@ -9,7 +9,7 @@ import {
   Image as ImageIcon,
   Ticket,
 } from 'lucide-react';
-import { EVENT_CONTENT } from '../data/eventContent';
+import { ENABLE_PROFILE_LINKS, EVENT_CONTENT } from '../data/eventContent';
 import { ArtistDetailProfile } from '../data/types';
 import { getProfilePath } from './ProfileDetailPage';
 
@@ -98,7 +98,6 @@ function SupportCodeCard({
   onNavigateProfile,
 }: CodeCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
-  const [qrFailed, setQrFailed] = useState(false);
   const code = getSupportCode(profile);
   const isCopied = copiedCode === code;
   const profilePath = getProfilePath(profile);
@@ -107,34 +106,7 @@ function SupportCodeCard({
     <div className="bg-brand-deepBlue border-2 border-brand-borderMuted hover:border-white transition-colors p-4 sm:p-5 flex flex-col justify-between gap-4">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <a
-            href={profilePath}
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onNavigateProfile(profile);
-            }}
-            className="w-14 h-14 shrink-0 overflow-hidden border-2 border-white/80 bg-slate-950 block"
-            aria-label={`View ${profile.title} profile`}
-          >
-            {imgFailed ? (
-              <div className="w-full h-full bg-brand-navy flex items-center justify-center font-headline text-sm font-black text-white">
-                {profile.title.slice(0, 2).toUpperCase()}
-              </div>
-            ) : (
-              <img
-                src={profile.imageUrl}
-                alt={profile.imageAlt}
-                referrerPolicy="no-referrer"
-                onError={() => setImgFailed(true)}
-                className={`w-full h-full ${profile.imageFitClass ?? 'object-cover'} ${
-                  profile.imagePositionClass ?? 'object-center'
-                } filter grayscale contrast-125`}
-              />
-            )}
-          </a>
-
-          <div className="min-w-0 flex-1">
+          {ENABLE_PROFILE_LINKS ? (
             <a
               href={profilePath}
               onClick={(e) => {
@@ -142,10 +114,63 @@ function SupportCodeCard({
                 e.preventDefault();
                 onNavigateProfile(profile);
               }}
-              className="font-headline text-lg font-black uppercase tracking-tight text-white hover:text-brand-crimsonBright transition-colors leading-tight block"
+              className="w-14 h-14 shrink-0 overflow-hidden border-2 border-white/80 bg-slate-950 block"
+              aria-label={`View ${profile.title} profile`}
             >
-              {profile.title}
+              {imgFailed ? (
+                <div className="w-full h-full bg-brand-navy flex items-center justify-center font-headline text-sm font-black text-white">
+                  {profile.title.slice(0, 2).toUpperCase()}
+                </div>
+              ) : (
+                <img
+                  src={profile.imageUrl}
+                  alt={profile.imageAlt}
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgFailed(true)}
+                  className={`w-full h-full ${profile.imageFitClass ?? 'object-cover'} ${
+                    profile.imagePositionClass ?? 'object-center'
+                  } filter grayscale contrast-125`}
+                />
+              )}
             </a>
+          ) : (
+            <div className="w-14 h-14 shrink-0 overflow-hidden border-2 border-white/80 bg-slate-950">
+              {imgFailed ? (
+                <div className="w-full h-full bg-brand-navy flex items-center justify-center font-headline text-sm font-black text-white">
+                  {profile.title.slice(0, 2).toUpperCase()}
+                </div>
+              ) : (
+                <img
+                  src={profile.imageUrl}
+                  alt={profile.imageAlt}
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgFailed(true)}
+                  className={`w-full h-full ${profile.imageFitClass ?? 'object-cover'} ${
+                    profile.imagePositionClass ?? 'object-center'
+                  } filter grayscale contrast-125`}
+                />
+              )}
+            </div>
+          )}
+
+          <div className="min-w-0 flex-1">
+            {ENABLE_PROFILE_LINKS ? (
+              <a
+                href={profilePath}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigateProfile(profile);
+                }}
+                className="font-headline text-lg font-black uppercase tracking-tight text-white hover:text-brand-crimsonBright transition-colors leading-tight block"
+              >
+                {profile.title}
+              </a>
+            ) : (
+              <h4 className="font-headline text-lg font-black uppercase tracking-tight text-white leading-tight">
+                {profile.title}
+              </h4>
+            )}
             {(profile.alias || profile.roleTag) && (
               <p className="font-mono text-[11px] text-slate-300 uppercase tracking-wide mt-0.5 leading-snug">
                 {profile.alias || profile.roleTag}
@@ -153,36 +178,6 @@ function SupportCodeCard({
             )}
           </div>
         </div>
-
-        {profile.promoQrUrl && !qrFailed && (
-          <div className="shrink-0 flex flex-col items-center gap-1.5">
-            <a
-              href={profile.promoQrUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`Open ${profile.title} QR code`}
-              aria-label={`Open ${profile.title} QR code`}
-              className="block bg-white p-2 border-2 border-white shadow-[3px_3px_0px_#000B26] hover:border-brand-crimsonBright transition-colors"
-            >
-              <img
-                src={profile.promoQrUrl}
-                alt={`QR code for ${profile.title} (${code})`}
-                referrerPolicy="no-referrer"
-                onError={() => setQrFailed(true)}
-                className="w-20 h-20 sm:w-24 sm:h-24 block [image-rendering:pixelated]"
-              />
-            </a>
-            <a
-              href={profile.promoQrUrl}
-              download={`${code}-qr.png`}
-              aria-label={`Download QR code for ${profile.title}`}
-              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-200 hover:text-white transition-colors"
-            >
-              <Download className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span>Save QR</span>
-            </a>
-          </div>
-        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2.5 bg-brand-navy border border-brand-borderMuted px-3.5 py-2.5">
@@ -463,10 +458,10 @@ export function PromoPage({
                   and voices spreading the word about Freedom Fest 2027.
                 </p>
                 <p className="font-body text-sm sm:text-base text-white font-medium leading-relaxed">
-                  How to use: Scan your chosen artist or speaker&apos;s QR code directly, or click{' '}
-                  <span className="font-bold">Copy Code</span>, head to our official Ticket Tailor
-                  ticket page, and enter the code into the promo / voucher code box on the Ticket
-                  Tailor checkout screen before completing your order.
+                  How to use: Click <span className="font-bold">Copy Code</span> next to your chosen
+                  artist or speaker, head to our official Ticket Tailor ticket page, and enter the
+                  code into the promo / voucher code box on the Ticket Tailor checkout screen before
+                  completing your order.
                 </p>
               </div>
 

@@ -1,3 +1,13 @@
+/**
+ * Set to `true` to require the preview access code gate before viewing the site.
+ */
+export const ENABLE_ACCESS_GATE = false;
+
+/**
+ * Set to `true` to make artist and speaker cards clickable again.
+ */
+export const ENABLE_PROFILE_LINKS = false;
+
 const EVENT_DATES_RANGE = '30 JULY – 1 AUGUST 2027';
 
 export const EVENT_CONTENT = {
@@ -55,14 +65,14 @@ export const EVENT_CONTENT = {
     shortIntro:
       'Live entertainment, crafts, stalls, activities, a fully licensed bar and camping.',
     extendedIntro:
-      'Connect with like-minded people, discover new perspectives, forge lasting friendships and be part of a growing community that celebrates the value of freedom and individual liberty.',
+      'Take a weekend to unwind, recharge alongside like-minded people, and stand shoulder to shoulder with a growing community that defends freedom and individual liberty.',
   },
 
   venue: {
     sectionTitle: 'LEICESTERSHIRE GROUNDS, LE12',
     sectionIntro:
       'Set across private open countryside in the heart of Leicestershire—easy to reach from every corner of Britain, with spacious meadow camping and proper British hospitality all weekend.',
-    name: 'LA FIELD GROUNDSxxx',
+    name: 'Leicestershire Grounds',
     addressLine: 'TBA, LEICESTERSHIRE',
     postcode: 'TBA',
     shortLine: 'L ocation TBA',

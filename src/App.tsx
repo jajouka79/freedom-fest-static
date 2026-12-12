@@ -17,6 +17,7 @@ import { SubscribersAdminModal } from './components/SubscribersAdminModal';
 import { TicketsSection } from './components/TicketsSection';
 import { TopNoticeBar } from './components/TopNoticeBar';
 import { ARTISTS } from './data/artists';
+import { ENABLE_ACCESS_GATE } from './data/eventContent';
 import { ProtocolDocument } from './data/protocols';
 import { SPEAKERS } from './data/speakers';
 import { ArtistDetailProfile } from './data/types';
@@ -73,6 +74,7 @@ function resolveRouteFromLocation(): AppRoute {
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => resolveRouteFromLocation());
   const [unlocked, setUnlocked] = useState<boolean>(() => {
+    if (!ENABLE_ACCESS_GATE) return true;
     try {
       return window.sessionStorage.getItem(ACCESS_STORAGE_KEY) === '1';
     } catch {
@@ -175,7 +177,7 @@ export default function App() {
     return <FlyerStudio onOpenFestivalSite={() => navigateHome()} />;
   }
 
-  if (!unlocked) {
+  if (ENABLE_ACCESS_GATE && !unlocked) {
     return <AccessGate onUnlock={() => setUnlocked(true)} />;
   }
 

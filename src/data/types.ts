@@ -51,6 +51,5 @@ export interface ArtistDetailProfile {
   scheduleLabel: string;
   statusLabel: string;
   promoCode?: string;
-  promoQrUrl?: string;
   links?: ProfileLink[];
 }
